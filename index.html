@@ -834,7 +834,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
     const photoBox=document.createElement('section');
     photoBox.className='simple-visual-guide';
     let photoHtml=visualGuides[current].html;
-    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\\s\\S]*?<\\/section>/,'');
+    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\s\S]*?<\/section>/,'');
     photoBox.innerHTML='<details class="clinical-reference-details"><summary>Optional clinical reference images and source</summary>'+photoHtml+'</details>';
     visualBox.append(photoBox);
    }
