@@ -368,6 +368,40 @@ body>header{display:none}
 #exerciseStage .photo-sequence-note{font-size:.82rem;line-height:1.45;border-radius:8px}
 @media(max-width:760px){#exerciseStage .visual-stage-grid{grid-template-columns:1fr}#exerciseStage .visual-stage-card{grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr)}#exerciseStage .photo-triptych figcaption{grid-template-columns:1fr}#exerciseStage .photo-triptych figcaption span{text-align:left}}
 @media(prefers-reduced-motion:reduce){#exerciseStage .visual-stage-card,#exerciseStage .photo-sequence-item,#exerciseStage .photo-triptych figcaption span{transition:none!important}#exerciseStage .visual-stage-card svg{animation:none!important}}
+
+/* Unified storyboard layout inspired by the supplied VRT reference screen. */
+.visual-illustration-guide{display:block!important;background:#f7fafd;border:1px solid #c8dbea;border-radius:20px;padding:clamp(.8rem,1.8vw,1.25rem);margin:1rem 0}
+.visual-illustration-guide>h3{font-size:clamp(1.15rem,2vw,1.45rem);color:#123d63;margin:.15rem 0 .45rem}
+.visual-intro{font-size:.9rem;line-height:1.5;color:#526b80;margin:.25rem 0 .9rem}
+.illustration-play-controls{margin:.5rem 0 .9rem}
+.visual-board{display:grid;grid-template-columns:minmax(0,3fr) minmax(230px,1fr);gap:.85rem;align-items:stretch}
+.visual-stage-grid{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:stretch}
+.visual-stage-card{border:1px solid #d3e0eb;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(24,58,88,.06);display:flex;flex-direction:column}
+.visual-stage-card svg{width:100%;height:auto;min-height:185px;max-height:245px;object-fit:contain;background:linear-gradient(180deg,#f5f9fc,#eaf2f8)}
+.visual-stage-copy{padding:.65rem .7rem .8rem;display:grid;grid-template-columns:30px 1fr;gap:.35rem .5rem;align-items:center}
+.visual-stage-copy .step-number{width:28px;height:28px;font-size:.9rem}
+.visual-stage-copy strong{font-size:.95rem;color:#173d5b}
+.visual-stage-copy p{font-size:.84rem;line-height:1.45;color:#425c72;margin:.25rem 0 0;grid-column:1/-1}
+.exercise-motion-player{grid-column:2;grid-row:1;margin:0;border:1px solid #9fcce5;border-radius:16px;background:#eaf6fc;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.exercise-motion-player .movement-player-head{background:#d7edf9;color:#123d63;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.2rem}
+.exercise-motion-player .movement-player-head strong{font-size:1.05rem}
+.exercise-motion-player .movement-player-head span{font-size:.76rem;color:#4e6c82}
+.motion-stage-screen{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.55rem;background:linear-gradient(180deg,#f4fbff,#e5f2fa)}
+.motion-stage-visual{width:100%;min-height:220px;display:grid;place-items:center}
+.motion-stage-visual svg{width:100%;max-height:260px;display:block}
+.motion-stage-caption{font-size:.9rem;font-weight:750;color:#173d5b;text-align:center;margin:.4rem 0}
+.motion-player-controls{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.7rem}
+.motion-player-controls button{min-height:42px}
+.motion-player-controls .sequence-replay{grid-column:1/-1}
+.sequence-status{grid-column:1/-1;font-size:.78rem;line-height:1.4;color:#526b80}
+.exercise-motion-player>p{font-size:.78rem;line-height:1.45;color:#526b80;padding:0 .8rem .75rem;margin:0}
+.clinical-reference-details{margin:.8rem 0 0;border:1px solid #d5e2ec;border-radius:12px;background:#fff;padding:.7rem .85rem}
+.clinical-reference-details summary{font-weight:700;color:#174a73;cursor:pointer}
+.clinical-reference-details .simple-visual-guide{margin:.5rem 0 0;border:0;padding:.25rem;background:transparent;box-shadow:none}
+.visual-board-clinician{display:block}
+.visual-board-clinician .visual-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:850px){.visual-board{grid-template-columns:1fr}.visual-stage-grid{grid-column:1;grid-row:auto}.exercise-motion-player{grid-column:1;grid-row:auto}.motion-stage-visual{min-height:180px}.motion-stage-visual svg{max-height:230px}}
+@media(max-width:560px){.visual-stage-grid,.visual-board-clinician .visual-stage-grid{grid-template-columns:1fr}.visual-stage-card{display:grid;grid-template-columns:minmax(125px,.9fr) minmax(0,1.1fr);align-items:center}.visual-stage-card svg{height:100%;min-height:150px;max-height:190px}.visual-stage-copy{padding:.65rem}.visual-stage-copy p{font-size:.82rem}.exercise-motion-player{margin-top:.2rem}}
 </style>
 </head>
 <body>
@@ -801,8 +835,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
     photoBox.className='simple-visual-guide';
     let photoHtml=visualGuides[current].html;
     if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\\s\\S]*?<\\/section>/,'');
-    photoBox.innerHTML=photoHtml;
-    visualBox.classList.add('has-clinical-photos');
+    photoBox.innerHTML='<details class="clinical-reference-details"><summary>Optional clinical reference images and source</summary>'+photoHtml+'</details>';
     visualBox.append(photoBox);
    }
    if(current!==11){
@@ -810,17 +843,22 @@ document.getElementById('print').addEventListener('click',()=>window.print());
     motionBox.className='movement-player exercise-motion-player';
     motionBox.innerHTML='<div class="movement-player-head"><strong>Playable movement animation</strong><span>Three-stage exercise demonstration</span></div><div class="motion-stage-screen" role="img" aria-label="Exercise movement animation"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div><div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Select Play animation to view the stages in order.</span></div><p>Follow the movement only within the range and level prescribed by your clinician. Stop if symptoms become severe or you feel unsafe.</p>';
     motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
-    visualBox.append(motionBox);
+    const visualBoard=document.createElement('div');
+    visualBoard.className='visual-board';
+    const stageGrid=visualBox.querySelector('.visual-stage-grid');
+    if(stageGrid)visualBoard.append(stageGrid);
+    visualBoard.append(motionBox);
+    visualBox.append(visualBoard);
+   }else{
+    const visualBoard=document.createElement('div');
+    visualBoard.className='visual-board visual-board-clinician';
+    const stageGrid=visualBox.querySelector('.visual-stage-grid');
+    if(stageGrid)visualBoard.append(stageGrid);
+    visualBox.append(visualBoard);
    }
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
-   if(current===6){
-    const videoBox=document.createElement('section');
-    videoBox.className='movement-player';
-    videoBox.innerHTML='<div class="movement-player-head"><strong>Movement video</strong><span>Guided sit-to-stand demonstration</span></div><div class="video-click-wrap"><video class="sit-stand-video" playsinline preload="none" poster="https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sit-to-stand.width-320.jpg" aria-label="Sit-to-stand exercise demonstration"><source src="assets/sit-to-stand-click-video.mp4" type="video/mp4"></video><button type="button" class="video-play-overlay" aria-label="Play sit-to-stand movement video"><span class="play-symbol">▶</span><strong>Play movement video</strong></button></div><p>Watch the same three steps shown above: sit ready, lean forward, and stand tall.</p><p class="visual-source">Reference: <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS – Strength exercises, Sit-to-stand</a>.</p>';
-    visualBox.append(videoBox);
-    const demo=source.querySelector('.demo');if(demo)demo.remove();
-   }
+   if(current===6){const demo=source.querySelector('.demo');if(demo)demo.remove();}
    detail.querySelector('#exerciseStage').replaceChildren(source);
    detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
    detail.querySelector('#prevExercise').disabled=current===0;
