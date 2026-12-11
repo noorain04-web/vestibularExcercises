@@ -181,27 +181,21 @@ body>header{display:none}
 
 
 
-/* Clinical illustration styling and sequential stage emphasis. */
-.posture-steps{border:1px solid #cbd7e2;background:#fff;padding:1rem}
-.posture-steps h3{font-size:1.1rem;margin:.15rem 0 .8rem}
-.posture-steps .app-step-grid{gap:.85rem}
-.posture-steps .app-step{position:relative;background:#fbfcfd;border:1px solid #d5dee6;border-radius:15px;overflow:hidden;animation:postureCardFocus 9s ease-in-out infinite}
-.posture-steps .app-step:nth-child(2){animation-delay:3s}
-.posture-steps .app-step:nth-child(3){animation-delay:6s}
-.posture-steps .app-step svg{height:190px;background:#fff;border-radius:10px}
-.posture-steps .app-step b{font-size:1rem;color:#18364d}
-.posture-steps .app-step small{font-size:.9rem;line-height:1.45}
-.posture-motion .posture-person{transform-box:fill-box;transform-origin:center bottom}
-.posture-motion-5 .posture-person,.posture-motion-12 .posture-person{animation:postureWeightShift 2.8s ease-in-out infinite}
-.posture-motion-6 .posture-person{animation:postureSitToStand 3.4s ease-in-out infinite}
-.posture-motion-7 .posture-person{animation:postureWalking 1.25s ease-in-out infinite}
-.posture-motion-13 .posture-person{animation:postureOrthostatic 3.8s ease-in-out infinite}
-@keyframes postureCardFocus{0%,28%,100%{border-color:#d5dee6;box-shadow:none;background:#fbfcfd}8%,20%{border-color:#2877c7;box-shadow:0 0 0 3px rgba(40,119,199,.13);background:#f1f7ff}}
-@keyframes postureWeightShift{0%,100%{transform:translateX(-4px) rotate(-1deg)}50%{transform:translateX(4px) rotate(1deg)}}
-@keyframes postureSitToStand{0%,18%{transform:translateY(3px) rotate(1deg)}48%,72%{transform:translateY(-4px) rotate(-1deg)}100%{transform:translateY(3px) rotate(1deg)}}
-@keyframes postureWalking{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
-@keyframes postureOrthostatic{0%,20%{transform:translateY(4px)}55%,80%{transform:translateY(-4px)}100%{transform:translateY(4px)}}
-@media(prefers-reduced-motion:reduce){.posture-steps .app-step,.posture-motion .posture-person{animation:none!important}}
+/* Simple patient-education image panels: static, large, and easy to scan. */
+.simple-visual-guide{border:1px solid #d5dee6;border-radius:16px;background:#fff;padding:1rem;margin:1rem 0}
+.simple-visual-guide h3{font-size:1.08rem;margin:0 0 .75rem;color:#173b5b}
+.visual-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.visual-guide-grid figure,.visual-main{margin:0;min-width:0}
+.visual-guide-grid img,.visual-main img{display:block;width:100%;height:auto;max-height:340px;object-fit:contain;border:1px solid #e1e8ee;border-radius:12px;background:#fff}
+.visual-main{max-width:680px;margin:0 auto}
+.visual-main img{max-height:360px}
+.simple-visual-guide figcaption{font-size:.92rem;line-height:1.45;font-weight:650;color:#233d52;margin:.5rem .15rem}
+.visual-source{font-size:.78rem;line-height:1.45;color:#586b7a;margin:.65rem 0 0}
+.visual-source a{color:#145da0;text-decoration:underline}
+.visual-steps{margin-top:.8rem;border-top:1px solid #e1e8ee;padding-top:.65rem}
+.visual-steps summary{font-weight:700;color:#174a73;cursor:pointer;padding:.35rem 0}
+.visual-steps li{margin:.45rem 0;line-height:1.5}
+@media(max-width:520px){.visual-guide-grid{grid-template-columns:1fr}.visual-guide-grid img{max-height:280px}.simple-visual-guide{padding:.75rem}}
 /* Larger, readable posture sequences on phones; retain a three-column layout on wider screens. */
 .posture-steps{padding:1rem;margin:1.1rem 0}
 .posture-steps .app-step-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
@@ -703,7 +697,21 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   }
   return '<svg class="posture-motion posture-motion-'+exerciseIndex+' posture-stage-'+(stage+1)+'" viewBox="0 0 320 180" role="img" aria-label="Illustrated movement stage '+(stage+1)+' of exercise '+(exerciseIndex+1)+'">'+floor+scene+'</svg>';
  }
- posture.forEach(i=>{const c=cards[i];if(!c)return;const old=c.querySelector('.posture-steps');if(old)old.remove();const box=document.createElement('div');box.className='posture-steps';box.innerHTML='<h3>Follow these stages</h3><div class="app-step-grid">'+stages[i].map((x,j)=>'<div class="app-step">'+figure(i,j)+'<b>Step '+(j+1)+': '+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>';const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);});
+ const visualGuides={
+  5:{title:'Supported weight shift',html:'<div class="visual-guide-grid"><figure><img src="https://www.southtees.nhs.uk/wp-content/uploads/2022/03/FigC-shoulder-load.jpg" alt="Standing with forearms supported against a wall"><figcaption>1. Start with support in front of you.</figcaption></figure><figure><img src="https://www.southtees.nhs.uk/wp-content/uploads/2022/03/FigD-shoulder-load.jpg" alt="Shifting body weight gently to the opposite side"><figcaption>2. Shift gently to the other side.</figcaption></figure></div><p class="visual-source">Reference: <a href="https://www.southtees.nhs.uk/resources/shoulder-loading-against-a-wall/" target="_blank" rel="noopener">South Tees Hospitals NHS – weight-shift demonstration</a>. Use a stable support; this is a simplified visual reference.</p>'},
+  6:{title:'Sit-to-stand: follow the three pictures',html:'<figure class="visual-main"><img src="https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sit-to-stand.width-320.jpg" alt="Three stages: sitting, leaning forward and standing up from a chair"><figcaption>1. Sit near the front of the chair. 2. Lean forward. 3. Stand up slowly.</figcaption></figure><p class="visual-source">Image reference: <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS – Strength exercises, Sit-to-stand</a>.</p>'},
+  7:{title:'Walking balance: side-step example',html:'<figure class="visual-main"><img src="https://assets.nhs.uk/nhsuk-cms/images/NHSC_0518_Sideways-walking_JOuFYD9.width-320.jpg" alt="Three stages of controlled sideways walking"><figcaption>Step sideways with one foot, then bring the other foot to meet it. Repeat in the opposite direction.</figcaption></figure><p class="visual-source">This image demonstrates sideways walking, not straight-ahead walking. Use this variation only if it is part of the clinician-selected programme. Reference: <a href="https://www.nhs.uk/live-well/exercise/balance-exercises/" target="_blank" rel="noopener">NHS – Balance exercises</a>.</p>'},
+  12:{title:'Supported balance between attacks',html:'<div class="visual-guide-grid"><figure><img src="https://www.southtees.nhs.uk/wp-content/uploads/2022/03/FigC-shoulder-load.jpg" alt="Standing with support in front"><figcaption>1. Stand with a stable support.</figcaption></figure><figure><img src="https://www.southtees.nhs.uk/wp-content/uploads/2022/03/FigD-shoulder-load.jpg" alt="Gentle shift of body weight"><figcaption>2. Shift a small amount of weight.</figcaption></figure></div><p class="visual-source">Reference: <a href="https://www.southtees.nhs.uk/resources/shoulder-loading-against-a-wall/" target="_blank" rel="noopener">South Tees Hospitals NHS – weight-shift demonstration</a>. Practise only when acute vertigo has settled and the treating clinician has cleared balance work.</p>'},
+  13:{title:'Change position slowly',html:'<div class="visual-guide-grid"><figure><img src="https://www.kingstonandrichmond.nhs.uk/application/files/7317/3315/5373/Moving_legs_before_standing.png" alt="Move the legs while seated before standing"><figcaption>1. Move your legs while seated.</figcaption></figure><figure><img src="https://www.kingstonandrichmond.nhs.uk/application/files/3917/3315/5373/Get_up_slowly.png" alt="Sit at the edge of the bed before standing"><figcaption>2. Sit at the edge and pause. 3. Stand slowly; walk only when steady.</figcaption></figure></div><p class="visual-source">Reference: <a href="https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/postural-hypotension" target="_blank" rel="noopener">Kingston and Richmond NHS – Postural hypotension</a>.</p>'}
+ };
+ posture.forEach(i=>{
+  const c=cards[i];if(!c)return;
+  const old=c.querySelector('.posture-steps');if(old)old.remove();
+  const box=document.createElement('section');box.className='posture-steps simple-visual-guide';
+  const guide=visualGuides[i];
+  box.innerHTML='<h3>'+guide.title+'</h3>'+guide.html+'<details class="visual-steps"><summary>Read the step-by-step instructions</summary><ol>'+stages[i].map(x=>'<li><strong>'+x[0]+':</strong> '+x[1]+'</li>').join('')+'</ol></details>';
+  const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);
+ });
  /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
  document.querySelectorAll('.three-panel').forEach(x=>x.remove());
  document.querySelectorAll('.section').forEach(x=>{if(!x.closest('#appClinicalInfo')&&x!==stimulus&&x.parentElement===main)x.remove();});
