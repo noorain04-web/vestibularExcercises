@@ -180,6 +180,20 @@ body>header{display:none}
 @media(min-width:700px){.app-list{grid-template-columns:1fr 1fr}}
 
 
+
+/* Exercise-specific movement animation for every posture module. */
+.posture-motion .posture-person{transform-box:fill-box;transform-origin:center bottom}
+.posture-motion-5 .posture-person,.posture-motion-12 .posture-person{animation:postureWeightShift 2.8s ease-in-out infinite}
+.posture-motion-6 .posture-person{animation:postureSitToStand 3.4s ease-in-out infinite}
+.posture-motion-7 .posture-person{animation:postureWalking 1.25s ease-in-out infinite}
+.posture-motion-13 .posture-person{animation:postureOrthostatic 3.8s ease-in-out infinite}
+.posture-motion-5 .posture-person,.posture-motion-12 .posture-person{transform-origin:center bottom}
+@keyframes postureWeightShift{0%,100%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}}
+@keyframes postureSitToStand{0%,18%{transform:translateY(4px) rotate(1deg)}48%,72%{transform:translateY(-5px) rotate(-1deg)}100%{transform:translateY(4px) rotate(1deg)}}
+@keyframes postureWalking{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes postureOrthostatic{0%,20%{transform:translateY(5px)}55%,80%{transform:translateY(-5px)}100%{transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.posture-motion .posture-person{animation:none!important}}
+
 /* Larger, readable posture sequences on phones; retain a three-column layout on wider screens. */
 .posture-steps{padding:1rem;margin:1.1rem 0}
 .posture-steps .app-step-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
@@ -633,7 +647,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   const floor='<path d="M8 148 H292" stroke="#9aaaba" stroke-width="3"/>';
   const chair='<path d="M38 82 H112 V112 M38 82 V132 M38 132 H112 M48 112 V148 M103 112 V148" stroke="#647b90" stroke-width="6" fill="none" stroke-linecap="round"/>';
   const rail='<path d="M254 26 V148 M254 32 H286" stroke="#8296a8" stroke-width="7" fill="none" stroke-linecap="round"/>';
-  const p=(x,y,t,a,l)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#d9a783" stroke="#80583f" stroke-width="2"/><path d="'+t+'" stroke="#2867a8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="'+a+'" stroke="#d9a783" stroke-width="8" stroke-linecap="round" fill="none"/><path d="'+l+'" stroke="#34495e" stroke-width="10" stroke-linecap="round" fill="none"/>';
+  const p=(x,y,t,a,l)=>'<g class="posture-person"><circle cx="'+x+'" cy="'+y+'" r="11" fill="#d9a783" stroke="#80583f" stroke-width="2"/><path d="'+t+'" stroke="#2867a8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="'+a+'" stroke="#d9a783" stroke-width="8" stroke-linecap="round" fill="none"/><path d="'+l+'" stroke="#34495e" stroke-width="10" stroke-linecap="round" fill="none"/></g>';
   let scene='';
   if(exerciseIndex===6){
    const poses=[p(91,48,'M91 61 L91 92','M91 68 L75 83 M91 68 L109 80','M91 92 L91 112 L126 112 M91 92 L75 112 L75 143'),p(135,36,'M135 49 L151 88','M139 59 L116 86 M141 60 L164 79','M151 88 L130 113 L125 143 M151 88 L174 112 L179 143'),p(175,35,'M175 48 L175 99','M175 62 L157 83 M175 62 L196 79','M175 99 L164 143 M175 99 L190 143')];
@@ -651,7 +665,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    if(stage===1)scene=chair+p(82,48,'M82 61 L91 91','M84 69 L67 83 M85 69 L103 80','M91 91 L78 115 L75 143 M91 91 L111 115 L115 143');
    if(stage===2)scene=rail+p(165,35,'M165 48 L165 99','M165 62 L145 81 M165 62 L187 78','M165 99 L153 143 M165 99 L179 143');
   }
-  return '<svg viewBox="0 0 320 160" role="img" aria-label="Step '+(stage+1)+' posture illustration">'+floor+scene+'</svg>';
+  return '<svg class="posture-motion posture-motion-'+exerciseIndex+' posture-stage-'+(stage+1)+'" viewBox="0 0 320 160" role="img" aria-label="Animated posture illustration, step '+(stage+1)+' of exercise '+(exerciseIndex+1)+'">'+floor+scene+'</svg>';
  }
  posture.forEach(i=>{const c=cards[i];if(!c)return;const old=c.querySelector('.posture-steps');if(old)old.remove();const box=document.createElement('div');box.className='posture-steps';box.innerHTML='<h3>Follow these stages</h3><div class="app-step-grid">'+stages[i].map((x,j)=>'<div class="app-step">'+figure(i,j)+'<b>Step '+(j+1)+': '+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>';const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);});
  /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
