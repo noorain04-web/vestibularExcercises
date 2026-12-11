@@ -165,8 +165,8 @@ body>header{display:none}
 .app-nav button{min-height:46px}.app-nav .back{background:#edf3f8}
 .app-count{font-size:.85rem;color:var(--muted);font-weight:650}
 .app-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.85rem 0}
-.app-step{border:1px solid #d7e2eb;border-radius:12px;background:#f7fafc;padding:.55rem .45rem;text-align:center;min-width:0}
-.app-step svg{width:100%;height:100px;display:block;margin:auto}
+.posture-steps{margin:1rem 0;padding:.8rem;border:1px solid #d7e2eb;border-radius:14px;background:#fff}.app-step{border:1px solid #d7e2eb;border-radius:12px;background:#f7fafc;padding:.55rem .45rem;text-align:center;min-width:0}
+.app-step svg{width:100%;height:145px;display:block;margin:auto;background:#f1f6fa;border-radius:10px}
 .app-step b{display:block;font-size:.84rem;margin:.3rem 0 .15rem}
 .app-step small{display:block;font-size:.75rem;line-height:1.35;color:#536579}
 .app-detail .card ol{padding-left:1.25rem}.app-detail .card li{margin:.5rem 0;padding-left:.15rem}
@@ -610,11 +610,31 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   12:[['Between attacks','Practise only when acute vertigo has settled and standing is safe.'],['Supported stance','Stand with feet apart near a sturdy support.'],['Small shifts','Shift gently without lifting feet; stop if balance worsens.']],
   13:[['Sit','Move ankles gently while seated if comfortable.'],['Pause','Move to sitting at the edge; pause and check symptoms.'],['Stand safely','Rise slowly with support; sit or lie down if symptoms start.']]
  };
- function figure(stage){
-  const pose=stage===0?'M50 78 L50 45 M50 53 L35 67 M50 53 L65 67 M50 78 L39 98 M50 78 L61 98':stage===1?'M50 78 L55 48 M55 55 L38 66 M55 55 L68 66 M50 78 L39 98 M50 78 L61 98':'M50 78 L50 43 M50 54 L35 65 M50 54 L65 65 M50 78 L40 98 M50 78 L60 98';
-  return '<svg viewBox="0 0 100 112" role="img" aria-label="Posture stage '+(stage+1)+'"><path d="M8 101 H92" stroke="#9aabba" stroke-width="2"/><path d="M78 25 V100 M78 28 H94" stroke="#8296a8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="29" r="9" fill="#d9a783" stroke="#80583f"/><path d="'+pose+'" fill="none" stroke="#2867a8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 100 H46 M55 100 H68" stroke="#263746" stroke-width="4" stroke-linecap="round"/></svg>';
+ function figure(exerciseIndex,stage){
+  const floor='<path d="M8 148 H292" stroke="#9aaaba" stroke-width="3"/>';
+  const chair='<path d="M38 82 H112 V112 M38 82 V132 M38 132 H112 M48 112 V148 M103 112 V148" stroke="#647b90" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  const rail='<path d="M254 26 V148 M254 32 H286" stroke="#8296a8" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  const p=(x,y,t,a,l)=>'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#d9a783" stroke="#80583f" stroke-width="2"/><path d="'+t+'" stroke="#2867a8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="'+a+'" stroke="#d9a783" stroke-width="8" stroke-linecap="round" fill="none"/><path d="'+l+'" stroke="#34495e" stroke-width="10" stroke-linecap="round" fill="none"/>';
+  let scene='';
+  if(exerciseIndex===6){
+   const poses=[p(91,48,'M91 61 L91 92','M91 68 L75 83 M91 68 L109 80','M91 92 L91 112 L126 112 M91 92 L75 112 L75 143'),p(135,36,'M135 49 L151 88','M139 59 L116 86 M141 60 L164 79','M151 88 L130 113 L125 143 M151 88 L174 112 L179 143'),p(175,35,'M175 48 L175 99','M175 62 L157 83 M175 62 L196 79','M175 99 L164 143 M175 99 L190 143')];
+   scene=chair+rail+poses[stage];
+   if(stage===1)scene+='<path d="M120 40 Q144 19 164 29 M164 29 l-10 -2 M164 29 l-6 8" stroke="#d97706" stroke-width="3" fill="none"/>';
+   if(stage===2)scene+='<path d="M209 58 V30 M209 30 l-6 8 M209 30 l6 8" stroke="#16805d" stroke-width="3" fill="none"/>';
+  }else if(exerciseIndex===5||exerciseIndex===12){
+   scene=rail+p(stage===1?160:145,35,stage===1?'M160 48 L168 99':'M145 48 L145 99',stage===1?'M160 60 L140 78 M160 60 L196 67':'M145 60 L128 79 M145 60 L185 75','M145 99 L132 143 M145 99 L163 143');
+   scene+='<path d="'+(stage===1?'M208 78 H238 M238 78 l-8 -6 M238 78 l-8 6':'M92 78 H118 M118 78 l-8 -6 M118 78 l-8 6')+'" stroke="#d97706" stroke-width="4" fill="none"/>';
+  }else if(exerciseIndex===7){
+   scene=p(145,35,'M145 48 L145 96','M145 61 L126 80 M145 61 L164 78',stage===0?'M145 96 L130 119 L118 143 M145 96 L162 117 L177 143':stage===1?'M145 96 L124 117 L111 143 M145 96 L174 113 L190 143':'M145 96 L132 117 L126 143 M145 96 L166 118 L180 143');
+   scene+='<path d="M200 56 H258 M258 56 l-10 -7 M258 56 l-10 7" stroke="#16805d" stroke-width="4" fill="none"/>';
+  }else if(exerciseIndex===13){
+   if(stage===0)scene=chair+p(82,48,'M82 61 L82 92','M82 68 L67 82 M82 68 L98 82','M82 92 L75 112 L75 143 M82 92 L102 112 L108 143');
+   if(stage===1)scene=chair+p(82,48,'M82 61 L91 91','M84 69 L67 83 M85 69 L103 80','M91 91 L78 115 L75 143 M91 91 L111 115 L115 143');
+   if(stage===2)scene=rail+p(165,35,'M165 48 L165 99','M165 62 L145 81 M165 62 L187 78','M165 99 L153 143 M165 99 L179 143');
+  }
+  return '<svg viewBox="0 0 320 160" role="img" aria-label="Step '+(stage+1)+' posture illustration">'+floor+scene+'</svg>';
  }
- posture.forEach(i=>{const c=cards[i];if(!c)return;const old=c.querySelector('.posture-steps');if(old)old.remove();const box=document.createElement('div');box.className='posture-steps';box.innerHTML='<h3>Follow these stages</h3><div class="app-step-grid">'+stages[i].map((x,j)=>'<div class="app-step">'+figure(j)+'<b>Step '+(j+1)+': '+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>';const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);});
+ posture.forEach(i=>{const c=cards[i];if(!c)return;const old=c.querySelector('.posture-steps');if(old)old.remove();const box=document.createElement('div');box.className='posture-steps';box.innerHTML='<h3>Follow these stages</h3><div class="app-step-grid">'+stages[i].map((x,j)=>'<div class="app-step">'+figure(i,j)+'<b>Step '+(j+1)+': '+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>';const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);});
  /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
  document.querySelectorAll('.three-panel').forEach(x=>x.remove());
  document.querySelectorAll('.section').forEach(x=>{if(!x.closest('#appClinicalInfo')&&x!==stimulus&&x.parentElement===main)x.remove();});
