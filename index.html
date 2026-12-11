@@ -181,19 +181,27 @@ body>header{display:none}
 
 
 
-/* Exercise-specific movement animation for every posture module. */
+/* Clinical illustration styling and sequential stage emphasis. */
+.posture-steps{border:1px solid #cbd7e2;background:#fff;padding:1rem}
+.posture-steps h3{font-size:1.1rem;margin:.15rem 0 .8rem}
+.posture-steps .app-step-grid{gap:.85rem}
+.posture-steps .app-step{position:relative;background:#fbfcfd;border:1px solid #d5dee6;border-radius:15px;overflow:hidden;animation:postureCardFocus 9s ease-in-out infinite}
+.posture-steps .app-step:nth-child(2){animation-delay:3s}
+.posture-steps .app-step:nth-child(3){animation-delay:6s}
+.posture-steps .app-step svg{height:190px;background:#fff;border-radius:10px}
+.posture-steps .app-step b{font-size:1rem;color:#18364d}
+.posture-steps .app-step small{font-size:.9rem;line-height:1.45}
 .posture-motion .posture-person{transform-box:fill-box;transform-origin:center bottom}
 .posture-motion-5 .posture-person,.posture-motion-12 .posture-person{animation:postureWeightShift 2.8s ease-in-out infinite}
 .posture-motion-6 .posture-person{animation:postureSitToStand 3.4s ease-in-out infinite}
 .posture-motion-7 .posture-person{animation:postureWalking 1.25s ease-in-out infinite}
 .posture-motion-13 .posture-person{animation:postureOrthostatic 3.8s ease-in-out infinite}
-.posture-motion-5 .posture-person,.posture-motion-12 .posture-person{transform-origin:center bottom}
-@keyframes postureWeightShift{0%,100%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}}
-@keyframes postureSitToStand{0%,18%{transform:translateY(4px) rotate(1deg)}48%,72%{transform:translateY(-5px) rotate(-1deg)}100%{transform:translateY(4px) rotate(1deg)}}
+@keyframes postureCardFocus{0%,28%,100%{border-color:#d5dee6;box-shadow:none;background:#fbfcfd}8%,20%{border-color:#2877c7;box-shadow:0 0 0 3px rgba(40,119,199,.13);background:#f1f7ff}}
+@keyframes postureWeightShift{0%,100%{transform:translateX(-4px) rotate(-1deg)}50%{transform:translateX(4px) rotate(1deg)}}
+@keyframes postureSitToStand{0%,18%{transform:translateY(3px) rotate(1deg)}48%,72%{transform:translateY(-4px) rotate(-1deg)}100%{transform:translateY(3px) rotate(1deg)}}
 @keyframes postureWalking{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-4px) rotate(1deg)}}
-@keyframes postureOrthostatic{0%,20%{transform:translateY(5px)}55%,80%{transform:translateY(-5px)}100%{transform:translateY(5px)}}
-@media(prefers-reduced-motion:reduce){.posture-motion .posture-person{animation:none!important}}
-
+@keyframes postureOrthostatic{0%,20%{transform:translateY(4px)}55%,80%{transform:translateY(-4px)}100%{transform:translateY(4px)}}
+@media(prefers-reduced-motion:reduce){.posture-steps .app-step,.posture-motion .posture-person{animation:none!important}}
 /* Larger, readable posture sequences on phones; retain a three-column layout on wider screens. */
 .posture-steps{padding:1rem;margin:1.1rem 0}
 .posture-steps .app-step-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
@@ -644,28 +652,56 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   13:[['Sit','Move ankles gently while seated if comfortable.'],['Pause','Move to sitting at the edge; pause and check symptoms.'],['Stand safely','Rise slowly with support; sit or lie down if symptoms start.']]
  };
  function figure(exerciseIndex,stage){
-  const floor='<path d="M8 148 H292" stroke="#9aaaba" stroke-width="3"/>';
-  const chair='<path d="M38 82 H112 V112 M38 82 V132 M38 132 H112 M48 112 V148 M103 112 V148" stroke="#647b90" stroke-width="6" fill="none" stroke-linecap="round"/>';
-  const rail='<path d="M254 26 V148 M254 32 H286" stroke="#8296a8" stroke-width="7" fill="none" stroke-linecap="round"/>';
-  const p=(x,y,t,a,l)=>'<g class="posture-person"><circle cx="'+x+'" cy="'+y+'" r="11" fill="#d9a783" stroke="#80583f" stroke-width="2"/><path d="'+t+'" stroke="#2867a8" stroke-width="13" stroke-linecap="round" fill="none"/><path d="'+a+'" stroke="#d9a783" stroke-width="8" stroke-linecap="round" fill="none"/><path d="'+l+'" stroke="#34495e" stroke-width="10" stroke-linecap="round" fill="none"/></g>';
+  const floor='<path d="M8 166 H312" stroke="#b7c4ce" stroke-width="3"/>';
+  const chair='<path d="M178 102 H255 V119 H178 Z M245 55 V150 M178 119 V168 M249 119 V168 M245 55 H263" fill="#4f9b82" stroke="#594c3f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
+  const rail='<path d="M282 30 V165 M282 36 H308" stroke="#8499a9" stroke-width="7" fill="none" stroke-linecap="round"/>';
+  const arrow=(d,color)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+  const person=(head,torso,arms,legs,shoes)=>'<g class="posture-person"><path d="'+legs+'" fill="#78806b" stroke="#50594c" stroke-width="2" stroke-linejoin="round"/><path d="'+shoes+'" fill="#e6e8e8" stroke="#7d8589" stroke-width="2"/><path d="'+torso+'" fill="#e9a9bd" stroke="#9b7180" stroke-width="2" stroke-linejoin="round"/><path d="'+arms+'" fill="none" stroke="#d6a080" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="'+head+'" fill="#e8b99d" stroke="#805f50" stroke-width="2"/><path d="M0 0" fill="none"/></g>';
+  const hair='<path d="M-18 -2 Q-16 -28 8 -25 Q28 -21 25 3 L18 10 Q13 -4 4 -7 Q-6 3 -18 2Z" fill="#49372d"/>';
   let scene='';
   if(exerciseIndex===6){
-   const poses=[p(91,48,'M91 61 L91 92','M91 68 L75 83 M91 68 L109 80','M91 92 L91 112 L126 112 M91 92 L75 112 L75 143'),p(135,36,'M135 49 L151 88','M139 59 L116 86 M141 60 L164 79','M151 88 L130 113 L125 143 M151 88 L174 112 L179 143'),p(175,35,'M175 48 L175 99','M175 62 L157 83 M175 62 L196 79','M175 99 L164 143 M175 99 L190 143')];
-   scene=chair+rail+poses[stage];
-   if(stage===1)scene+='<path d="M120 40 Q144 19 164 29 M164 29 l-10 -2 M164 29 l-6 8" stroke="#d97706" stroke-width="3" fill="none"/>';
-   if(stage===2)scene+='<path d="M209 58 V30 M209 30 l-6 8 M209 30 l6 8" stroke="#16805d" stroke-width="3" fill="none"/>';
+   const poses=[
+    person('M80 42 Q78 20 99 18 Q119 20 117 43 L111 57 Q99 66 87 55Z',
+      'M91 60 Q111 59 124 76 L148 108 Q126 125 100 112 L78 86Z',
+      'M91 70 L80 112 L101 121 M109 73 L124 107 L145 116',
+      'M100 109 Q130 116 164 119 L179 125 L173 139 L111 137 Q92 131 91 116Z M110 133 L126 148 L128 163 L103 163 L96 151Z',
+      'M101 157 Q117 154 131 162 L130 168 H96Z M159 130 Q175 127 186 136 L185 143 L163 141Z'),
+    person('M111 32 Q109 10 132 9 Q151 12 148 34 L140 48 Q126 55 116 42Z',
+      'M119 48 Q137 44 150 61 L169 111 Q148 126 126 115 L105 77Z',
+      'M121 58 L108 92 L121 122 M139 59 L156 93 L164 116',
+      'M128 111 Q151 113 176 117 L187 129 L179 141 L135 137 Q122 130 119 117Z M135 133 L151 146 L153 163 L128 163 L121 148Z',
+      'M125 157 Q142 154 155 163 L154 168 H121Z M170 135 Q184 132 193 142 L191 148 L173 146Z'),
+    person('M119 29 Q118 7 140 7 Q160 9 157 32 L150 45 Q136 53 125 40Z',
+      'M128 48 Q143 44 157 52 L168 108 Q145 117 123 108 L119 66Z',
+      'M129 58 L119 92 L121 118 M153 59 L164 91 L164 117',
+      'M127 106 L151 108 L155 148 L154 163 L132 163 L131 145Z M151 108 L170 110 L174 145 L175 163 L154 163 L155 145Z',
+      'M128 157 Q144 155 157 163 L156 168 H126Z M154 157 Q170 155 182 163 L182 168 H153Z')
+   ];
+   scene=chair+poses[stage];
+   if(stage===0)scene+=arrow('M48 148 H75 M75 148 l-10 -8 M75 148 l-10 8','#d92d20');
+   if(stage===1)scene+=arrow('M96 64 Q77 52 64 68 M64 68 l3 -12 M64 68 l12 -1','#d92d20');
+   if(stage===2)scene+=arrow('M205 86 V40 M205 40 l-9 12 M205 40 l9 12','#d92d20');
   }else if(exerciseIndex===5||exerciseIndex===12){
-   scene=rail+p(stage===1?160:145,35,stage===1?'M160 48 L168 99':'M145 48 L145 99',stage===1?'M160 60 L140 78 M160 60 L196 67':'M145 60 L128 79 M145 60 L185 75','M145 99 L132 143 M145 99 L163 143');
-   scene+='<path d="'+(stage===1?'M208 78 H238 M238 78 l-8 -6 M238 78 l-8 6':'M92 78 H118 M118 78 l-8 -6 M118 78 l-8 6')+'" stroke="#d97706" stroke-width="4" fill="none"/>';
+   const body=person('M131 28 Q130 7 151 7 Q170 10 167 32 L160 45 Q146 53 136 40Z',
+    'M137 47 Q153 43 167 53 L178 105 Q153 116 129 105 L128 65Z',
+    'M139 58 L119 83 L109 101 M164 59 L181 79 L197 84',
+    'M133 104 L151 106 L147 149 L141 163 L123 163 L126 145Z M153 106 L171 105 L179 145 L184 163 L164 163 L160 145Z',
+    'M118 158 Q135 154 146 163 L145 168 H116Z M164 158 Q180 154 191 163 L191 168 H162Z');
+   scene=rail+body;
+   scene+=stage===1?arrow('M82 88 H112 M112 88 l-10 -8 M112 88 l-10 8','#d97706'):arrow('M224 88 H194 M194 88 l10 -8 M194 88 l10 8','#d97706');
   }else if(exerciseIndex===7){
-   scene=p(145,35,'M145 48 L145 96','M145 61 L126 80 M145 61 L164 78',stage===0?'M145 96 L130 119 L118 143 M145 96 L162 117 L177 143':stage===1?'M145 96 L124 117 L111 143 M145 96 L174 113 L190 143':'M145 96 L132 117 L126 143 M145 96 L166 118 L180 143');
-   scene+='<path d="M200 56 H258 M258 56 l-10 -7 M258 56 l-10 7" stroke="#16805d" stroke-width="4" fill="none"/>';
+   const walk=person('M135 28 Q134 7 155 7 Q174 10 171 32 L164 45 Q150 53 140 40Z',
+    'M141 47 Q157 43 171 53 L181 105 Q157 116 133 105 L132 65Z',
+    'M143 59 L123 82 L117 100 M168 59 L187 79 L194 96',
+    stage===1?'M137 104 L157 107 L135 133 L111 148 L101 143 L121 122Z M157 107 L176 105 L190 130 L207 146 L198 153 L173 139Z':'M137 104 L157 107 L157 137 L164 160 L148 164 L139 139Z M157 107 L176 105 L181 137 L174 160 L158 161 L164 137Z',
+    'M100 139 Q115 136 124 145 L122 151 L97 149Z M193 148 Q207 143 217 152 L215 158 L193 157Z');
+   scene=walk+arrow('M205 52 H273 M273 52 l-12 -9 M273 52 l-12 9','#16805d');
   }else if(exerciseIndex===13){
-   if(stage===0)scene=chair+p(82,48,'M82 61 L82 92','M82 68 L67 82 M82 68 L98 82','M82 92 L75 112 L75 143 M82 92 L102 112 L108 143');
-   if(stage===1)scene=chair+p(82,48,'M82 61 L91 91','M84 69 L67 83 M85 69 L103 80','M91 91 L78 115 L75 143 M91 91 L111 115 L115 143');
-   if(stage===2)scene=rail+p(165,35,'M165 48 L165 99','M165 62 L145 81 M165 62 L187 78','M165 99 L153 143 M165 99 L179 143');
+   scene=chair+(stage===0?person('M80 42 Q78 20 99 18 Q119 20 117 43 L111 57 Q99 66 87 55Z','M91 60 Q111 59 124 76 L148 108 Q126 125 100 112 L78 86Z','M91 70 L80 112 L101 121 M109 73 L124 107 L145 116','M100 109 Q130 116 164 119 L179 125 L173 139 L111 137 Q92 131 91 116Z M110 133 L126 148 L128 163 L103 163 L96 151Z','M101 157 Q117 154 131 162 L130 168 H96Z M159 130 Q175 127 186 136 L185 143 L163 141Z'):person('M131 28 Q130 7 151 7 Q170 10 167 32 L160 45 Q146 53 136 40Z','M137 47 Q153 43 167 53 L178 105 Q153 116 129 105 L128 65Z','M139 58 L119 83 L109 101 M164 59 L181 79 L197 84','M133 104 L151 106 L147 149 L141 163 L123 163 L126 145Z M153 106 L171 105 L179 145 L184 163 L164 163 L160 145Z','M118 158 Q135 154 146 163 L145 168 H116Z M164 158 Q180 154 191 163 L191 168 H162Z'));
+   if(stage===1)scene+=arrow('M90 145 H119 M119 145 l-9 -8 M119 145 l-9 8','#d97706');
+   if(stage===2)scene+=rail+arrow('M224 86 V40 M224 40 l-9 12 M224 40 l9 12','#d92d20');
   }
-  return '<svg class="posture-motion posture-motion-'+exerciseIndex+' posture-stage-'+(stage+1)+'" viewBox="0 0 320 160" role="img" aria-label="Animated posture illustration, step '+(stage+1)+' of exercise '+(exerciseIndex+1)+'">'+floor+scene+'</svg>';
+  return '<svg class="posture-motion posture-motion-'+exerciseIndex+' posture-stage-'+(stage+1)+'" viewBox="0 0 320 180" role="img" aria-label="Illustrated movement stage '+(stage+1)+' of exercise '+(exerciseIndex+1)+'">'+floor+scene+'</svg>';
  }
  posture.forEach(i=>{const c=cards[i];if(!c)return;const old=c.querySelector('.posture-steps');if(old)old.remove();const box=document.createElement('div');box.className='posture-steps';box.innerHTML='<h3>Follow these stages</h3><div class="app-step-grid">'+stages[i].map((x,j)=>'<div class="app-step">'+figure(i,j)+'<b>Step '+(j+1)+': '+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>';const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);});
  /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
