@@ -246,6 +246,15 @@ body>header{display:none}
 .movement-player video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eaf2f8}
 .movement-player p{font-size:.85rem;line-height:1.5;padding:.2rem 1rem .8rem;margin:0;color:#425d73}
 @media(max-width:760px){.sit-stand-media{grid-template-columns:1fr}.movement-player video{max-height:280px}}
+
+/* Make the sit-to-stand visual section unmistakable and full-width. */
+#exerciseStage .simple-visual-guide{display:block!important;visibility:visible!important;opacity:1!important;width:100%;max-width:none;margin:1rem 0 1.25rem;padding:1rem;border:2px solid #b9d5e9;border-radius:18px;background:#fff;position:relative;z-index:1}
+#exerciseStage .simple-visual-guide h3{display:block!important;font-size:1.2rem;color:#123d63;margin:0 0 .85rem}
+#exerciseStage .sit-stand-media{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:1rem;align-items:start}
+#exerciseStage .sit-stand-media .visual-main img{width:100%;max-height:380px;object-fit:contain}
+#exerciseStage .movement-player{display:block!important;visibility:visible!important;min-width:0}
+#exerciseStage .movement-player video{width:100%;display:block;min-height:180px;max-height:320px}
+@media(max-width:760px){#exerciseStage .sit-stand-media{grid-template-columns:1fr}#exerciseStage .movement-player video{max-height:260px}}
 </style>
 </head>
 <body>
@@ -659,7 +668,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.addEventListener('click',()=>showExercise(i));list.appendChild(b);});
  let current=0;
  function show(view){[home,detail,lab,info].forEach(x=>x.classList.remove('active'));view.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
- function showExercise(i){current=Math.max(0,Math.min(cards.length-1,i));const source=cards[current].cloneNode(true);source.classList.remove('hidden');source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));detail.querySelector('#exerciseStage').replaceChildren(source);detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;detail.querySelector('#prevExercise').disabled=current===0;detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';show(detail);}
+ function showExercise(i){current=Math.max(0,Math.min(cards.length-1,i));const source=cards[current].cloneNode(true);source.classList.remove('hidden');source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));const guide=visualGuides[current];if(guide){const box=document.createElement('section');box.className='posture-steps simple-visual-guide';box.innerHTML='<h3>'+guide.title+'</h3>'+guide.html+'<details class="visual-steps"><summary>Read the step-by-step instructions</summary><ol>'+stages[current].map(x=>'<li><strong>'+x[0]+':</strong> '+x[1]+'</li>').join('')+'</ol></details>';if(current===6){const demo=source.querySelector('.demo');if(demo)demo.remove();const heading=source.querySelector('h2');if(heading)heading.insertAdjacentElement('afterend',box);else source.prepend(box);}else{const demo=source.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);else source.append(box);}}detail.querySelector('#exerciseStage').replaceChildren(source);detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;detail.querySelector('#prevExercise').disabled=current===0;detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';show(detail);}
  function homeView(){show(home);}
  bar.querySelector('#appHomeButton').addEventListener('click',homeView);
  detail.querySelector('#backHome').addEventListener('click',homeView);
@@ -736,14 +745,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   12:{title:'Supported balance between attacks',html:'<div class="movement-sequence"><div class="movement-step"><span class="step-number">1</span><strong>Stand supported</strong><p>Stand near a firm counter with feet comfortably apart.</p></div><div class="movement-arrow">→</div><div class="movement-step"><span class="step-number">2</span><strong>Shift gently</strong><p>Move a small amount of weight to one side, keeping both feet down.</p></div><div class="movement-arrow">→</div><div class="movement-step"><span class="step-number">3</span><strong>Return to centre</strong><p>Pause, then repeat to the other side if steady.</p></div></div><p class="visual-source">Clinical reference: <a href="https://www.merseycare.nhs.uk/patient-leaflets/balance-programme" target="_blank" rel="noopener">Mersey Care NHS – Balance programme</a>. Do not practise during an acute vertigo attack; follow the clinician's individual plan.</p>'},
   13:{title:'Change position slowly',html:'<div class="movement-sequence vertical"><div class="movement-step"><span class="step-number">1</span><strong>Move your legs</strong><p>While seated, gently move your ankles and legs.</p></div><div class="movement-arrow">↓</div><div class="movement-step"><span class="step-number">2</span><strong>Sit and pause</strong><p>Sit at the edge of the bed or chair for a few moments.</p></div><div class="movement-arrow">↓</div><div class="movement-step"><span class="step-number">3</span><strong>Stand slowly</strong><p>Hold a stable support. Wait until steady before walking; sit down again if dizzy.</p></div></div><p class="visual-source">Patient guidance: <a href="https://www.kingstonandrichmond.nhs.uk/patients-and-families/patient-leaflets/postural-hypotension" target="_blank" rel="noopener">Kingston and Richmond NHS – Postural hypotension</a>.</p>'}
  };
- posture.forEach(i=>{
-  const c=cards[i];if(!c)return;
-  const old=c.querySelector('.posture-steps');if(old)old.remove();
-  const box=document.createElement('section');box.className='posture-steps simple-visual-guide';
-  const guide=visualGuides[i];
-  box.innerHTML='<h3>'+guide.title+'</h3>'+guide.html+'<details class="visual-steps"><summary>Read the step-by-step instructions</summary><ol>'+stages[i].map(x=>'<li><strong>'+x[0]+':</strong> '+x[1]+'</li>').join('')+'</ol></details>';
-  const demo=c.querySelector('.demo');if(demo)demo.insertAdjacentElement('afterend',box);
- });
+ /* Guides are inserted into the cloned exercise at display time in showExercise(), ensuring the visible detail page always receives them. */
  /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
  document.querySelectorAll('.three-panel').forEach(x=>x.remove());
  document.querySelectorAll('.section').forEach(x=>{if(!x.closest('#appClinicalInfo')&&x!==stimulus&&x.parentElement===main)x.remove();});
