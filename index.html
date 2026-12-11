@@ -292,6 +292,15 @@ body>header{display:none}
 @keyframes stageMotionPreview{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
 @media(prefers-reduced-motion:reduce){.visual-stage-card.is-active svg{animation:none!important}.visual-stage-card{transition:none}}
 
+.exercise-motion-player{margin-top:1rem}
+.motion-stage-screen{display:grid;justify-items:center;padding:1rem;background:linear-gradient(180deg,#f8fbfd,#eaf2f8)}
+.motion-stage-visual{width:min(100%,560px);min-height:230px;display:grid;place-items:center}
+.motion-stage-visual svg{width:100%;max-height:300px;display:block}
+.motion-stage-caption{font-weight:700;color:#183d5c;text-align:center;margin:.4rem 0}
+.motion-player-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;padding:.8rem 1rem}
+.sequence-status{font-size:.82rem;color:#52677a;flex:1 1 180px}
+.sequence-pause:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:600px){.motion-stage-visual{min-height:180px}.motion-stage-visual svg{max-height:230px}}
 /* Use real clinical/NHS human-photo references where a suitable sequence exists. */
 .visual-illustration-guide.has-clinical-photos .visual-stage-grid{display:none}
 .visual-illustration-guide.has-clinical-photos .simple-visual-guide{margin:1rem 0 0}
@@ -796,6 +805,13 @@ document.getElementById('print').addEventListener('click',()=>window.print());
     visualBox.classList.add('has-clinical-photos');
     visualBox.append(photoBox);
    }
+   if(current!==11){
+    const motionBox=document.createElement('section');
+    motionBox.className='movement-player exercise-motion-player';
+    motionBox.innerHTML='<div class="movement-player-head"><strong>Playable movement animation</strong><span>Three-stage exercise demonstration</span></div><div class="motion-stage-screen" role="img" aria-label="Exercise movement animation"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div><div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Select Play animation to view the stages in order.</span></div><p>Follow the movement only within the range and level prescribed by your clinician. Stop if symptoms become severe or you feel unsafe.</p>';
+    motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
+    visualBox.append(motionBox);
+   }
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
    if(current===6){
@@ -811,7 +827,20 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';
    show(detail);
   }
-  // Play/pause the three illustrated stages. BPPV (index 11) remains clinician-led and non-animated.
+  // Playable three-stage movement sequence for every exercise except clinician-led BPPV.
+ detail.addEventListener('click',function(event){
+  const play=event.target.closest('.sequence-play'),pause=event.target.closest('.sequence-pause'),replay=event.target.closest('.sequence-replay');
+  if(!play&&!pause&&!replay)return;
+  const box=event.target.closest('.exercise-motion-player');if(!box)return;
+  const playButton=box.querySelector('.sequence-play'),pauseButton=box.querySelector('.sequence-pause'),visual=box.querySelector('.motion-stage-visual'),caption=box.querySelector('.motion-stage-caption'),status=box.querySelector('.sequence-status');
+  const steps=stages[current]||illustrationSteps[current].steps;
+  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
+  stopIllustration();let stage=0;
+  const render=()=>{visual.innerHTML=drawIllustration(current,stage);caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Showing stage '+(stage+1)+' of 3.';};
+  render();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
+  illustrationTimer=setInterval(()=>{stage++;if(stage>=3){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}render();},2400);
+ });
+ // Play/pause the three illustrated stages. BPPV (index 11) remains clinician-led and non-animated.
  detail.addEventListener('click',function(event){
   const play=event.target.closest('.illustration-play-button');
   const pause=event.target.closest('.illustration-pause-button');
