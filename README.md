@@ -1,24 +1,24 @@
 # Vestibular Rehabilitation Exercise Library
 
-Mobile-friendly educational website with a browser-based interactive 3D teaching model and visual-stimulus demonstrations.
+A mobile-first, app-style educational exercise library for selected vestibular and orthostatic conditions.
 
-## Included modules
-- Original vestibular migraine learning modules
-- Persistent Postural-Perceptual Dizziness (PPPD): graded visual-motion and balance practice
-- Vestibulopathy/peripheral vestibular hypofunction: clinician-selected gaze stability and balance work
-- BPPV: clinician-directed, diagnosis-specific repositioning information (no generic self-manoeuvre sequence)
-- Ménière’s disease: balance rehabilitation between acute episodes, when appropriate
-- Orthostatic dizziness: staged position changes and fall-prevention advice
+## User interface
+- Home screen lists the available exercises.
+- Each exercise opens on its own screen, with previous/next navigation and a return-to-home control.
+- Vision/gaze and visual-motion demonstrations remain available in the separate Vision Exercise Lab.
+- Posture and mobility modules include staged visual cues for supported weight shifting, sit-to-stand, walking, Ménière's balance practice, and orthostatic position changes.
+- Responsive layout, touch-friendly controls, readable instructions, and reduced-motion support.
 
-## Open the site
-Extract the ZIP and open `index.html` in a modern browser. The 3D viewer uses Three.js from a public CDN, so an internet connection is required for the 3D section.
-
-## Mobile layout
-The layout adapts to narrow screens, stacks exercise cards and controls, enlarges touch targets, and uses a full-width mobile 3D viewer. For the most reliable behaviour, use a current version of Chrome, Safari, Firefox or Edge.
+## Clinical content
+Modules cover vestibular migraine, PPPD, peripheral vestibular hypofunction, BPPV, Ménière's disease, and orthostatic dizziness. The modules are educational summaries and are not a validated universal protocol. Exercise selection, progression, contraindications, and dose require individual assessment by an appropriately trained clinician.
 
 ## Clinical safety
-This is an educational clinician-review draft, not a diagnostic tool, validated treatment device, or individualized prescription. The procedural 3D model is illustrative, not motion-capture or a validated biomechanical simulation. Visual speeds are displayed in pixels per second and are not calibrated degrees-per-second stimuli.
+- BPPV manoeuvres depend on the affected canal and side; this site does not teach a generic self-manoeuvre sequence.
+- Orthostatic dizziness can have cardiovascular, medication-related, hydration-related, or other causes. Fainting, chest pain, shortness of breath, or new neurological symptoms require urgent assessment.
+- Sudden hearing loss requires urgent same-day medical assessment.
+- Stop and seek clinician guidance for substantial or persistent worsening, new falls/near-falls, or repeated migraine exacerbation.
+- The illustrations are simplified educational diagrams, not motion-capture or biomechanically validated models.
+- Visual-stimulus speeds are expressed in screen pixels per second and are not calibrated degrees-per-second clinical stimuli.
 
-BPPV manoeuvres depend on the affected canal and side; the website intentionally directs users to a trained clinician rather than teaching a generic self-manoeuvre. Orthostatic dizziness can have serious medical causes; fainting, chest pain, shortness of breath, or neurological symptoms require urgent assessment. Ménière’s disease and PPPD also require individualized medical/rehabilitation care.
-
-Before clinical or public use, have all modules reviewed by a vestibular physiotherapist/audiologist and relevant medical clinicians. See `REFERENCES.md`.
+## Evidence and governance
+See REFERENCES.md for source notes and published literature. Evidence for vestibular rehabilitation in vestibular migraine is evolving; no single exercise set or dose is suitable for everyone. Before clinical/public use, have the modules reviewed by a vestibular physiotherapist/audiologist and relevant medical clinicians. This prototype has not undergone formal usability testing or clinical validation.
