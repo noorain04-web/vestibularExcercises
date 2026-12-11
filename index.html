@@ -558,62 +558,6 @@ document.getElementById('makeLog').addEventListener('click',()=>{
 document.getElementById('print').addEventListener('click',()=>window.print());
 </script>
 
-<script type="module">
-const host=document.getElementById('human3dView');
-const status=document.getElementById('threeStatus');
-const byId=id=>document.getElementById(id);
-let THREE;
-try { THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
-catch(e){status.textContent='3D library could not load. Check internet access, then reload.'; throw e;}
-const scene=new THREE.Scene(); scene.background=new THREE.Color(0xf0f6fa);
-const camera=new THREE.PerspectiveCamera(35,1,0.1,100); camera.position.set(4.2,3.2,7.4); camera.lookAt(0,1.8,0);
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false}); renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2)); renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap; renderer.outputColorSpace=THREE.SRGBColorSpace; host.appendChild(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xffffff,0x9fb2c2,2.1));
-const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(-3,7,5);key.castShadow=true;scene.add(key);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0xe5edf3,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.04;floor.receiveShadow=true;scene.add(floor);
-const grid=new THREE.GridHelper(12,24,0xb9cbd7,0xd6e1e8);grid.position.y=-.025;scene.add(grid);
-const mat=(color,roughness=.75)=>new THREE.MeshStandardMaterial({color,roughness});
-const skin=mat(0xc98e70), shirt=mat(0x2472a4), pants=mat(0x31465e), shoes=mat(0x24313c), jointMat=mat(0xb9795e), white=mat(0xf4f7fa);
-function sphere(parent,r,pos,material){const m=new THREE.Mesh(new THREE.SphereGeometry(r,24,18),material);m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
-function capsule(parent,r,len,pos,material){const m=new THREE.Mesh(new THREE.CapsuleGeometry(r,len,6,12),material);m.position.set(...pos);m.castShadow=true;parent.add(m);return m;}
-function limb(parent,upperLen,lowerLen,r,material){const pivot=new THREE.Group();parent.add(pivot);capsule(pivot,r,upperLen-2*r,[0,-upperLen/2,0],material);sphere(pivot,r*1.02,[0,-upperLen,0],jointMat);const lower=new THREE.Group();lower.position.y=-upperLen; pivot.add(lower);capsule(lower,r*.82,lowerLen-1.6*r,[0,-lowerLen/2,0],material);return {pivot,lower,upperLen,lowerLen};}
-const person=new THREE.Group();scene.add(person);
-const pelvis=new THREE.Group();pelvis.position.set(0,1.72,0);person.add(pelvis);
-capsule(pelvis,.25,.35,[0,-.05,0],pants);
-const torso=new THREE.Group();torso.position.set(0,.22,0);pelvis.add(torso);capsule(torso,.34,.75,[0,.48,0],shirt);sphere(torso,.16,[0,.91,0],skin);
-const neck=new THREE.Group();neck.position.set(0,.94,0);torso.add(neck);capsule(neck,.085,.16,[0,.08,0],skin);
-const headPivot=new THREE.Group();headPivot.position.set(0,.2,0);neck.add(headPivot);sphere(headPivot,.22,[0,.14,0],skin);sphere(headPivot,.055,[0,.1,.19],skin); // nose points toward camera/front (+Z)
-sphere(headPivot,.025,[-.08,.2,.19],white);sphere(headPivot,.025,[.08,.2,.19],white);sphere(headPivot,.012,[-.08,.2,.214],pants);sphere(headPivot,.012,[.08,.2,.214],pants);
-const armL=limb(torso,.48,.43,.095,shirt);armL.pivot.position.set(-.39,.75,0);const armR=limb(torso,.48,.43,.095,shirt);armR.pivot.position.set(.39,.75,0);sphere(armL.lower,.08,[0,-.42,.015],skin);sphere(armR.lower,.08,[0,-.42,.015],skin);
-const legL=limb(pelvis,.66,.65,.13,pants);legL.pivot.position.set(-.17,-.14,0);const legR=limb(pelvis,.66,.65,.13,pants);legR.pivot.position.set(.17,-.14,0);
-function foot(parent){const f=new THREE.Mesh(new THREE.BoxGeometry(.18,.1,.34),shoes);f.position.set(0,-.68,.1);f.castShadow=true;parent.add(f);}foot(legL.lower);foot(legR.lower);
-// A chair is shown only for the sit-to-stand lesson.
-const chair=new THREE.Group();scene.add(chair);const chairMat=mat(0x8b9cac);const seat=new THREE.Mesh(new THREE.BoxGeometry(.75,.09,.65),chairMat);seat.position.set(.58,.95,-.05);chair.add(seat);const back=new THREE.Mesh(new THREE.BoxGeometry(.09,.75,.62),chairMat);back.position.set(.91,1.32,-.05);chair.add(back);for(const x of [.3,.85])for(const z of [-.28,.18]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.06,.95,.06),chairMat);leg.position.set(x,.48,z);chair.add(leg);}chair.visible=false;
-let exercise='head',paused=false,elapsed=0,lastTime=performance.now(),yaw=.5,pitch=.18,drag=null;
-const initial={cam:camera.position.clone(),look:new THREE.Vector3(0,1.8,0)};
-function resetPose(){person.position.set(0,0,0);person.rotation.set(0,0,0);pelvis.rotation.set(0,0,0);torso.rotation.set(0,0,0);headPivot.rotation.set(0,0,0);armL.pivot.rotation.set(0,0,0);armR.pivot.rotation.set(0,0,0);legL.pivot.rotation.set(0,0,0);legR.pivot.rotation.set(0,0,0);legL.lower.rotation.set(0,0,0);legR.lower.rotation.set(0,0,0);}
-const descriptions={head:'Turn the head gently left and right while keeping the trunk facing forward.',weight:'Shift a small amount of body weight side to side with both feet planted; use a stable support in real practice.',sit:'Demonstrates a forward trunk lean and controlled rise from a chair, then a return to sitting.',walk:'A simplified in-place gait cycle with alternating arms and legs; it is not a full walking-space simulation.'};
-function setExercise(v){exercise=v;chair.visible=v==='sit';byId('human3dInstructions').textContent=descriptions[v];resetPose();}
-byId('human3dExercise').addEventListener('change',e=>setExercise(e.target.value));
-byId('human3dSpeed').addEventListener('input',e=>byId('human3dSpeedOut').textContent=Number(e.target.value).toFixed(1)+'×');
-byId('human3dRange').addEventListener('input',e=>{const v=Number(e.target.value);byId('human3dRangeOut').textContent=v<.7?'Small':v>1.05?'Larger':'Moderate'});
-byId('human3dPause').addEventListener('click',()=>{paused=!paused;byId('human3dPause').textContent=paused?'Resume':'Pause';});
-byId('human3dReset').addEventListener('click',()=>{yaw=.5;pitch=.18;updateCamera();resetPose();});
-renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)});
-renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag.x)*.008;pitch=Math.max(-.05,Math.min(.75,pitch+(e.clientY-drag.y)*.005));drag={x:e.clientX,y:e.clientY};updateCamera()});
-renderer.domElement.addEventListener('pointerup',()=>drag=null);renderer.domElement.addEventListener('pointercancel',()=>drag=null);
-function updateCamera(){const target=new THREE.Vector3(0,1.8,0),radius=8;camera.position.set(target.x+radius*Math.sin(yaw)*Math.cos(pitch),target.y+radius*Math.sin(pitch),target.z+radius*Math.cos(yaw)*Math.cos(pitch));camera.lookAt(target);}
-function animatePose(t){resetPose();const range=Number(byId('human3dRange').value),speed=Number(byId('human3dSpeed').value),w=Math.sin(t*speed);
- if(exercise==='head'){headPivot.rotation.y=.32*range*w;torso.rotation.y=0;}
- else if(exercise==='weight'){person.position.x=.12*range*w;torso.rotation.z=-.055*range*w;armL.pivot.rotation.z=.08*w;armR.pivot.rotation.z=-.08*w;}
- else if(exercise==='sit'){const rise=(Math.sin(t*speed*.65)+1)/2;const sit=.52*(1-rise)*range;person.position.y=-sit;torso.rotation.z=-.16*(1-rise);pelvis.rotation.z=-.08*(1-rise);legL.pivot.rotation.z=-.14*(1-rise);legR.pivot.rotation.z=-.14*(1-rise);legL.lower.rotation.z=.12*(1-rise);legR.lower.rotation.z=.12*(1-rise);}
- else if(exercise==='walk'){const phase=t*speed*2.6;legL.pivot.rotation.x=.38*range*Math.sin(phase);legR.pivot.rotation.x=.38*range*Math.sin(phase+Math.PI);legL.lower.rotation.x=Math.max(0,.45*Math.sin(phase+Math.PI));legR.lower.rotation.x=Math.max(0,.45*Math.sin(phase));armL.pivot.rotation.x=-.25*range*Math.sin(phase);armR.pivot.rotation.x=-.25*range*Math.sin(phase+Math.PI);person.position.y=.025*Math.abs(Math.sin(phase*2));}
-}
-function resize(){const w=Math.max(1,host.clientWidth),h=Math.max(1,host.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}new ResizeObserver(resize).observe(host);resize();setExercise('head');updateCamera();status.textContent='Ready · drag to rotate view';
-function frame(now){requestAnimationFrame(frame);const dt=Math.min((now-lastTime)/1000,.05);lastTime=now;if(!paused)elapsed+=dt;animatePose(elapsed);renderer.render(scene,camera);}requestAnimationFrame(frame);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){paused=true;byId('human3dPause').textContent='Resume';}});
-</script>
-
 <script>
 
 /* Single-exercise app navigation. Original vision-stimulus canvases are retained unchanged. */
