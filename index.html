@@ -292,6 +292,20 @@ body>header{display:none}
 @keyframes stageMotionPreview{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
 @media(prefers-reduced-motion:reduce){.visual-stage-card.is-active svg{animation:none!important}.visual-stage-card{transition:none}}
 
+/* Use real clinical/NHS human-photo references where a suitable sequence exists. */
+.visual-illustration-guide.has-clinical-photos .visual-stage-grid{display:none}
+.visual-illustration-guide.has-clinical-photos .simple-visual-guide{margin:1rem 0 0}
+.visual-illustration-guide.has-clinical-photos .photo-triptych img,
+.visual-illustration-guide.has-clinical-photos .visual-main img{max-height:360px;object-fit:contain}
+.visual-illustration-guide.has-clinical-photos .photo-triptych figcaption span,
+.visual-illustration-guide.has-clinical-photos .photo-sequence-item{transition:box-shadow .25s ease,border-color .25s ease}
+.visual-illustration-guide.has-clinical-photos .photo-triptych figcaption span.is-active,
+.visual-illustration-guide.has-clinical-photos .photo-sequence-item.is-active{border-color:#1769aa;box-shadow:0 0 0 3px #1769aa25}
+@media(max-width:760px){
+ .visual-illustration-guide.has-clinical-photos .photo-sequence{grid-template-columns:1fr}
+ .visual-illustration-guide.has-clinical-photos .photo-sequence-item{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);align-items:center}
+ .visual-illustration-guide.has-clinical-photos .photo-sequence-item img{height:125px}
+}
 /* Photographic exercise panels styled to match the sit-to-stand reference panel. */
 .photo-sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.2rem 0 .7rem}
 .photo-sequence-item{margin:0;min-width:0;border:1px solid #dce6ee;border-radius:12px;overflow:hidden;background:#f7fafc}
@@ -773,6 +787,15 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">Follow the three steps in order. Each illustration is paired directly with its matching instruction. Select Play movement to highlight the stages one by one. Keep the movement comfortable and follow your clinician’s plan.</p>'+
     (current===11?'<p class="visual-source">BPPV assessment and treatment must be selected and demonstrated by a trained clinician. This illustration is an educational pathway only, not a home manoeuvre.</p>':'<div class="illustration-play-controls"><button type="button" class="illustration-play-button primary">Play movement</button><button type="button" class="illustration-pause-button" disabled>Pause</button><span class="visual-play-status" aria-live="polite">Three illustrated steps — select Play movement to follow them in sequence.</span></div>')+
     '<div class="visual-stage-grid">'+baseSteps.map((step,n)=>'<article class="visual-stage-card">'+drawIllustration(current,n)+'<div class="visual-stage-copy"><span class="step-number">'+(n+1)+'</span><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>';
+   if(visualGuides[current]){
+    const photoBox=document.createElement('section');
+    photoBox.className='simple-visual-guide';
+    let photoHtml=visualGuides[current].html;
+    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\\s\\S]*?<\\/section>/,'');
+    photoBox.innerHTML=photoHtml;
+    visualBox.classList.add('has-clinical-photos');
+    visualBox.append(photoBox);
+   }
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
    if(current===6){
