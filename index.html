@@ -316,6 +316,35 @@ body>header{display:none}
 .photo-triptych figcaption span.is-active{background:#eaf5fd;outline:2px solid #176da9;border-radius:8px}
 .open-vision-lab-from-guide{display:block;width:100%;margin:.8rem 0 0;min-height:44px;border-radius:10px;background:#eaf3fb;color:#174a73;font-weight:750}
 @media(max-width:760px){.photo-triptych figcaption{grid-template-columns:1fr}.photo-triptych figcaption span{text-align:left}.photo-sequence-item img{height:150px}}
+
+/* Final visual polish: calm, consistent, clinician-friendly exercise cards. */
+#exerciseStage .simple-visual-guide,#exerciseStage .visual-illustration-guide{max-width:100%;padding:clamp(.8rem,2vw,1.25rem);border:1px solid #d8e3ec;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(24,53,77,.045)}
+#exerciseStage .simple-visual-guide h3,#exerciseStage .visual-illustration-guide h3{font-size:1.08rem;line-height:1.35;margin:0 0 .65rem;color:#163b59}
+#exerciseStage .visual-intro{max-width:70ch;margin:0 0 .85rem;font-size:.88rem;color:#52677a}
+#exerciseStage .photo-sequence-controls,#exerciseStage .illustration-play-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.65rem 0 .85rem;padding:.55rem .65rem;border:1px solid #e1e9ef;border-radius:12px;background:#f7fafc}
+#exerciseStage .photo-sequence-controls button,#exerciseStage .illustration-play-controls button{min-height:40px;padding:.5rem .85rem;border-radius:9px;font-size:.88rem}
+#exerciseStage .photo-sequence-status,#exerciseStage .visual-play-status{font-size:.8rem;line-height:1.35;color:#5b6f80;flex:1 1 180px}
+#exerciseStage .photo-sequence-item,#exerciseStage .visual-stage-card{border:1px solid #dce5ec;border-radius:12px;box-shadow:none;background:#fff}
+#exerciseStage .photo-sequence-item img{background:#f5f8fa;max-height:220px;object-fit:contain}
+#exerciseStage .photo-sequence-item figcaption,#exerciseStage .photo-triptych figcaption span{font-size:.82rem;line-height:1.4;color:#29465d;background:#f2f6f9}
+#exerciseStage .photo-sequence-item.is-active,#exerciseStage .visual-stage-card.is-active{border:2px solid #2775a8;background:#f1f8fc;box-shadow:0 0 0 2px rgba(39,117,168,.08)}
+#exerciseStage .photo-triptych{max-width:720px}
+#exerciseStage .photo-triptych img{max-height:300px;background:#f5f8fa;border-color:#dce5ec}
+#exerciseStage .visual-stage-grid{gap:.65rem}
+#exerciseStage .visual-stage-card svg{min-height:0;max-height:170px;background:#f5f8fa}
+#exerciseStage .visual-stage-copy{padding:.65rem .7rem}
+#exerciseStage .visual-stage-copy strong{font-size:.86rem}
+#exerciseStage .visual-stage-copy p{font-size:.78rem;line-height:1.4}
+#exerciseStage .visual-stage-card.is-active svg{animation:none}
+#exerciseStage .movement-player{border:1px solid #dce5ec;border-radius:14px;background:#f7fafc}
+#exerciseStage .movement-player-head{background:#edf4f8;padding:.7rem .85rem}
+#exerciseStage .video-click-wrap{min-height:150px}
+#exerciseStage .video-play-overlay{background:rgba(16,42,67,.28);gap:.45rem}
+#exerciseStage .video-play-overlay .play-symbol{width:52px;height:52px;font-size:1.35rem;box-shadow:none}
+#exerciseStage .visual-source{font-size:.78rem;line-height:1.45;color:#617386}
+#exerciseStage .photo-sequence-note{font-size:.82rem;line-height:1.45;border-radius:8px}
+@media(max-width:760px){#exerciseStage .visual-stage-grid{grid-template-columns:1fr}#exerciseStage .visual-stage-card{grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr)}#exerciseStage .photo-triptych figcaption{grid-template-columns:1fr}#exerciseStage .photo-triptych figcaption span{text-align:left}}
+@media(prefers-reduced-motion:reduce){#exerciseStage .visual-stage-card,#exerciseStage .photo-sequence-item,#exerciseStage .photo-triptych figcaption span{transition:none!important}#exerciseStage .visual-stage-card svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -741,7 +770,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   if(play){
    stopIllustration();illustrationPlaying=true;let stage=0;setIllustrationStage(box,stage);
    play.disabled=true;pause.disabled=false;play.textContent='Playing…';
-   illustrationTimer=setInterval(()=>{stage=(stage+1)%3;setIllustrationStage(box,stage);},2400);
+   illustrationTimer=setInterval(()=>{stage++;if(stage>=3){stopIllustration();play.disabled=false;pause.disabled=true;play.textContent='Replay movement';const status=box.querySelector('.visual-play-status');if(status)status.textContent='Movement sequence complete. Select Replay movement to watch again.';return;}setIllustrationStage(box,stage);},2400);
   }else{
    stopIllustration();play.disabled=false;pause.disabled=true;play.textContent='Play movement';
    const active=[...box.querySelectorAll('.visual-stage-card')].findIndex(x=>x.classList.contains('is-active'));
@@ -753,11 +782,11 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   const play=event.target.closest('.photo-sequence-play'),pause=event.target.closest('.photo-sequence-pause'),openLab=event.target.closest('.open-vision-lab-from-guide');
   if(openLab){show(lab);return;}if(!play&&!pause)return;
   const box=event.target.closest('.simple-visual-guide');if(!box)return;
-  const items=[...box.querySelectorAll('.photo-sequence-item, .photo-triptych figcaption span')];
+  const items=[...box.querySelectorAll('.photo-sequence-item')].length?[...box.querySelectorAll('.photo-sequence-item')]:[...box.querySelectorAll('.photo-triptych figcaption span')];
   const status=box.querySelector('.photo-sequence-status'),playButton=box.querySelector('.photo-sequence-play'),pauseButton=box.querySelector('.photo-sequence-pause');
   const highlight=n=>{items.forEach((item,k)=>item.classList.toggle('is-active',k===n));if(status)status.textContent='Stage '+(n+1)+' of '+items.length+': '+items[n].textContent.trim();};
-  if(play){stopIllustration();let stage=0;highlight(stage);play.disabled=true;pauseButton.disabled=false;play.textContent='Playing…';illustrationTimer=setInterval(()=>{stage=(stage+1)%items.length;highlight(stage);},2200);}
-  else{stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play stages';if(status)status.textContent='Paused. Select Play stages to continue.';}
+  if(play){stopIllustration();let stage=0;highlight(stage);play.disabled=true;pauseButton.disabled=false;play.textContent='Playing…';illustrationTimer=setInterval(()=>{stage++;if(stage>=items.length){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Replay stages';if(status)status.textContent='Sequence complete. Select Replay stages to watch again.';return;}highlight(stage);},2300);}
+  else{stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play stages';if(status)status.textContent='Paused. Select Play stages to start again.';}
  });
  function homeView(){show(home);}
  bar.querySelector('#appHomeButton').addEventListener('click',homeView);
