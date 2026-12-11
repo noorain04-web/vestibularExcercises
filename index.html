@@ -402,6 +402,32 @@ body>header{display:none}
 .visual-board-clinician .visual-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:850px){.visual-board{grid-template-columns:1fr}.visual-stage-grid{grid-column:1;grid-row:auto}.exercise-motion-player{grid-column:1;grid-row:auto}.motion-stage-visual{min-height:180px}.motion-stage-visual svg{max-height:230px}}
 @media(max-width:560px){.visual-stage-grid,.visual-board-clinician .visual-stage-grid{grid-template-columns:1fr}.visual-stage-card{display:grid;grid-template-columns:minmax(125px,.9fr) minmax(0,1.1fr);align-items:center}.visual-stage-card svg{height:100%;min-height:150px;max-height:190px}.visual-stage-copy{padding:.65rem}.visual-stage-copy p{font-size:.82rem}.exercise-motion-player{margin-top:.2rem}}
+
+/* Human illustration strips and image-driven sequence player */
+#exerciseStage .human-visual-guide{display:block!important;width:100%;margin:1rem 0;padding:clamp(.85rem,2vw,1.3rem);border:1px solid #c9dce9;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(21,61,91,.06)}
+#exerciseStage .human-visual-guide h3{margin:.1rem 0 .6rem;color:#123d63;font-size:clamp(1.12rem,2vw,1.35rem)}
+.human-sequence-figure{margin:.8rem 0 1rem;border:1px solid #d7e4ee;border-radius:16px;overflow:hidden;background:#f4f8fb}
+.human-sequence-strip{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#f3f7fa}
+.human-sequence-figure figcaption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #d8e3ec;background:#f8fbfd}
+.human-sequence-figure figcaption span{padding:.65rem .45rem;text-align:center;font-weight:750;color:#234760;font-size:.9rem}
+.human-sequence-figure figcaption span+span{border-left:1px solid #d8e3ec}
+.human-stage-instructions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.8rem 0 1rem}
+.human-stage-instruction{display:flex;gap:.65rem;align-items:flex-start;min-width:0;padding:.8rem;border:1px solid #dce6ed;border-radius:13px;background:#f9fbfd}
+.human-step-number{display:inline-flex;flex:0 0 30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#176da9;color:#fff;font-weight:800}
+.human-stage-instruction strong{display:block;color:#173e5b;font-size:.93rem}
+.human-stage-instruction p{margin:.2rem 0 0;font-size:.86rem;line-height:1.4;color:#40576a}
+.human-motion-player{border:1px solid #bbd7e9;border-radius:16px;overflow:hidden;background:#f2f8fc}
+.human-motion-player .movement-player-head{background:#e2f1fb}
+.human-motion-frame{margin:.75rem auto 0;width:min(100%,610px);aspect-ratio:1.45/1;overflow:hidden;border:1px solid #d4e0e9;border-radius:13px;background:#e9f0f5}
+.human-motion-crop{width:100%;height:100%;background-repeat:no-repeat;background-size:300% 100%;background-position:0% 50%;transition:background-position .45s ease}
+.human-motion-caption{padding:.55rem .85rem;text-align:center;color:#173e5b;font-weight:800;font-size:1rem}
+.human-motion-player .motion-player-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;padding:.65rem .85rem}
+.human-sequence-status{flex:1 1 100%;font-size:.83rem;color:#536b7e}
+.human-motion-note{margin:0;padding:.2rem .9rem .85rem;font-size:.79rem;color:#586c7d}
+.human-motion-player button:disabled{opacity:.55;cursor:not-allowed}
+.human-clinical-note{padding:.85rem 1rem;background:#fff7e8;border-left:4px solid #d58a24;border-radius:8px;color:#68470d}
+@media(max-width:720px){.human-stage-instructions{grid-template-columns:1fr}.human-sequence-figure figcaption span{font-size:.78rem;padding:.55rem .2rem}.human-motion-frame{aspect-ratio:1.35/1}}
+@media(prefers-reduced-motion:reduce){.human-motion-crop{transition:none}}
 </style>
 </head>
 <body>
@@ -825,47 +851,47 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
    const baseSteps=stages[current]||illustrationSteps[current].steps;
    const title=illustrationSteps[current].title;
+   const assetPath='assets/human-exercises/exercise-'+String(current+1).padStart(2,'0')+'.webp';
    const visualBox=document.createElement('section');
-   visualBox.className='posture-steps visual-illustration-guide';
-   visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">Follow the three steps in order. Each illustration is paired directly with its matching instruction. Select Play movement to highlight the stages one by one. Keep the movement comfortable and follow your clinician’s plan.</p>'+
-    (current===11?'<p class="visual-source">BPPV assessment and treatment must be selected and demonstrated by a trained clinician. This illustration is an educational pathway only, not a home manoeuvre.</p>':'<div class="illustration-play-controls"><button type="button" class="illustration-play-button primary">Play movement</button><button type="button" class="illustration-pause-button" disabled>Pause</button><span class="visual-play-status" aria-live="polite">Three illustrated steps — select Play movement to follow them in sequence.</span></div>')+
-    '<div class="visual-stage-grid">'+baseSteps.map((step,n)=>'<article class="visual-stage-card">'+drawIllustration(current,n)+'<div class="visual-stage-copy"><span class="step-number">'+(n+1)+'</span><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>';
-   if(visualGuides[current]){
-    const photoBox=document.createElement('section');
-    photoBox.className='simple-visual-guide';
-    let photoHtml=visualGuides[current].html;
-    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\s\S]*?<\/section>/,'');
-    photoBox.innerHTML='<details class="clinical-reference-details"><summary>Optional clinical reference images and source</summary>'+photoHtml+'</details>';
-    visualBox.append(photoBox);
-   }
-   if(current!==11){
-    const motionBox=document.createElement('section');
-    motionBox.className='movement-player exercise-motion-player';
-    motionBox.innerHTML='<div class="movement-player-head"><strong>Playable movement animation</strong><span>Three-stage exercise demonstration</span></div><div class="motion-stage-screen" role="img" aria-label="Exercise movement animation"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div><div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Select Play animation to view the stages in order.</span></div><p>Follow the movement only within the range and level prescribed by your clinician. Stop if symptoms become severe or you feel unsafe.</p>';
-    motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
-    const visualBoard=document.createElement('div');
-    visualBoard.className='visual-board';
-    const stageGrid=visualBox.querySelector('.visual-stage-grid');
-    if(stageGrid)visualBoard.append(stageGrid);
-    visualBoard.append(motionBox);
-    visualBox.append(visualBoard);
-   }else{
-    const visualBoard=document.createElement('div');
-    visualBoard.className='visual-board visual-board-clinician';
-    const stageGrid=visualBox.querySelector('.visual-stage-grid');
-    if(stageGrid)visualBoard.append(stageGrid);
-    visualBox.append(visualBoard);
-   }
+   visualBox.className='posture-steps visual-illustration-guide human-visual-guide';
+   visualBox.innerHTML='<h3>'+title+'</h3>'+
+    '<p class="visual-intro">Human demonstration sequence. Follow the three positions from left to right and use the instructions below. Keep movement comfortable and follow your clinician’s plan.</p>'+
+    '<figure class="human-sequence-figure"><img class="human-sequence-strip" src="'+assetPath+'" alt="'+title+': three sequential human movement positions" loading="eager"><figcaption><span>1. '+baseSteps[0][0]+'</span><span>2. '+baseSteps[1][0]+'</span><span>3. '+baseSteps[2][0]+'</span></figcaption></figure>'+
+    '<div class="human-stage-instructions">'+baseSteps.map((step,n)=>'<article class="human-stage-instruction"><span class="human-step-number">'+(n+1)+'</span><div><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>'+
+    (current===11?'<p class="human-clinical-note"><strong>Clinician-led demonstration:</strong> BPPV positioning must be selected and demonstrated by a trained clinician after assessment. This image is not a self-treatment instruction.</p>':'<section class="movement-player human-motion-player"><div class="movement-player-head"><strong>Movement animation</strong><span>Three-stage human demonstration</span></div><div class="human-motion-frame" role="img" aria-label="Human movement animation"><div class="human-motion-crop" style="background-image:url(\''+assetPath+'\')"></div></div><div class="human-motion-caption" aria-live="polite">Stage 1 — '+baseSteps[0][0]+'</div><div class="motion-player-controls"><button type="button" class="primary human-sequence-play">Play</button><button type="button" class="human-sequence-pause" disabled>Pause</button><button type="button" class="human-sequence-replay">Replay</button><span class="human-sequence-status" aria-live="polite">Select Play to view each human pose in order.</span></div><p class="human-motion-note">The animation advances through the three illustrated positions; it is an instructional sequence, not a continuous biomechanical recording.</p></section>')+
+    (visualGuides[current]?'<details class="clinical-reference-details"><summary>Optional clinical reference and source notes</summary>'+visualGuides[current].html+'</details>':'');
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
-   if(current===6){const demo=source.querySelector('.demo');if(demo)demo.remove();}
+   const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
    detail.querySelector('#exerciseStage').replaceChildren(source);
    detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
    detail.querySelector('#prevExercise').disabled=current===0;
    detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';
    show(detail);
   }
-  // Playable three-stage movement sequence for every exercise except clinician-led BPPV.
+ 
+ // Play the uploaded human sequence by focusing its three image panels in order.
+ detail.addEventListener('click',function(event){
+  const play=event.target.closest('.human-sequence-play');
+  const pause=event.target.closest('.human-sequence-pause');
+  const replay=event.target.closest('.human-sequence-replay');
+  if(!play&&!pause&&!replay)return;
+  const box=event.target.closest('.human-motion-player');if(!box)return;
+  const crop=box.querySelector('.human-motion-crop');
+  const caption=box.querySelector('.human-motion-caption');
+  const status=box.querySelector('.human-sequence-status');
+  const playButton=box.querySelector('.human-sequence-play');
+  const pauseButton=box.querySelector('.human-sequence-pause');
+  const steps=stages[current]||illustrationSteps[current].steps;
+  let stage=Number(box.dataset.stage||0);
+  const render=()=>{crop.style.backgroundPosition=(stage*50)+'% 50%';caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Showing human pose '+(stage+1)+' of 3.';box.dataset.stage=String(stage);};
+  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume';status.textContent='Paused at stage '+(stage+1)+'.';return;}
+  if(replay){stopIllustration();stage=0;}
+  else if(stage>=2){stopIllustration();stage=0;}
+  render();stopIllustration();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
+  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2100);
+ });
+ // Playable three-stage movement sequence for every exercise except clinician-led BPPV.
  detail.addEventListener('click',function(event){
   const play=event.target.closest('.sequence-play'),pause=event.target.closest('.sequence-pause'),replay=event.target.closest('.sequence-replay');
   if(!play&&!pause&&!replay)return;
