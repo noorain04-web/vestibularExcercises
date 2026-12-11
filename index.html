@@ -190,6 +190,12 @@ body>header{display:none}
 .visual-main figcaption span{font-size:.9rem;font-weight:700;text-align:center;background:#edf5fb;border-radius:9px;padding:.55rem .25rem}
 .movement-sequence{display:flex;align-items:stretch;justify-content:center;gap:.55rem}
 .movement-step{flex:1;min-width:0;border:1px solid #d5e0e9;border-radius:13px;background:#f7fafc;padding:.8rem;text-align:center}
+.movement-sequence .movement-step{animation:stepHighlight 9s ease-in-out infinite}
+.movement-sequence .movement-step:nth-child(3){animation-delay:3s}
+.movement-sequence .movement-step:nth-child(5){animation-delay:6s}
+@keyframes stepHighlight{0%,28%,100%{background:#f7fafc;border-color:#d5e0e9;box-shadow:none}8%,20%{background:#eaf4ff;border-color:#2877c7;box-shadow:0 0 0 3px rgba(40,119,199,.13)}}
+@media(prefers-reduced-motion:reduce){.movement-sequence .movement-step{animation:none!important}}
+
 .movement-step strong{display:block;font-size:1rem;color:#183e5d;margin:.35rem 0}
 .movement-step p{font-size:.9rem;line-height:1.45;margin:.25rem 0;color:#354b5e}
 .step-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1769aa;color:white;font-weight:800;font-size:1.1rem}
