@@ -491,6 +491,16 @@ body>header{display:none}
 @keyframes labelSoftPulse{50%{opacity:.55}}
 @media(max-width:600px){.visual-simulator{height:230px}.visual-sim-target{width:40px;height:40px;margin:-20px}.visual-sim-head{bottom:17%}}
 @media(prefers-reduced-motion:reduce){.visual-simulator.is-playing *{animation-duration:8s!important;animation-iteration-count:1!important}}
+
+/* Professional in-app VRT human demonstration panel */
+.vrt-human-guide{padding:1rem;background:#fff;border:1px solid #d8e3ec;border-radius:18px}
+.vrt-animation-host{min-width:0}.vrt-motion-card{background:#f5f8fb;border:1px solid #d8e3ec;border-radius:16px;padding:1rem;color:#182535}
+.vrt-motion-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:.8rem}.vrt-motion-heading h3{margin:.15rem 0;font-size:1.12rem;color:#173b5b}.vrt-motion-heading p{margin:.2rem 0;color:#536579;font-size:.9rem}.vrt-eyebrow{font-size:.7rem;letter-spacing:.08em;font-weight:800;color:#087e8b}.vrt-motion-count{white-space:nowrap;border-radius:999px;background:#eaf2ff;color:#1849a9;padding:.3rem .55rem;font-size:.75rem;font-weight:750}
+.vrt-motion-card canvas{display:block;width:100%;height:auto;aspect-ratio:6/5;background:#dcebec;border:1px solid #c5d8df;border-radius:14px;touch-action:pan-y}
+.vrt-motion-cue{margin:.65rem 0;padding:.65rem .8rem;background:#e8f4f5;border-left:4px solid #087e8b;border-radius:8px;font-weight:700;color:#174b52;min-height:2.7rem}
+.vrt-motion-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.7rem 0 1rem}.vrt-motion-controls button{min-width:0}.vrt-motion-controls label{display:grid;gap:.25rem;font-size:.82rem;font-weight:700;color:#34495e}.vrt-motion-controls select,.vrt-motion-controls input{width:100%;min-width:0}.vrt-motion-controls output{font-weight:600;color:#087e8b}
+.vrt-instruction-panel{background:#fff;border:1px solid #d8e3ec;border-radius:13px;padding:.85rem}.vrt-instruction-panel h4{margin:.1rem 0 .6rem;color:#173b5b}.vrt-instruction-panel ol{padding-left:1.35rem;margin:.3rem 0 .8rem}.vrt-instruction-panel li{padding:.45rem .3rem;border-bottom:1px solid #edf1f5;line-height:1.45}.vrt-instruction-panel li[aria-current=true]{background:#eaf4ff;border-radius:8px;color:#173b5b;font-weight:700}.vrt-dose{padding:.65rem .75rem;border-left:3px solid #087e8b;background:#effafb;border-radius:0 8px 8px 0;margin:.6rem 0}.vrt-stop{padding:.65rem .75rem;background:#fff4e5;color:#814600;border-radius:8px;margin:.6rem 0}.vrt-emergency{font-size:.84rem;color:#6d3b24;background:#fff8f1;border:1px solid #f2d7bd;border-radius:9px;padding:.7rem;margin:.75rem 0 0}
+@media(max-width:520px){.vrt-motion-card{padding:.65rem}.vrt-motion-controls{grid-template-columns:1fr 1fr}.vrt-motion-controls label:last-child{grid-column:1/-1}.vrt-motion-heading{display:block}.vrt-motion-count{display:inline-block;margin-top:.35rem}}
 </style>
 </head>
 <body>
@@ -917,72 +927,23 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  function safeShowExercise(i){try{showExercise(i);}catch(error){console.error('Exercise display error',error);const stage=detail.querySelector('#exerciseStage');stage.innerHTML='<div class="alert"><strong>Unable to open this exercise.</strong><p>'+String(error&&error.message||error)+'</p></div>';show(detail);}}
  function showExercise(i){
    stopIllustration();
+   if(window.vrtAnimationCleanup){window.vrtAnimationCleanup();window.vrtAnimationCleanup=null;}
    current=Math.max(0,Math.min(cards.length-1,i));
    const source=cards[current].cloneNode(true);
    source.classList.remove('hidden');
    source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-   const baseSteps=stages[current]||illustrationSteps[current].steps;
    const title=illustrationSteps[current].title;
-   if([0,1,2,3,4,9,10].includes(current)){
    const visualBox=document.createElement('section');
-   visualBox.className='posture-steps visual-illustration-guide';
-   visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">Follow the three steps in order. Each illustration is paired directly with its matching instruction. Select Play movement to highlight the stages one by one. Keep the movement comfortable and follow your clinician’s plan.</p>'+
-    (current===11?'<p class="visual-source">BPPV assessment and treatment must be selected and demonstrated by a trained clinician. This illustration is an educational pathway only, not a home manoeuvre.</p>':'<div class="illustration-play-controls"><button type="button" class="illustration-play-button primary">Play movement</button><button type="button" class="illustration-pause-button" disabled>Pause</button><span class="visual-play-status" aria-live="polite">Three illustrated steps — select Play movement to follow them in sequence.</span></div>')+
-    '<div class="visual-stage-grid">'+baseSteps.map((step,n)=>'<article class="visual-stage-card">'+drawIllustration(current,n)+'<div class="visual-stage-copy"><span class="step-number">'+(n+1)+'</span><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>';
-   if(visualGuides[current]){
-    const photoBox=document.createElement('section');
-    photoBox.className='simple-visual-guide';
-    let photoHtml=visualGuides[current].html;
-    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\s\S]*?<\/section>/,'');
-    photoBox.innerHTML='<details class="clinical-reference-details"><summary>Optional clinical reference images and source</summary>'+photoHtml+'</details>';
-    visualBox.append(photoBox);
-   }
-   if(current!==11){
-    const motionBox=document.createElement('section');
-    motionBox.className='movement-player exercise-motion-player';
-    const visualMode=['vor-x1','vor-x2','eye-shifts','habituation','optokinetic','pppd','hypofunction'][[0,1,2,3,4,9,10].indexOf(current)]||'vor-x1';
-    const visualName={ 'vor-x1':'Fixed target with gentle head-motion cue','vor-x2':'Moving target with opposite head-motion cue','eye-shifts':'Alternating two-target eye shifts','habituation':'Slow moving visual pattern','optokinetic':'Moving stripe field','pppd':'Graded moving visual scene','hypofunction':'Fixed target and gentle gaze-stability cue'}[visualMode];
-    motionBox.innerHTML='<div class="movement-player-head"><strong>Live visual exercise screen</strong><span>'+visualName+'</span></div>'+
-      '<div class="visual-simulator '+visualMode+'" aria-label="Animated visual exercise stimulus">'+
-       '<div class="visual-sim-backdrop"><div class="visual-sim-pattern"></div><div class="visual-sim-pattern visual-sim-pattern-two"></div></div>'+
-       '<div class="visual-sim-target target-one"><span>＋</span></div><div class="visual-sim-target target-two"><span>＋</span></div>'+
-       '<div class="visual-sim-head"><span>●</span><small>HEAD</small></div>'+
-       '<div class="visual-sim-direction" aria-hidden="true">↔</div>'+
-       '<div class="visual-sim-label">Keep your eyes on the target</div>'+
-      '</div>'+
-      '<div class="visual-sim-status" aria-live="polite">Screen is paused. Press Play animation to start the moving visual stimulus.</div>'+
-      '<div class="motion-stage-screen" role="img" aria-label="Three-stage exercise demonstration"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div>'+
-      '<div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Play starts the moving screen and the three-stage demonstration together.</span></div>'+
-      '<p>Begin at a comfortable speed and viewing duration. Stop the visual movement if symptoms become severe, nausea increases, or you feel unsafe. Follow your clinician’s prescribed dose.</p>';
-    motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
-    const visualBoard=document.createElement('div');
-    visualBoard.className='visual-board';
-    const stageGrid=visualBox.querySelector('.visual-stage-grid');
-    if(stageGrid)visualBoard.append(stageGrid);
-    visualBoard.append(motionBox);
-    visualBox.append(visualBoard);
-   }else{
-    const visualBoard=document.createElement('div');
-    visualBoard.className='visual-board visual-board-clinician';
-    const stageGrid=visualBox.querySelector('.visual-stage-grid');
-    if(stageGrid)visualBoard.append(stageGrid);
-    visualBox.append(visualBoard);
-   }
-   }else{
-   const assetPath='assets/human-exercises/exercise-'+String(current+1).padStart(2,'0')+'.webp';
-   const visualBox=document.createElement('section');
-   visualBox.className='posture-steps visual-illustration-guide human-visual-guide';
-   visualBox.innerHTML='<h3>'+title+'</h3>'+
-    '<p class="visual-intro">Human demonstration sequence. Follow the three positions from left to right and use the instructions below. Keep movement comfortable and follow your clinician’s plan.</p>'+
-    '<figure class="human-sequence-figure"><img class="human-sequence-strip" src="'+assetPath+'" alt="'+title+': three sequential human movement positions" loading="eager"><figcaption><span>1. '+baseSteps[0][0]+'</span><span>2. '+baseSteps[1][0]+'</span><span>3. '+baseSteps[2][0]+'</span></figcaption></figure>'+
-    '<div class="human-stage-instructions">'+baseSteps.map((step,n)=>'<article class="human-stage-instruction"><span class="human-step-number">'+(n+1)+'</span><div><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>'+
-    (current===11?'<p class="human-clinical-note"><strong>Clinician-led demonstration:</strong> BPPV positioning must be selected and demonstrated by a trained clinician after assessment. This image is not a self-treatment instruction.</p>':'<section class="movement-player human-motion-player"><div class="movement-player-head"><strong>Movement animation</strong><span>Three-stage human demonstration</span></div><div class="human-motion-frame" role="img" aria-label="Human movement animation"><div class="human-motion-crop" style="background-image:url(\''+assetPath+'\')"></div></div><div class="human-motion-caption" aria-live="polite">Stage 1 — '+baseSteps[0][0]+'</div><div class="motion-player-controls"><button type="button" class="primary human-sequence-play">Play</button><button type="button" class="human-sequence-pause" disabled>Pause</button><button type="button" class="human-sequence-replay">Replay</button><span class="human-sequence-status" aria-live="polite">Select Play to view each human pose in order.</span></div><p class="human-motion-note">The animation advances through the three illustrated positions; it is an instructional sequence, not a continuous biomechanical recording.</p></section>')+
-    (visualGuides[current]?'<details class="clinical-reference-details"><summary>Optional clinical reference and source notes</summary>'+visualGuides[current].html+'</details>':'');
-   }
+   visualBox.className='posture-steps visual-illustration-guide vrt-human-guide';
+   visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">A realistic, animated human demonstration with step-by-step instructions, adjustable playback, and safety guidance. Keep the movement comfortable and follow your clinician’s individual plan.</p>';
+   const animationHost=document.createElement('div');
+   animationHost.className='vrt-animation-host';
+   visualBox.append(animationHost);
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
-   const oldDemo=source.querySelector('.demo');if(oldDemo&&![0,1,2,3,4,9,10].includes(current))oldDemo.remove();
+   const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
    detail.querySelector('#exerciseStage').replaceChildren(source);
+   if(typeof window.mountVRTDemonstration==='function'){window.vrtAnimationCleanup=window.mountVRTDemonstration(animationHost,current);}
    detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
    exerciseJump.value=String(current);
    homeJump.value=String(current);
@@ -1242,5 +1203,6 @@ document.getElementById('print').addEventListener('click',()=>window.print());
 })();
 
 </script>
+<script src="assets/vrt-human-animation.js"></script>
 </body>
 </html>
