@@ -303,6 +303,15 @@ function renderApp(){
  if(lang==='en'){E.forEach(e=>{e.name=e._en.name;e.steps=e._en.steps;e.dose=e._en.dose;e.stop=e._en.stop})}
  else E.forEach((e,i)=>{const a=tr[lang];if(a.names[i]){e.name=a.names[i];e.steps=a.steps[i];e.dose=a.dose[i];e.stop=a.stopText[i]}else{const z=extraT[lang][i];e.name=z.name;e.steps=z.steps;e.dose=z.dose;e.stop=z.stop}});
  if(activeExercise>=0)showExercise(activeGroup,activeExercise);else if(activeGroup>=0)showCondition(activeGroup);else showHome();
+ // Apply the selected language to the live exercise DOM after rebuilding it.
+ if(activeExercise>=0){
+   const current=E[activeExercise],dict=tr[lang]||en;
+   $('title').textContent=(activeExercise+1)+'. '+current.name;
+   $('dose').textContent=(lang==='hi'?'अभ्यास की अवधि: ':lang==='pa'?'ਕਸਰਤ ਦੀ ਮਿਆਦ: ':'Recommended practice: ')+current.dose;
+   $('stop').textContent=(lang==='hi'?'सावधानी: ':lang==='pa'?'ਸਾਵਧਾਨੀ: ':'Precautions: ')+current.stop;
+   [...$('steps').children].forEach((li,j)=>{li.textContent=current.steps[j]||'';});
+   const back=exercise.querySelector('#backConditions');if(back)back.textContent='← '+dict.groups[activeGroup];
+ }
 }
 const original=E.map(e=>({_en:{name:e.name,steps:e.steps.slice(),dose:e.dose,stop:e.stop}}));E.forEach((e,i)=>e._en=original[i]._en);
 const oldHome=window.vrtShowHome;
