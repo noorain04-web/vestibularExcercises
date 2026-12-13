@@ -210,6 +210,17 @@ label();choose(0);
  function showCondition(group){home.hidden=true;conditions.hidden=false;exercise.hidden=true;conditions.innerHTML='<div class="vrt-crumb"><button type="button" id="toHome">← All conditions</button><span> / </span><span>Exercise programme</span></div><h2 class="vrt-heading"></h2><p class="vrt-sub">Choose an exercise to open its individual demonstration and instructions.</p><div class="vrt-grid" id="exerciseGrid"></div>';conditions.querySelector('.vrt-heading').textContent=group.name;conditions.querySelector('#toHome').onclick=showHome;const grid=conditions.querySelector('#exerciseGrid');group.ids.forEach((id,n)=>{const e=E[id];grid.append(card(e.name,e.dose,'▶','Exercise '+(n+1)+' of '+group.ids.length,()=>showExercise(group,id)))})}
  function showExercise(group,id){home.hidden=true;conditions.hidden=true;exercise.hidden=false;exercise.innerHTML='<div class="vrt-crumb"><button type="button" id="backConditions">← '+group.name+'</button><span> / </span><span>Exercise demonstration</span></div><div class="vrt-panel" id="exercisePanel"></div>';exercise.querySelector('#backConditions').onclick=()=>showCondition(group);exercise.querySelector('#exercisePanel').append(originalSection);choose(id);window.scrollTo({top:0,behavior:'smooth'})}
  if(activeExercise>=0)showExercise(activeGroup,activeExercise);else if(activeGroup>=0)showCondition(activeGroup);else showHome();
+ // Re-apply translated exercise content after the exercise panel has been rebuilt.
+ // This explicit pass prevents the legacy renderer from leaving its English list items behind.
+ if(activeExercise>=0){
+   const e=E[activeExercise],a=tr[lang]||en;
+   const translatedName=lang==='en'?e._en.name:(a.names[activeExercise]||(extraT[lang]&&extraT[lang][activeExercise]&&extraT[lang][activeExercise].name)||e.name);
+   $('title').textContent=(activeExercise+1)+'. '+translatedName;
+   $('dose').textContent=(lang==='hi'?'अभ्यास की अवधि: ':lang==='pa'?'ਕਸਰਤ ਦੀ ਮਿਆਦ: ':'Recommended practice: ')+e.dose;
+   $('stop').textContent=(lang==='hi'?'सावधानी: ':lang==='pa'?'ਸਾਵਧਾਨੀ: ':'Precautions: ')+e.stop;
+   [...$('steps').children].forEach((li,j)=>{li.textContent=e.steps[j]||'';});
+   const back=exercise.querySelector('#backConditions');if(back)back.textContent='← '+(a.groups[activeGroup]||en.groups[activeGroup]);
+ }
 })();
 </script>
 
