@@ -1,1208 +1,168 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Mobile-friendly, clinician-reviewable educational exercise library for common vestibular and orthostatic conditions.">
-<title>Vestibular Rehabilitation | Exercise Library</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Vestibular Rehabilitation Therapy | VRT Exercise App</title>
+<meta name="claude:search" content="Animated human figure demonstrations of 14 vestibular and dizziness rehabilitation exercises, including gaze stability, balance, sit to stand, walking and a repositioning manoeuvre. Pick an exercise, play or slow the animation and follow the written steps.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#182535;--muted:#536579;--paper:#f5f8fb;--card:#fff;--line:#dbe4ed;--blue:#155eef;--teal:#087e8b;--amber:#8a4b08;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:#102a43;color:white;padding:2rem max(1rem,calc((100% - 1100px)/2))}header h1{line-height:1.15;margin:.2rem 0 .8rem;font-size:clamp(1.7rem,4vw,2.6rem)}header p{max-width:850px;color:#e2edf7;margin:.5rem 0}
-main{max-width:1100px;margin:auto;padding:1rem}.alert{padding:1rem 1.1rem;border:1px solid #f0c36d;background:#fff8e8;border-radius:12px;margin:1rem 0}.alert strong{color:#7a3e00}
-.tools{display:flex;gap:.6rem;flex-wrap:wrap;margin:1rem 0}.tools input,.tools select,button{font:inherit;border:1px solid var(--line);border-radius:9px;padding:.65rem .8rem;background:white;color:var(--ink)}button{cursor:pointer;font-weight:650}button.primary{background:var(--blue);color:white;border-color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #80b7ff;outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:1rem;box-shadow:0 3px 14px #16324f0b}.card h2{font-size:1.15rem;margin:.2rem 0}.tag{display:inline-block;background:#eaf2ff;color:#1849a9;border-radius:999px;padding:.15rem .55rem;font-size:.78rem;font-weight:700}.meta{color:var(--muted);font-size:.92rem}.demo{background:#f1f6fa;border:1px solid #dce7f0;border-radius:12px;margin:.7rem 0;padding:.35rem;min-height:150px}.demo svg{width:100%;height:155px;display:block}.demo .path{stroke:#8aa0b5;stroke-width:2;fill:none;stroke-dasharray:4 4}.demo .person{fill:#d9e7f7;stroke:#155eef;stroke-width:2}.demo .target{fill:#fff;stroke:#087e8b;stroke-width:3}.demo .arrow{stroke:#087e8b;stroke-width:3;fill:none;stroke-linecap:round}.demo .caption{font-size:11px;fill:#536579}
-@keyframes sway{0%,100%{transform:translateX(-22px)}50%{transform:translateX(22px)}}@keyframes nod{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}@keyframes targetmove{0%,100%{transform:translateX(-40px)}50%{transform:translateX(40px)}}@keyframes step{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}@keyframes pulse{0%,100%{opacity:.5}50%{opacity:1}}
-.moving{transform-box:fill-box;transform-origin:center;animation:sway 2.4s ease-in-out infinite}.nodding{transform-box:fill-box;transform-origin:center;animation:nod 2.4s ease-in-out infinite}.target-moving{animation:targetmove 2.4s ease-in-out infinite}.stepping{animation:step 1.2s ease-in-out infinite}.pulse{animation:pulse 1.8s ease-in-out infinite}
+:root{--bg:#f3f7f7;--panel:#fff;--stage:#dcebec;--ink:#12343b;--mute:#4d6a70;--line:#bfd4d6;--acc:#0b6e75;--on:#fff;--warn:#8a4b00;--warnbg:#fff1d6;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1d21;--panel:#152a30;--stage:#213b42;--ink:#e4f0f1;--mute:#a3bec3;--line:#35545b;--acc:#6fcbd0;--on:#08282c;--warn:#ffd48a;--warnbg:#3a2c12;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1d21;--panel:#152a30;--stage:#213b42;--ink:#e4f0f1;--mute:#a3bec3;--line:#35545b;--acc:#6fcbd0;--on:#08282c;--warn:#ffd48a;--warnbg:#3a2c12;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Atkinson Hyperlegible',Verdana,sans-serif}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px;grid-template-columns:250px 1fr}
+header{grid-column:1/-1}h1{margin:0;font-size:1.6rem}header p{margin:4px 0 0;color:var(--mute)}
+button,select{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc)}
+nav{display:flex;flex-direction:column;gap:4px}nav button{text-align:left;line-height:1.3}
+[aria-current=true]{background:var(--acc)!important;color:var(--on)!important;border-color:var(--acc)!important}
+#pick{display:none;width:100%}
+canvas{width:100%;height:auto;background:var(--stage);border-radius:14px;display:block}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+#cue{font-size:1.2rem;font-weight:700;min-height:1.8em;margin:8px 0 0}
+ol{padding:0;list-style:none;counter-reset:s;display:grid;gap:6px}
+ol li{counter-increment:s;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px 8px 40px;position:relative}
+ol li::before{content:counter(s);position:absolute;left:14px;font-weight:700}
+ol li.click{cursor:pointer}
+.stop{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 14px}
+h2{margin:0 0 8px;font-size:1.3rem}
+@media(max-width:760px){main{grid-template-columns:1fr}nav{display:none}#pick{display:block}}
 
-@keyframes headturn{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
-@keyframes weightshift{0%,100%{transform:translateX(-9px) rotate(-3deg)}50%{transform:translateX(9px) rotate(3deg)}}
-@keyframes sitstand{0%,15%{opacity:1}40%,65%{opacity:0}85%,100%{opacity:1}}
-@keyframes standshow{0%,15%{opacity:0}40%,65%{opacity:1}85%,100%{opacity:0}}
-@keyframes walklegsA{0%,100%{transform:rotate(15deg)}50%{transform:rotate(-18deg)}}
-@keyframes walklegsB{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(15deg)}}
-@keyframes breathe{0%,100%{transform:scale(.78)}50%{transform:scale(1.15)}}
-@keyframes labelIn{0%,45%{opacity:1}50%,100%{opacity:0}}
-@keyframes labelOut{0%,45%{opacity:0}50%,100%{opacity:1}}
-.head-turn{transform-box:fill-box;transform-origin:center;animation:headturn 3.2s ease-in-out infinite}
-.weight-shift{transform-box:fill-box;transform-origin:center bottom;animation:weightshift 3.4s ease-in-out infinite}
-.sit-person{animation:sitstand 4.5s ease-in-out infinite}.stand-person{animation:standshow 4.5s ease-in-out infinite}
-.walk-leg-a,.walk-leg-b,.walk-arm-a,.walk-arm-b{transform-box:fill-box;transform-origin:top center}.walk-leg-a,.walk-arm-b{animation:walklegsA 1.1s ease-in-out infinite}.walk-leg-b,.walk-arm-a{animation:walklegsB 1.1s ease-in-out infinite}
-.breath-circle{transform-box:fill-box;transform-origin:center;animation:breathe 6s ease-in-out infinite}
-.inhale-label{animation:labelIn 6s ease-in-out infinite}.exhale-label{animation:labelOut 6s ease-in-out infinite}
+/* Professional VRT app presentation: preserve the uploaded animation engine and its 14 exercise protocols. */
+:root{--bg:#f3f7fa;--panel:#fff;--stage:#e3edf3;--ink:#17324a;--mute:#52697b;--line:#d6e1e9;--acc:#126b78;--on:#fff;--warn:#8a4b00;--warnbg:#fff3df}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:1240px;grid-template-columns:285px minmax(0,1fr);gap:22px;padding:clamp(12px,2.5vw,28px)}
+header{padding:18px 20px;background:linear-gradient(120deg,#102f49,#155c70);border-radius:18px;color:#fff;box-shadow:0 8px 26px #153b531c}
+header h1{font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.025em}header p{color:#e2edf4;max-width:850px}
+main>div,main>section{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 5px 18px #19384b0a}
+nav{gap:7px;max-height:calc(100vh - 190px);overflow:auto;padding-right:3px}
+nav button{font-size:.9rem;padding:10px 12px;border-radius:10px;transition:background .15s,border-color .15s}
+nav button:hover{border-color:var(--acc);background:#edf6f7}
+button,select{min-height:42px}
+canvas{border:1px solid #cbdce5;box-shadow:inset 0 0 0 1px #fff8}
+#title{font-size:clamp(1.15rem,2.5vw,1.55rem);line-height:1.3}
+#cue{color:#145a66;background:#edf7f7;border-left:4px solid var(--acc);padding:10px 12px;border-radius:0 10px 10px 0;font-size:1.02rem}
+.bar{gap:10px;padding:12px;background:#f5f8fa;border:1px solid var(--line);border-radius:12px}
+.bar label{font-weight:700;color:var(--mute);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+ol li{line-height:1.45;padding-top:10px;padding-bottom:10px}
+.stop{margin-top:12px;border:1px solid #f0d3a5}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);padding:10px;gap:12px}main>div,main>section{padding:12px}nav{display:grid;grid-template-columns:1fr 1fr;max-height:none}nav button{text-align:left;font-size:.82rem;padding:9px}#pick{display:block}header{padding:16px;border-radius:14px}}
+@media(max-width:390px){nav{grid-template-columns:1fr}.bar button{flex:1 1 40%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-
-.demo-controls{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:.9rem;align-items:end;background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem;margin:1rem 0 .5rem}
-.demo-controls label{display:grid;gap:.3rem;font-weight:650;font-size:.9rem}.demo-controls output{font-weight:500;color:var(--teal);margin-left:.35rem}.demo-controls input[type=range]{width:100%;accent-color:var(--teal)}
-.calibration-note{margin:.4rem 0 1rem;padding:.6rem .75rem;background:#edf4f8;border-radius:8px}
-@media(max-width:760px){.demo-controls{grid-template-columns:1fr 1fr}.demo-controls>div{grid-column:1/-1}.demo-controls button{grid-column:1/-1}}
-/* Animation controls alter previews only; motion remains smooth and non-flashing. */
-:root{--preview-speed:1;--preview-range:.8}
-@keyframes headbob{0%,100%{transform:rotate(calc(-7deg * var(--preview-range)))}50%{transform:rotate(calc(7deg * var(--preview-range)))}}
-@keyframes targetSweep{0%,100%{transform:translateX(calc(-48px * var(--preview-range)))}50%{transform:translateX(calc(48px * var(--preview-range)))}}
-@keyframes oppositeSweep{0%,100%{transform:translateX(calc(48px * var(--preview-range)))}50%{transform:translateX(calc(-48px * var(--preview-range)))}}
-@keyframes headTurnSmooth{0%,100%{transform:rotate(calc(-10deg * var(--preview-range)))}50%{transform:rotate(calc(10deg * var(--preview-range)))}}
-@keyframes smallSway{0%,100%{transform:translateX(calc(-5px * var(--preview-range)))}50%{transform:translateX(calc(5px * var(--preview-range)))}}
-@keyframes visualFlow{from{transform:translateX(calc(-22px * var(--preview-range)))}to{transform:translateX(calc(22px * var(--preview-range)))}}
-@keyframes walkCycleA{0%,100%{transform:rotate(17deg)}50%{transform:rotate(-17deg)}}
-@keyframes walkCycleB{0%,100%{transform:rotate(-17deg)}50%{transform:rotate(17deg)}}
-.moving{animation:headTurnSmooth calc(2.8s / var(--preview-speed)) ease-in-out infinite}
-.gaze-head{transform-box:view-box;transform-origin:160px 82px;animation:headTurnSmooth calc(2.8s / var(--preview-speed)) ease-in-out infinite}
-.target-moving{animation:targetSweep calc(4.4s / var(--preview-speed)) ease-in-out infinite}
-.opposite-head{animation-name:oppositeSweep}
-.head-turn{transform-box:view-box;transform-origin:160px 83px;animation:headTurnSmooth calc(3.6s / var(--preview-speed)) ease-in-out infinite}
-.weight-shift{animation:smallSway calc(3.8s / var(--preview-speed)) ease-in-out infinite}
-.walk-leg-a,.walk-arm-b{animation:walkCycleA calc(1.3s / var(--preview-speed)) ease-in-out infinite}
-.walk-leg-b,.walk-arm-a{animation:walkCycleB calc(1.3s / var(--preview-speed)) ease-in-out infinite}
-.demo .optokinetic{animation:visualFlow calc(7s / var(--preview-speed)) linear infinite}
-.demo .optokinetic.reverse{animation-name:visualFlow;animation-direction:reverse}
-body.demos-paused .demo *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.demo-controls{display:none}}
-
-.card h3{font-size:1rem;margin:1rem 0 .3rem}.card ul{padding-left:1.25rem;margin:.35rem 0}.dose{border-left:3px solid var(--teal);padding:.5rem .7rem;background:#effafb;border-radius:0 8px 8px 0;margin:.7rem 0}.caution{color:var(--amber);font-weight:650}.section{margin:2rem 0}.section h2{font-size:1.45rem}.small{font-size:.9rem;color:var(--muted)}.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.log label{display:block;font-weight:650;font-size:.9rem}.log input,.log select{width:100%;margin-top:.25rem}.footer{border-top:1px solid var(--line);margin-top:2rem;padding:1rem 0;color:var(--muted);font-size:.9rem}
-.hidden{display:none!important}a{color:#155eef}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-
-.stimulus-panel{background:#eaf1f6;border:1px solid #d4e0e9;border-radius:16px;padding:1rem}
-.stimulus-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}
-.stimulus-card{background:white;border:1px solid var(--line);border-radius:12px;padding:1rem;min-width:0}
-.stimulus-card h3{margin:.2rem 0 .4rem}
-.stimulus-card canvas{display:block;width:100%;height:auto;aspect-ratio:640/260;background:#f8fafc;border:1px solid #dce5ed;border-radius:10px;touch-action:pan-y}
-.stimulus-controls{display:grid;grid-template-columns:1fr;gap:.65rem;margin-top:.8rem}
-.stimulus-controls label{display:grid;gap:.2rem;font-size:.9rem;font-weight:650}
-.stimulus-controls output{color:var(--teal);font-weight:500}
-.stimulus-controls input{width:100%;accent-color:var(--teal)}
-.stimulus-card .tools{margin:.8rem 0 0}
-.stimulus-card button{padding:.5rem .7rem}
-@media(max-width:520px){.stimulus-panel{padding:.7rem}.stimulus-card{padding:.7rem}}
-
-
-/* Enhanced jointed human illustrations: more natural proportions and joint-based motion. */
-.demo{overflow:hidden;background:linear-gradient(180deg,#f7fafc 0%,#eaf1f6 100%)}
-.demo .skin{fill:#d9a783;stroke:#80583f;stroke-width:1.2;stroke-linejoin:round}
-.demo .shirt{fill:#2867a8;stroke:#174777;stroke-width:1.5;stroke-linejoin:round}
-.demo .pants{fill:#334b65;stroke:#22384e;stroke-width:1.4;stroke-linejoin:round}
-.demo .shoe{fill:#263746;stroke:#152331;stroke-width:1.2}
-.demo .joint-line{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:11}
-.demo .skin-line{stroke:#d9a783;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.demo .shirt-line{stroke:#2867a8;stroke-width:13;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.demo .pants-line{stroke:#334b65;stroke-width:11;stroke-linecap:round;stroke-linejoin:round;fill:none}
-.demo .floor-shadow{fill:#cbd7e1;opacity:.75}
-.demo .movement-arrow{stroke:#087e8b;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-@keyframes realisticHeadTurn{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
-@keyframes realisticWeightShift{0%,100%{transform:translateX(-5px) rotate(-1.5deg)}50%{transform:translateX(5px) rotate(1.5deg)}}
-@keyframes realisticSitStand{0%,12%{transform:translate(0px,0px) rotate(0deg)}32%,48%{transform:translate(16px,-24px) rotate(-7deg)}62%,72%{transform:translate(22px,-40px) rotate(0deg)}90%,100%{transform:translate(0px,0px) rotate(0deg)}}
-@keyframes realisticKneeA{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-18deg)}}
-@keyframes realisticKneeB{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(14deg)}}
-@keyframes realisticArmA{0%,100%{transform:rotate(-18deg)}50%{transform:rotate(18deg)}}
-@keyframes realisticArmB{0%,100%{transform:rotate(18deg)}50%{transform:rotate(-18deg)}}
-.real-head{transform-box:view-box;transform-origin:160px 57px;animation:realisticHeadTurn calc(3.6s / var(--preview-speed)) ease-in-out infinite}
-.real-weight{transform-box:view-box;transform-origin:160px 103px;animation:realisticWeightShift calc(4s / var(--preview-speed)) ease-in-out infinite}
-.real-sitstand{transform-box:view-box;transform-origin:117px 105px;animation:realisticSitStand calc(6.5s / var(--preview-speed)) cubic-bezier(.45,0,.55,1) infinite}
-.real-leg-a,.real-arm-b{transform-box:view-box;transform-origin:158px 87px;animation:realisticKneeA calc(1.35s / var(--preview-speed)) ease-in-out infinite}
-.real-leg-b,.real-arm-a{transform-box:view-box;transform-origin:158px 87px;animation:realisticKneeB calc(1.35s / var(--preview-speed)) ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){.real-head,.real-weight,.real-sitstand,.real-leg-a,.real-leg-b,.real-arm-a,.real-arm-b{animation:none!important}}
-
-
-.three-panel{background:#eef4f8;border:1px solid #d5e0e8;border-radius:16px;padding:1rem}
-.three-layout{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:1rem;align-items:start}
-.three-view-wrap{position:relative;min-width:0;background:linear-gradient(#f7fbff,#e6eef5);border:1px solid #cddbe5;border-radius:14px;overflow:hidden}
-#human3dView{height:430px;min-height:300px;touch-action:pan-y}#human3dView canvas{display:block;width:100%;height:100%}
-.three-status{position:absolute;left:.65rem;bottom:.55rem;background:#ffffffdc;padding:.3rem .55rem;border-radius:7px;font-size:.82rem;color:#34495e;pointer-events:none}
-.three-controls{background:white;border:1px solid var(--line);border-radius:12px;padding:1rem;display:grid;gap:.5rem}
-.three-controls label{font-weight:650;font-size:.92rem}.three-controls output{color:var(--teal);font-weight:500;margin-left:.3rem}.three-controls input[type=range]{width:100%;accent-color:var(--teal)}
-.three-controls select{width:100%;font:inherit;border:1px solid var(--line);border-radius:9px;padding:.6rem;background:#fff}
-.three-buttons{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0}.three-buttons button{flex:1}
-@media(max-width:760px){.three-layout{grid-template-columns:1fr}#human3dView{height:340px}}
-
-
-/* Mobile-first refinements: touch-friendly controls, readable cards, and a usable 3D viewport. */
-html{scroll-behavior:smooth;scroll-padding-top:1rem}
-header{padding:clamp(1.2rem,5vw,2rem) max(1rem,calc((100% - 1100px)/2))}
-main{padding:clamp(.65rem,3vw,1rem);min-width:0}
-.tools input,.tools select,button{min-height:44px;max-width:100%}
-.tools input[type=search]{flex:1 1 100%;min-width:0}
-.tools select{flex:1 1 100%;min-width:0}
-.card{min-width:0;overflow-wrap:anywhere}
-.card h2{line-height:1.3}
-.card ol,.card ul{padding-left:1.15rem}
-.card li{padding-left:.1rem;margin:.25rem 0}
-.demo{min-width:0}.demo svg{height:auto;min-height:135px;max-height:210px}
-.demo-controls{grid-template-columns:1fr;gap:.75rem;padding:.8rem}
-.demo-controls>*{min-width:0;grid-column:1!important}
-.demo-controls input[type=range],.stimulus-controls input[type=range],.three-controls input[type=range]{min-height:30px;width:100%;touch-action:pan-y}
-.stimulus-grid,.grid{grid-template-columns:minmax(0,1fr)}
-.stimulus-card,.stimulus-panel,.three-controls,.three-view-wrap{min-width:0}
-.stimulus-card canvas{width:100%;max-width:100%;touch-action:pan-y}
-.three-layout{grid-template-columns:minmax(0,1fr)!important;gap:.75rem}
-#human3dView{width:100%;height:clamp(260px,72vw,420px);min-height:260px;touch-action:pan-y;overflow:hidden;border-radius:12px}
-.three-controls select,.three-controls input,.three-controls button{width:100%;min-height:44px}
-.three-buttons{display:grid;grid-template-columns:1fr 1fr}
-.log{grid-template-columns:minmax(0,1fr)}
-.log input,.log select,textarea{width:100%;min-width:0;min-height:44px}
-.footer{overflow-wrap:anywhere}
-@media(min-width:600px){.tools input[type=search]{flex:2 1 260px}.tools select{flex:1 1 190px}.demo-controls{grid-template-columns:1.2fr 1fr;}.demo-controls>*{grid-column:auto!important}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.log{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:900px){.demo-controls{grid-template-columns:1.4fr 1fr 1fr auto}.three-layout{grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr)!important}.log{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(hover:none){button:hover{filter:none}}
-
-
-/* App-style single-exercise navigation and clinical mobile layout */
-body>header{display:none}
-.appbar{position:sticky;top:0;z-index:50;background:#102a43;color:#fff;padding:.65rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;box-shadow:0 2px 10px #102a4325}
-.appbar .brand{font-weight:750;font-size:1rem}.appbar button{background:#fff;color:#102a43;border:0;min-height:42px}
-.app-home{max-width:760px;margin:0 auto;padding:1rem .85rem 2rem}
-.app-home h1{font-size:1.55rem;line-height:1.2;margin:.4rem 0}.app-home .lead{color:var(--muted);margin:.4rem 0 1rem}
-.app-list{display:grid;grid-template-columns:1fr;gap:.65rem;margin:1rem 0}
-.app-exercise{display:flex;align-items:center;gap:.8rem;text-align:left;width:100%;padding:.85rem;border:1px solid var(--line);border-radius:14px;background:#fff;min-height:74px;box-shadow:0 2px 8px #102a4308}
-.app-exercise .num{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:11px;background:#eaf2ff;color:#1849a9;font-weight:800}
-.app-exercise .details{flex:1;min-width:0}.app-exercise .details strong{display:block;line-height:1.25}.app-exercise .details small{display:block;color:var(--muted);margin-top:.2rem}
-.app-exercise .chev{font-size:1.2rem;color:#536579}
-.app-detail{max-width:760px;margin:0 auto;padding:.8rem .75rem 2rem}
-.app-detail .card{box-shadow:none;border-radius:16px;padding:1rem}
-.app-detail .card h2{font-size:1.3rem;line-height:1.3}
-.app-detail .demo{margin:.8rem 0}.app-detail .demo svg{max-height:240px}
-.app-nav{display:flex;gap:.6rem;align-items:center;justify-content:space-between;margin:.4rem 0 .8rem}
-.app-nav button{min-height:46px}.app-nav .back{background:#edf3f8}
-.app-count{font-size:.85rem;color:var(--muted);font-weight:650}
-.app-step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.85rem 0}
-.posture-steps{margin:1rem 0;padding:.8rem;border:1px solid #d7e2eb;border-radius:14px;background:#fff}.app-step{border:1px solid #d7e2eb;border-radius:12px;background:#f7fafc;padding:.55rem .45rem;text-align:center;min-width:0}
-.app-step svg{width:100%;height:145px;display:block;margin:auto;background:#f1f6fa;border-radius:10px}
-.app-step b{display:block;font-size:.84rem;margin:.3rem 0 .15rem}
-.app-step small{display:block;font-size:.75rem;line-height:1.35;color:#536579}
-.app-detail .card ol{padding-left:1.25rem}.app-detail .card li{margin:.5rem 0;padding-left:.15rem}
-.app-detail .dose,.app-detail .caution{font-size:.95rem}
-.app-home .alert{font-size:.92rem}
-.app-view{display:none!important}.app-view.active{display:block!important}
-.app-home .tools,.app-detail .tools{display:none}
-.app-detail .demo-controls{display:none}
-.app-bottom{max-width:760px;margin:0 auto;padding:0 .75rem 1.5rem;color:var(--muted);font-size:.82rem}
-@media(max-width:430px){.app-step-grid{gap:.35rem}.app-step{padding:.4rem .25rem}.app-step svg{height:82px}.app-step b{font-size:.78rem}.app-step small{font-size:.7rem}.app-detail .card{padding:.8rem}}
-@media(min-width:700px){.app-list{grid-template-columns:1fr 1fr}}
-
-
-
-/* Large, low-clutter visual instructions for posture exercises. */
-.simple-visual-guide{border:1px solid #d5dee6;border-radius:16px;background:#fff;padding:1rem;margin:1rem 0}
-.simple-visual-guide h3{font-size:1.08rem;margin:0 0 .85rem;color:#173b5b}
-.visual-main{max-width:760px;margin:0 auto}
-.visual-main img{display:block;width:100%;height:auto;max-height:390px;object-fit:contain;border:1px solid #e1e8ee;border-radius:12px;background:#fff}
-.visual-main figcaption{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;margin-top:.55rem}
-.visual-main figcaption span{font-size:.9rem;font-weight:700;text-align:center;background:#edf5fb;border-radius:9px;padding:.55rem .25rem}
-.movement-sequence{display:flex;align-items:stretch;justify-content:center;gap:.55rem}
-.movement-step{flex:1;min-width:0;border:1px solid #d5e0e9;border-radius:13px;background:#f7fafc;padding:.8rem;text-align:center}
-.movement-sequence .movement-step{animation:stepHighlight 9s ease-in-out infinite}
-.movement-sequence .movement-step:nth-child(3){animation-delay:3s}
-.movement-sequence .movement-step:nth-child(5){animation-delay:6s}
-@keyframes stepHighlight{0%,28%,100%{background:#f7fafc;border-color:#d5e0e9;box-shadow:none}8%,20%{background:#eaf4ff;border-color:#2877c7;box-shadow:0 0 0 3px rgba(40,119,199,.13)}}
-@media(prefers-reduced-motion:reduce){.movement-sequence .movement-step{animation:none!important}}
-
-.movement-step strong{display:block;font-size:1rem;color:#183e5d;margin:.35rem 0}
-.movement-step p{font-size:.9rem;line-height:1.45;margin:.25rem 0;color:#354b5e}
-.step-number{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#1769aa;color:white;font-weight:800;font-size:1.1rem}
-.movement-arrow{align-self:center;color:#1769aa;font-size:1.8rem;font-weight:800}
-.movement-sequence.vertical{flex-direction:column;align-items:stretch;max-width:520px;margin:auto}
-.movement-sequence.vertical .movement-arrow{align-self:center;line-height:1}
-.visual-source{font-size:.8rem;line-height:1.5;color:#586b7a;margin:.75rem 0 0}
-.visual-source a{color:#145da0;text-decoration:underline}
-.visual-steps{margin-top:.8rem;border-top:1px solid #e1e8ee;padding-top:.65rem}
-.visual-steps summary{font-weight:700;color:#174a73;cursor:pointer;padding:.35rem 0}
-.visual-steps li{margin:.45rem 0;line-height:1.5}
-@media(max-width:520px){.movement-sequence:not(.vertical){flex-direction:column}.movement-arrow{transform:rotate(90deg);align-self:center}.visual-main figcaption{grid-template-columns:1fr}.simple-visual-guide{padding:.75rem}}
-/* Larger, readable posture sequences on phones; retain a three-column layout on wider screens. */
-.posture-steps{padding:1rem;margin:1.1rem 0}
-.posture-steps .app-step-grid{display:grid;grid-template-columns:1fr;gap:.8rem}
-.posture-steps .app-step{display:grid;grid-template-columns:minmax(125px,42%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:.85rem;align-items:center;text-align:left;padding:.75rem;min-height:170px}
-.posture-steps .app-step svg{grid-column:1;grid-row:1 / span 2;width:100%;height:150px;max-height:none}
-.posture-steps .app-step b{grid-column:2;grid-row:1;font-size:1rem;align-self:end}
-.posture-steps .app-step small{grid-column:2;grid-row:2;font-size:.9rem;line-height:1.5;align-self:start}
-@media(min-width:700px){
- .posture-steps .app-step-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
- .posture-steps .app-step{display:flex;flex-direction:column;text-align:center;min-height:0;padding:.8rem}
- .posture-steps .app-step svg{height:190px;max-height:none}
- .posture-steps .app-step b{font-size:.95rem}
- .posture-steps .app-step small{font-size:.82rem}
-}
-@media(max-width:360px){
- .posture-steps .app-step{grid-template-columns:minmax(105px,40%) minmax(0,1fr);column-gap:.55rem;padding:.55rem}
- .posture-steps .app-step svg{height:135px}
-}
-
-/* Professional rehabilitation app visual system */
-:root{--app-navy:#123d63;--app-blue:#176eb3;--app-border:#d8e3ed;--app-surface:#f5f8fb;--app-text:#1d3448}
-.app-detail{max-width:1120px;margin:0 auto;padding:1rem clamp(.75rem,2vw,1.5rem) 2.2rem;color:var(--app-text)}
-.app-detail .card{border:1px solid var(--app-border);border-radius:20px;background:#fff;box-shadow:0 8px 26px rgba(24,58,88,.07);padding:clamp(1rem,2vw,1.5rem)}
-.app-detail .card h2{font-size:clamp(1.35rem,2.4vw,1.9rem);color:var(--app-navy);letter-spacing:-.02em}
-.app-nav{padding:.55rem .7rem;border:1px solid var(--app-border);border-radius:16px;background:#f7fafd}
-.app-nav button{border-radius:12px!important;font-weight:700;box-shadow:0 2px 7px rgba(12,48,77,.08)}
-.app-count{font-size:.9rem;font-weight:750;color:#49657d}
-.simple-visual-guide{border:1px solid var(--app-border);border-radius:18px;background:#fff;padding:clamp(.85rem,2vw,1.3rem);box-shadow:0 4px 16px rgba(20,54,83,.05)}
-.simple-visual-guide h3{font-size:1.15rem;color:var(--app-navy);margin:0 0 1rem}
-.sit-stand-media{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:1rem;align-items:start}
-.sit-stand-media .visual-main{max-width:none}
-.sit-stand-media .visual-main img{width:100%;max-height:330px;object-fit:contain;background:#f7f9fb;border-radius:14px}
-.movement-player{border:1px solid #c9dff0;border-radius:16px;overflow:hidden;background:#f3f9fe}
-.movement-player-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;padding:.85rem 1rem;background:#e5f2fc;color:var(--app-navy)}
-.movement-player-head span{font-size:.76rem;color:#526e85}
-.movement-player video{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#eaf2f8}
-.movement-player p{font-size:.85rem;line-height:1.5;padding:.2rem 1rem .8rem;margin:0;color:#425d73}
-@media(max-width:760px){.sit-stand-media{grid-template-columns:1fr}.movement-player video{max-height:280px}}
-
-/* Make the sit-to-stand visual section unmistakable and full-width. */
-#exerciseStage .simple-visual-guide{display:block!important;visibility:visible!important;opacity:1!important;width:100%;max-width:none;margin:1rem 0 1.25rem;padding:1rem;border:2px solid #b9d5e9;border-radius:18px;background:#fff;position:relative;z-index:1}
-#exerciseStage .simple-visual-guide h3{display:block!important;font-size:1.2rem;color:#123d63;margin:0 0 .85rem}
-#exerciseStage .sit-stand-media{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:1rem;align-items:start}
-#exerciseStage .sit-stand-media .visual-main img{width:100%;max-height:380px;object-fit:contain}
-#exerciseStage .movement-player{display:block!important;visibility:visible!important;min-width:0}
-#exerciseStage .movement-player video{width:100%;display:block;min-height:180px;max-height:320px}
-@media(max-width:760px){#exerciseStage .sit-stand-media{grid-template-columns:1fr}#exerciseStage .movement-player video{max-height:260px}}
-
-.movement-player .movement-animation{display:block;width:100%;height:auto;aspect-ratio:960/430;object-fit:contain;background:#eaf2f8}
-
-/* Click-to-play movement video: retain the existing card layout. */
-.video-click-wrap{position:relative;background:#eaf2f8;min-height:190px}
-.video-click-wrap video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#eaf2f8}
-.video-play-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.65rem;border:0;background:linear-gradient(0deg,rgba(12,43,66,.48),rgba(12,43,66,.10));color:#fff;font:700 1rem system-ui;cursor:pointer}
-.video-play-overlay .play-symbol{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#176da9;color:#fff;font-size:1.65rem;padding-left:4px;box-shadow:0 4px 16px #173b5c55}
-.video-play-overlay[hidden]{display:none}
-.video-click-wrap.is-playing .video-play-overlay{display:none}
-.video-click-wrap video:focus-visible,.video-play-overlay:focus-visible{outline:3px solid #f0b429;outline-offset:3px}
-
-/* Consistent illustrated movement sequences for every exercise module. */
-.visual-illustration-guide{display:block!important;margin:1.2rem 0;padding:1rem;border:1px solid #c9dff0;border-radius:18px;background:#f8fbfd}
-.visual-illustration-guide h3{margin:.1rem 0 .45rem;color:var(--app-navy)}
-.visual-intro{margin:.2rem 0 1rem;color:#526e85;font-size:.9rem;line-height:1.5}
-.visual-stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
-.visual-stage-card{min-width:0;overflow:hidden;border:1px solid #d7e4ee;border-radius:14px;background:#fff}
-.visual-stage-card svg{display:block;width:100%;height:auto;min-height:130px;background:#f4f8fb}
-.visual-stage-copy{padding:.75rem .8rem .85rem;display:grid;grid-template-columns:auto 1fr;column-gap:.5rem;align-items:center}
-.visual-stage-copy .step-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#176da9;color:#fff;font-size:.78rem;font-weight:700}
-.visual-stage-copy strong{color:#183d5c;font-size:.92rem}
-.visual-stage-copy p{grid-column:1/-1;margin:.5rem 0 0;color:#52677a;font-size:.82rem;line-height:1.45}
-.exercise-illustration{max-height:185px}
-@media(max-width:760px){.visual-stage-grid{grid-template-columns:1fr}.visual-stage-card{display:grid;grid-template-columns:minmax(115px,.9fr) minmax(0,1.1fr);align-items:center}.visual-stage-card svg{height:100%;min-height:135px;object-fit:contain}.visual-stage-copy{padding:.65rem}.visual-stage-copy p{font-size:.8rem}}
-@media(min-width:761px) and (max-width:980px){.visual-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-/* Click-to-play sequence for the three static exercise illustrations. */
-.illustration-play-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.8rem 0 1rem}
-.illustration-play-controls button{min-height:42px}.illustration-play-controls button:disabled{opacity:.55;cursor:not-allowed}
-.visual-play-status{font-size:.86rem;color:#536579;flex:1 1 220px}
-.visual-stage-card{transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
-.visual-stage-card.is-active{border-color:#1769aa;background:#edf6ff;box-shadow:0 0 0 3px #1769aa20}
-.visual-stage-card.is-active svg{animation:stageMotionPreview 1.8s ease-in-out infinite}
-@keyframes stageMotionPreview{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.012)}}
-@media(prefers-reduced-motion:reduce){.visual-stage-card.is-active svg{animation:none!important}.visual-stage-card{transition:none}}
-
-.exercise-motion-player{margin-top:1rem}
-.motion-stage-screen{display:grid;justify-items:center;padding:1rem;background:linear-gradient(180deg,#f8fbfd,#eaf2f8)}
-.motion-stage-visual{width:min(100%,560px);min-height:230px;display:grid;place-items:center}
-.motion-stage-visual svg{width:100%;max-height:300px;display:block}
-.motion-stage-caption{font-weight:700;color:#183d5c;text-align:center;margin:.4rem 0}
-.motion-player-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;padding:.8rem 1rem}
-.sequence-status{font-size:.82rem;color:#52677a;flex:1 1 180px}
-.sequence-pause:disabled{opacity:.5;cursor:not-allowed}
-@media(max-width:600px){.motion-stage-visual{min-height:180px}.motion-stage-visual svg{max-height:230px}}
-/* Use real clinical/NHS human-photo references where a suitable sequence exists. */
-.visual-illustration-guide.has-clinical-photos .visual-stage-grid{display:none}
-.visual-illustration-guide.has-clinical-photos .simple-visual-guide{margin:1rem 0 0}
-.visual-illustration-guide.has-clinical-photos .photo-triptych img,
-.visual-illustration-guide.has-clinical-photos .visual-main img{max-height:360px;object-fit:contain}
-.visual-illustration-guide.has-clinical-photos .photo-triptych figcaption span,
-.visual-illustration-guide.has-clinical-photos .photo-sequence-item{transition:box-shadow .25s ease,border-color .25s ease}
-.visual-illustration-guide.has-clinical-photos .photo-triptych figcaption span.is-active,
-.visual-illustration-guide.has-clinical-photos .photo-sequence-item.is-active{border-color:#1769aa;box-shadow:0 0 0 3px #1769aa25}
-@media(max-width:760px){
- .visual-illustration-guide.has-clinical-photos .photo-sequence{grid-template-columns:1fr}
- .visual-illustration-guide.has-clinical-photos .photo-sequence-item{display:grid;grid-template-columns:minmax(110px,.9fr) minmax(0,1.1fr);align-items:center}
- .visual-illustration-guide.has-clinical-photos .photo-sequence-item img{height:125px}
-}
-/* Photographic exercise panels styled to match the sit-to-stand reference panel. */
-.photo-sequence{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.2rem 0 .7rem}
-.photo-sequence-item{margin:0;min-width:0;border:1px solid #dce6ee;border-radius:12px;overflow:hidden;background:#f7fafc}
-.photo-sequence-item img{display:block;width:100%;height:190px;object-fit:contain;background:#eef4f8}
-.photo-sequence-item figcaption{padding:.55rem .65rem;text-align:center;font-size:.86rem;font-weight:700;color:#183d5c;background:#edf5fb;line-height:1.35}
-.photo-sequence-note{font-size:.88rem;color:#425d73;background:#f3f8fc;border-left:3px solid #7aa8c7;padding:.65rem .8rem;margin:.75rem 0;border-radius:0 8px 8px 0}
-.clinical-photo{max-width:520px;margin:.2rem auto .7rem}
-.clinical-photo img{width:100%;max-height:360px;object-fit:contain;background:#f3f7fa;border-radius:12px}
-@media(max-width:760px){.photo-sequence{grid-template-columns:1fr}.photo-sequence-item{display:grid;grid-template-columns:minmax(110px,.85fr) minmax(0,1.15fr);align-items:center}.photo-sequence-item img{height:130px}.photo-sequence-item figcaption{text-align:left;padding:.65rem}}
-
-/* Click-to-play stage highlighting for photographic exercise sequences. */
-.photo-sequence-controls{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.2rem 0 .8rem}
-.photo-sequence-controls button{min-height:40px;border-radius:10px;padding:.55rem .9rem;font-weight:700}
-.photo-sequence-controls button:disabled{opacity:.5;cursor:not-allowed}
-.photo-sequence-status{flex:1 1 200px;font-size:.84rem;color:#526e85}
-.photo-sequence-item,.photo-triptych figcaption span{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease}
-.photo-sequence-item.is-active{border:2px solid #176da9;background:#eaf5fd;box-shadow:0 0 0 3px #176da920}
-.photo-triptych{max-width:760px;margin:.2rem auto .7rem}
-.photo-triptych img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border:1px solid #dce6ee;border-radius:12px;background:#f3f7fa}
-.photo-triptych figcaption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem;margin-top:.55rem}
-.photo-triptych figcaption span{padding:.55rem .45rem;text-align:center;background:#edf5fb;border-radius:9px;font-size:.86rem;font-weight:650;color:#183d5c;line-height:1.35}
-.photo-triptych figcaption span.is-active{background:#eaf5fd;outline:2px solid #176da9;border-radius:8px}
-.open-vision-lab-from-guide{display:block;width:100%;margin:.8rem 0 0;min-height:44px;border-radius:10px;background:#eaf3fb;color:#174a73;font-weight:750}
-@media(max-width:760px){.photo-triptych figcaption{grid-template-columns:1fr}.photo-triptych figcaption span{text-align:left}.photo-sequence-item img{height:150px}}
-
-/* Final visual polish: calm, consistent, clinician-friendly exercise cards. */
-#exerciseStage .simple-visual-guide,#exerciseStage .visual-illustration-guide{max-width:100%;padding:clamp(.8rem,2vw,1.25rem);border:1px solid #d8e3ec;border-radius:16px;background:#fff;box-shadow:0 2px 10px rgba(24,53,77,.045)}
-#exerciseStage .simple-visual-guide h3,#exerciseStage .visual-illustration-guide h3{font-size:1.08rem;line-height:1.35;margin:0 0 .65rem;color:#163b59}
-#exerciseStage .visual-intro{max-width:70ch;margin:0 0 .85rem;font-size:.88rem;color:#52677a}
-#exerciseStage .photo-sequence-controls,#exerciseStage .illustration-play-controls{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:.65rem 0 .85rem;padding:.55rem .65rem;border:1px solid #e1e9ef;border-radius:12px;background:#f7fafc}
-#exerciseStage .photo-sequence-controls button,#exerciseStage .illustration-play-controls button{min-height:40px;padding:.5rem .85rem;border-radius:9px;font-size:.88rem}
-#exerciseStage .photo-sequence-status,#exerciseStage .visual-play-status{font-size:.8rem;line-height:1.35;color:#5b6f80;flex:1 1 180px}
-#exerciseStage .photo-sequence-item,#exerciseStage .visual-stage-card{border:1px solid #dce5ec;border-radius:12px;box-shadow:none;background:#fff}
-#exerciseStage .photo-sequence-item img{background:#f5f8fa;max-height:220px;object-fit:contain}
-#exerciseStage .photo-sequence-item figcaption,#exerciseStage .photo-triptych figcaption span{font-size:.82rem;line-height:1.4;color:#29465d;background:#f2f6f9}
-#exerciseStage .photo-sequence-item.is-active,#exerciseStage .visual-stage-card.is-active{border:2px solid #2775a8;background:#f1f8fc;box-shadow:0 0 0 2px rgba(39,117,168,.08)}
-#exerciseStage .photo-triptych{max-width:720px}
-#exerciseStage .photo-triptych img{max-height:300px;background:#f5f8fa;border-color:#dce5ec}
-#exerciseStage .visual-stage-grid{gap:.65rem}
-#exerciseStage .visual-stage-card svg{min-height:0;max-height:170px;background:#f5f8fa}
-#exerciseStage .visual-stage-copy{padding:.65rem .7rem}
-#exerciseStage .visual-stage-copy strong{font-size:.86rem}
-#exerciseStage .visual-stage-copy p{font-size:.78rem;line-height:1.4}
-#exerciseStage .visual-stage-card.is-active svg{animation:none}
-#exerciseStage .movement-player{border:1px solid #dce5ec;border-radius:14px;background:#f7fafc}
-#exerciseStage .movement-player-head{background:#edf4f8;padding:.7rem .85rem}
-#exerciseStage .video-click-wrap{min-height:150px}
-#exerciseStage .video-play-overlay{background:rgba(16,42,67,.28);gap:.45rem}
-#exerciseStage .video-play-overlay .play-symbol{width:52px;height:52px;font-size:1.35rem;box-shadow:none}
-#exerciseStage .visual-source{font-size:.78rem;line-height:1.45;color:#617386}
-#exerciseStage .photo-sequence-note{font-size:.82rem;line-height:1.45;border-radius:8px}
-@media(max-width:760px){#exerciseStage .visual-stage-grid{grid-template-columns:1fr}#exerciseStage .visual-stage-card{grid-template-columns:minmax(105px,.8fr) minmax(0,1.2fr)}#exerciseStage .photo-triptych figcaption{grid-template-columns:1fr}#exerciseStage .photo-triptych figcaption span{text-align:left}}
-@media(prefers-reduced-motion:reduce){#exerciseStage .visual-stage-card,#exerciseStage .photo-sequence-item,#exerciseStage .photo-triptych figcaption span{transition:none!important}#exerciseStage .visual-stage-card svg{animation:none!important}}
-
-/* Unified storyboard layout inspired by the supplied VRT reference screen. */
-.visual-illustration-guide{display:block!important;background:#f7fafd;border:1px solid #c8dbea;border-radius:20px;padding:clamp(.8rem,1.8vw,1.25rem);margin:1rem 0}
-.visual-illustration-guide>h3{font-size:clamp(1.15rem,2vw,1.45rem);color:#123d63;margin:.15rem 0 .45rem}
-.visual-intro{font-size:.9rem;line-height:1.5;color:#526b80;margin:.25rem 0 .9rem}
-.illustration-play-controls{margin:.5rem 0 .9rem}
-.visual-board{display:grid;grid-template-columns:minmax(0,3fr) minmax(230px,1fr);gap:.85rem;align-items:stretch}
-.visual-stage-grid{grid-column:1;grid-row:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;align-items:stretch}
-.visual-stage-card{border:1px solid #d3e0eb;border-radius:16px;background:#fff;box-shadow:0 3px 12px rgba(24,58,88,.06);display:flex;flex-direction:column}
-.visual-stage-card svg{width:100%;height:auto;min-height:185px;max-height:245px;object-fit:contain;background:linear-gradient(180deg,#f5f9fc,#eaf2f8)}
-.visual-stage-copy{padding:.65rem .7rem .8rem;display:grid;grid-template-columns:30px 1fr;gap:.35rem .5rem;align-items:center}
-.visual-stage-copy .step-number{width:28px;height:28px;font-size:.9rem}
-.visual-stage-copy strong{font-size:.95rem;color:#173d5b}
-.visual-stage-copy p{font-size:.84rem;line-height:1.45;color:#425c72;margin:.25rem 0 0;grid-column:1/-1}
-.exercise-motion-player{grid-column:2;grid-row:1;margin:0;border:1px solid #9fcce5;border-radius:16px;background:#eaf6fc;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.exercise-motion-player .movement-player-head{background:#d7edf9;color:#123d63;padding:.8rem .9rem;display:flex;flex-direction:column;gap:.2rem}
-.exercise-motion-player .movement-player-head strong{font-size:1.05rem}
-.exercise-motion-player .movement-player-head span{font-size:.76rem;color:#4e6c82}
-.motion-stage-screen{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:.55rem;background:linear-gradient(180deg,#f4fbff,#e5f2fa)}
-.motion-stage-visual{width:100%;min-height:220px;display:grid;place-items:center}
-.motion-stage-visual svg{width:100%;max-height:260px;display:block}
-.motion-stage-caption{font-size:.9rem;font-weight:750;color:#173d5b;text-align:center;margin:.4rem 0}
-.motion-player-controls{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.7rem}
-.motion-player-controls button{min-height:42px}
-.motion-player-controls .sequence-replay{grid-column:1/-1}
-.sequence-status{grid-column:1/-1;font-size:.78rem;line-height:1.4;color:#526b80}
-.exercise-motion-player>p{font-size:.78rem;line-height:1.45;color:#526b80;padding:0 .8rem .75rem;margin:0}
-.clinical-reference-details{margin:.8rem 0 0;border:1px solid #d5e2ec;border-radius:12px;background:#fff;padding:.7rem .85rem}
-.clinical-reference-details summary{font-weight:700;color:#174a73;cursor:pointer}
-.clinical-reference-details .simple-visual-guide{margin:.5rem 0 0;border:0;padding:.25rem;background:transparent;box-shadow:none}
-.visual-board-clinician{display:block}
-.visual-board-clinician .visual-stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media(max-width:850px){.visual-board{grid-template-columns:1fr}.visual-stage-grid{grid-column:1;grid-row:auto}.exercise-motion-player{grid-column:1;grid-row:auto}.motion-stage-visual{min-height:180px}.motion-stage-visual svg{max-height:230px}}
-@media(max-width:560px){.visual-stage-grid,.visual-board-clinician .visual-stage-grid{grid-template-columns:1fr}.visual-stage-card{display:grid;grid-template-columns:minmax(125px,.9fr) minmax(0,1.1fr);align-items:center}.visual-stage-card svg{height:100%;min-height:150px;max-height:190px}.visual-stage-copy{padding:.65rem}.visual-stage-copy p{font-size:.82rem}.exercise-motion-player{margin-top:.2rem}}
-
-/* Human illustration strips and image-driven sequence player */
-#exerciseStage .human-visual-guide{display:block!important;width:100%;margin:1rem 0;padding:clamp(.85rem,2vw,1.3rem);border:1px solid #c9dce9;border-radius:18px;background:#fff;box-shadow:0 5px 18px rgba(21,61,91,.06)}
-#exerciseStage .human-visual-guide h3{margin:.1rem 0 .6rem;color:#123d63;font-size:clamp(1.12rem,2vw,1.35rem)}
-.human-sequence-figure{margin:.8rem 0 1rem;border:1px solid #d7e4ee;border-radius:16px;overflow:hidden;background:#f4f8fb}
-.human-sequence-strip{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;background:#f3f7fa}
-.human-sequence-figure figcaption{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid #d8e3ec;background:#f8fbfd}
-.human-sequence-figure figcaption span{padding:.65rem .45rem;text-align:center;font-weight:750;color:#234760;font-size:.9rem}
-.human-sequence-figure figcaption span+span{border-left:1px solid #d8e3ec}
-.human-stage-instructions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin:.8rem 0 1rem}
-.human-stage-instruction{display:flex;gap:.65rem;align-items:flex-start;min-width:0;padding:.8rem;border:1px solid #dce6ed;border-radius:13px;background:#f9fbfd}
-.human-step-number{display:inline-flex;flex:0 0 30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:#176da9;color:#fff;font-weight:800}
-.human-stage-instruction strong{display:block;color:#173e5b;font-size:.93rem}
-.human-stage-instruction p{margin:.2rem 0 0;font-size:.86rem;line-height:1.4;color:#40576a}
-.human-motion-player{border:1px solid #bbd7e9;border-radius:16px;overflow:hidden;background:#f2f8fc}
-.human-motion-player .movement-player-head{background:#e2f1fb}
-.human-motion-frame{margin:.75rem auto 0;width:min(100%,610px);aspect-ratio:1.45/1;overflow:hidden;border:1px solid #d4e0e9;border-radius:13px;background:#e9f0f5}
-.human-motion-crop{width:100%;height:100%;background-repeat:no-repeat;background-size:300% 100%;background-position:0% 50%;transition:background-position .45s ease}
-.human-motion-caption{padding:.55rem .85rem;text-align:center;color:#173e5b;font-weight:800;font-size:1rem}
-.human-motion-player .motion-player-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem;padding:.65rem .85rem}
-.human-sequence-status{flex:1 1 100%;font-size:.83rem;color:#536b7e}
-.human-motion-note{margin:0;padding:.2rem .9rem .85rem;font-size:.79rem;color:#586c7d}
-.human-motion-player button:disabled{opacity:.55;cursor:not-allowed}
-.human-clinical-note{padding:.85rem 1rem;background:#fff7e8;border-left:4px solid #d58a24;border-radius:8px;color:#68470d}
-@media(max-width:720px){.human-stage-instructions{grid-template-columns:1fr}.human-sequence-figure figcaption span{font-size:.78rem;padding:.55rem .2rem}.human-motion-frame{aspect-ratio:1.35/1}}
-@media(prefers-reduced-motion:reduce){.human-motion-crop{transition:none}}
-
-/* Always-visible exercise switcher and reliable animation controls */
-#appDetail .app-nav{flex-wrap:wrap}
-#appDetail .exercise-jump-label{font-size:.8rem;font-weight:700;color:#526b7e;margin-left:auto}
-#appDetail #exerciseJump{min-width:min(48vw,240px);max-width:100%;min-height:42px;padding:.45rem .65rem;border:1px solid #b8cbd9;border-radius:10px;background:#fff;color:#173e5b;font:inherit}
-#appDetail .motion-player-controls button,#appDetail .illustration-play-controls button{min-height:42px}
-#appDetail .sequence-status,#appDetail .human-sequence-status{display:block;flex-basis:100%;margin-top:.25rem}
-@media(max-width:520px){#appDetail .app-nav{gap:.45rem}#appDetail #appCount{order:3;width:100%}#appDetail .exercise-jump-label{margin-left:0}#appDetail #exerciseJump{flex:1;min-width:0}}
-
-/* Robust, accessible exercise navigation */
-#appHome .app-exercise{position:relative;z-index:2;cursor:pointer;pointer-events:auto}
-#appHome .app-list{position:relative;z-index:2}
-#appDetail .app-nav{position:relative;z-index:3}
-#appDetail #exerciseJump{cursor:pointer;pointer-events:auto}
-#appDetail .alert{padding:1rem;border:1px solid #d77;border-radius:12px;background:#fff4f4;color:#742b2b}
-
-/* Keep original live SVG demos for vision tasks; ensure both exercise selectors are usable */
-#appHome #homeExerciseJump{display:block;position:relative;z-index:5;pointer-events:auto;cursor:pointer;color:#173e5b}
-#appHome label[for="homeExerciseJump"]{display:block;margin-top:.8rem;color:#173e5b}
-#appDetail .exercise-motion-player .motion-stage-screen{min-height:220px}
-
-/* Animated visual stimulus screens for gaze and visual-motion exercises */
-.visual-simulator{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);height:clamp(230px,37vw,330px);margin:1rem auto .35rem;border:2px solid #8caabd;border-radius:18px;background:#eaf3fa;box-shadow:inset 0 0 28px rgba(33,74,105,.12)}
-.visual-sim-backdrop{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#f8fbff,#dcebf5)}
-.visual-sim-pattern{position:absolute;inset:-25%;opacity:.45;background-image:radial-gradient(circle,#7897ad 1.5px,transparent 2px);background-size:28px 28px;transform:translateX(0)}
-.visual-sim-pattern-two{opacity:.18;background-size:46px 46px;background-position:14px 13px}
-.visual-sim-target{position:absolute;z-index:3;top:50%;left:50%;width:48px;height:48px;margin:-24px;border:3px solid #d28a27;border-radius:50%;background:#fff;box-shadow:0 2px 12px #7893a4;display:grid;place-items:center;color:#b66b0a;font-size:32px;font-weight:800}
-.visual-sim-target span{line-height:1}
-.visual-sim-target.target-two{display:none}
-.visual-sim-head{position:absolute;z-index:4;bottom:18%;left:calc(50% - 25px);width:50px;height:54px;border-radius:48% 48% 42% 42%;background:#28749c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 8px #66869a}
-.visual-sim-head span{font-size:23px;line-height:1}
-.visual-sim-head small{font-size:8px;font-weight:800;letter-spacing:.08em}
-.visual-sim-direction{position:absolute;z-index:4;bottom:8%;left:50%;transform:translateX(-50%);font-size:25px;color:#246d95;font-weight:900}
-.visual-sim-label{position:absolute;z-index:4;top:12px;left:0;right:0;text-align:center;font-size:.82rem;font-weight:750;color:#234d68}
-.visual-sim-status{font-size:.85rem;font-weight:650;color:#31566e;text-align:center;padding:.35rem .6rem}
-.visual-simulator.is-playing .visual-sim-head{animation:visualHeadSweep 2.2s ease-in-out infinite alternate}
-.visual-simulator.is-playing .visual-sim-direction{animation:visualArrowPulse 1.1s ease-in-out infinite}
-.visual-simulator.vor-x1.is-playing .visual-sim-target,.visual-simulator.hypofunction.is-playing .visual-sim-target{animation:targetFocus 1.2s ease-in-out infinite}
-.visual-simulator.vor-x2 .visual-sim-target{animation:none}
-.visual-simulator.vor-x2.is-playing .visual-sim-target{animation:targetOpposite 2.2s ease-in-out infinite alternate}
-.visual-simulator.vor-x2.is-playing .visual-sim-head{animation:visualHeadSweep 2.2s ease-in-out infinite alternate-reverse}
-.visual-simulator.eye-shifts .visual-sim-target.target-two{display:grid;left:76%;top:43%}
-.visual-simulator.eye-shifts .visual-sim-target.target-one{left:24%;top:43%}
-.visual-simulator.eye-shifts.is-playing .visual-sim-target.target-one{animation:eyeTargetPulse 1.5s ease-in-out infinite alternate}
-.visual-simulator.eye-shifts.is-playing .visual-sim-target.target-two{animation:eyeTargetPulse 1.5s ease-in-out infinite alternate-reverse}
-.visual-simulator.habituation.is-playing .visual-sim-pattern,.visual-simulator.pppd.is-playing .visual-sim-pattern{animation:visualDrift 5s linear infinite}
-.visual-simulator.optokinetic .visual-sim-pattern{inset:-40%;opacity:.72;background-image:repeating-linear-gradient(90deg,#397b9f 0 16px,#f7fbff 16px 42px);background-size:auto}
-.visual-simulator.optokinetic .visual-sim-pattern-two{display:none}
-.visual-simulator.optokinetic.is-playing .visual-sim-pattern{animation:opticFlow 3.5s linear infinite}
-.visual-simulator.pppd .visual-sim-pattern{opacity:.24;background-size:56px 56px}
-.visual-simulator.pppd.is-playing .visual-sim-pattern-two{animation:visualDriftReverse 8s linear infinite}
-.visual-simulator.is-playing .visual-sim-label{animation:labelSoftPulse 2s ease-in-out infinite}
-@keyframes visualHeadSweep{from{transform:translateX(-82px) rotate(-9deg)}to{transform:translateX(82px) rotate(9deg)}}
-@keyframes visualArrowPulse{50%{opacity:.25;transform:translateX(-50%) scale(1.2)}}
-@keyframes targetFocus{50%{box-shadow:0 0 0 9px rgba(210,138,39,.14),0 2px 12px #7893a4}}
-@keyframes targetOpposite{from{transform:translateX(-95px)}to{transform:translateX(95px)}}
-@keyframes eyeTargetPulse{from{transform:scale(.82);opacity:.55}to{transform:scale(1.13);opacity:1}}
-@keyframes visualDrift{from{transform:translateX(-5%) translateY(-2%)}to{transform:translateX(5%) translateY(2%)}}
-@keyframes visualDriftReverse{from{transform:translateX(5%) translateY(2%)}to{transform:translateX(-5%) translateY(-2%)}}
-@keyframes opticFlow{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
-@keyframes labelSoftPulse{50%{opacity:.55}}
-@media(max-width:600px){.visual-simulator{height:230px}.visual-sim-target{width:40px;height:40px;margin:-20px}.visual-sim-head{bottom:17%}}
-@media(prefers-reduced-motion:reduce){.visual-simulator.is-playing *{animation-duration:8s!important;animation-iteration-count:1!important}}
-
-/* Professional in-app VRT human demonstration panel */
-.vrt-human-guide{padding:1rem;background:#fff;border:1px solid #d8e3ec;border-radius:18px}
-.vrt-animation-host{min-width:0}.vrt-motion-card{background:#f5f8fb;border:1px solid #d8e3ec;border-radius:16px;padding:1rem;color:#182535}
-.vrt-motion-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:.8rem;margin-bottom:.8rem}.vrt-motion-heading h3{margin:.15rem 0;font-size:1.12rem;color:#173b5b}.vrt-motion-heading p{margin:.2rem 0;color:#536579;font-size:.9rem}.vrt-eyebrow{font-size:.7rem;letter-spacing:.08em;font-weight:800;color:#087e8b}.vrt-motion-count{white-space:nowrap;border-radius:999px;background:#eaf2ff;color:#1849a9;padding:.3rem .55rem;font-size:.75rem;font-weight:750}
-.vrt-motion-card canvas{display:block;width:100%;height:auto;aspect-ratio:6/5;background:#dcebec;border:1px solid #c5d8df;border-radius:14px;touch-action:pan-y}
-.vrt-motion-cue{margin:.65rem 0;padding:.65rem .8rem;background:#e8f4f5;border-left:4px solid #087e8b;border-radius:8px;font-weight:700;color:#174b52;min-height:2.7rem}
-.vrt-motion-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem;margin:.7rem 0 1rem}.vrt-motion-controls button{min-width:0}.vrt-motion-controls label{display:grid;gap:.25rem;font-size:.82rem;font-weight:700;color:#34495e}.vrt-motion-controls select,.vrt-motion-controls input{width:100%;min-width:0}.vrt-motion-controls output{font-weight:600;color:#087e8b}
-.vrt-instruction-panel{background:#fff;border:1px solid #d8e3ec;border-radius:13px;padding:.85rem}.vrt-instruction-panel h4{margin:.1rem 0 .6rem;color:#173b5b}.vrt-instruction-panel ol{padding-left:1.35rem;margin:.3rem 0 .8rem}.vrt-instruction-panel li{padding:.45rem .3rem;border-bottom:1px solid #edf1f5;line-height:1.45}.vrt-instruction-panel li[aria-current=true]{background:#eaf4ff;border-radius:8px;color:#173b5b;font-weight:700}.vrt-dose{padding:.65rem .75rem;border-left:3px solid #087e8b;background:#effafb;border-radius:0 8px 8px 0;margin:.6rem 0}.vrt-stop{padding:.65rem .75rem;background:#fff4e5;color:#814600;border-radius:8px;margin:.6rem 0}.vrt-emergency{font-size:.84rem;color:#6d3b24;background:#fff8f1;border:1px solid #f2d7bd;border-radius:9px;padding:.7rem;margin:.75rem 0 0}
-@media(max-width:520px){.vrt-motion-card{padding:.65rem}.vrt-motion-controls{grid-template-columns:1fr 1fr}.vrt-motion-controls label:last-child{grid-column:1/-1}.vrt-motion-heading{display:block}.vrt-motion-count{display:inline-block;margin-top:.35rem}}
-</style>
-</head>
-<body>
-<header>
-  <div style="max-width:1100px;margin:auto">
-    <p class="tag">EDUCATIONAL CLINICIAN-REVIEW DRAFT</p>
-    <h1>Vestibular Rehabilitation Exercise Library</h1>
-    <p>A mobile-friendly learning library with interactive visual stimuli and movement demonstrations for selected vestibular and orthostatic conditions. Choose modules only after appropriate assessment; not every exercise is appropriate for every person.</p>
-    <p style="margin-top:1rem"><a href="demonstrations.html" style="display:inline-block;background:#087e8b;color:#fff;padding:.75rem 1rem;border-radius:10px;text-decoration:none;font-weight:700">Open all 14 animated human demonstrations →</a></p>
-  </div>
-</header>
-<main>
-<div class="alert" role="note">
-<strong>Clinical safety notice:</strong> This site is not a diagnostic tool or a personal prescription. Use with a clinician experienced in vestibular rehabilitation and migraine. The published evidence supports potential benefit, but VM protocols and dosing vary and evidence quality remains limited. Do not begin a new programme during a severe/unusual attack without clinician advice.
-</div>
-<section class="section">
-<h2>Before starting</h2>
-<ul>
-<li>Confirm the likely diagnosis and screen for other causes, including BPPV, vestibular hypofunction, medication effects, cardiovascular causes and neurological/medical conditions.</li>
-<li>Screen falls risk, neck pain/range, visual-motion sensitivity, hearing symptoms, migraine pattern, medications and relevant comorbidities.</li>
-<li>Record baseline symptoms and function. Clinicians may consider DHI, ABC, gait/balance measures and a symptom/attack diary where appropriate.</li>
-<li>Choose only the modules that match assessment findings. Start seated or near a stable support when needed.</li>
-</ul>
-<p class="small">Human movement cards use improved jointed vector illustrations; they are not real patient footage, motion-capture, or biomechanically validated demonstrations. The interactive visual lab below offers smooth, adjustable screen-based stimuli; it is not a calibrated clinical device.</p>
-</section>
-<div class="tools">
-<input id="search" type="search" placeholder="Search exercises…" aria-label="Search exercises">
-<select id="category" aria-label="Filter by category">
-<option value="all">All categories</option><option value="gaze">Gaze / head-eye</option><option value="habituation">Habituation / visual motion</option><option value="balance">Balance / gait</option><option value="recovery">Relaxation / conditioning</option><option value="pppd">PPPD</option><option value="hypofunction">Vestibulopathy</option><option value="bppv">BPPV</option><option value="meniere">Ménière’s disease</option><option value="orthostatic">Orthostatic dizziness</option>
-</select>
-</div>
-<section class="demo-controls" aria-label="Animation demonstration controls">
-  <div><strong>Animation preview controls</strong><p class="small">These change the on-screen demonstration only—not a patient’s prescribed exercise speed or range.</p></div>
-  <label>Preview speed <output id="speedValue">Slow</output><input id="demoSpeed" type="range" min="0.65" max="1.6" step="0.05" value="1" aria-label="Animation preview speed"></label>
-  <label>Movement / visual sweep <output id="rangeValue">Small</output><input id="demoRange" type="range" min="0.65" max="1.35" step="0.05" value="0.8" aria-label="Animation movement range"></label>
-  <button id="pauseDemos" type="button" aria-pressed="false">Pause animations</button>
-</section>
-<div class="small calibration-note">Important: screen size, viewing distance, and device refresh rate vary. The moving patterns are illustrative and are not calibrated in degrees of visual angle or validated as a clinical optokinetic stimulus. Start with clinician-selected exposure.</div>
-<section class="section stimulus-panel" aria-labelledby="stimulusTitle">
-<h2 id="stimulusTitle">Interactive visual stimulus lab</h2>
-<p class="small">A clearer, smoother browser-based demonstration for visual tracking and visual-motion exposure. Start paused or at the lowest setting if you are unsure whether visual motion is suitable. Use only if recommended by your clinician.</p>
-<div class="stimulus-grid">
- <article class="stimulus-card">
-  <h3>Stationary / moving target</h3>
-  <p class="small">Follow the target with your eyes while keeping your head still for this visual-tracking demonstration. This is not the same as VOR X1, where the head moves while gaze stays on a stationary target.</p>
-  <canvas id="trackingCanvas" width="640" height="260" aria-label="Smooth target moving horizontally across a neutral background"></canvas>
-  <div class="stimulus-controls">
-   <label>Target speed <output id="trackSpeedOut">40 px/s</output><input id="trackSpeed" type="range" min="10" max="120" step="5" value="40"></label>
-   <label>Travel width <output id="trackRangeOut">60%</output><input id="trackRange" type="range" min="20" max="90" step="5" value="60"></label>
-   <label>Target size <output id="trackSizeOut">18 px</output><input id="trackSize" type="range" min="8" max="30" step="2" value="18"></label>
-  </div>
-  <div class="tools"><button type="button" id="trackStart" class="primary">Start tracking</button><button type="button" id="trackPause">Pause</button><button type="button" id="trackReset">Reset</button></div>
- </article>
- <article class="stimulus-card">
-  <h3>Horizontal visual-motion pattern</h3>
-  <p class="small">A smooth, low-contrast dot field illustrates horizontal visual motion. This is an educational preview, not a validated optokinetic stimulus.</p>
-  <canvas id="motionCanvas" width="640" height="260" aria-label="Low-contrast dots moving smoothly from right to left"></canvas>
-  <div class="stimulus-controls">
-   <label>Pattern speed <output id="motionSpeedOut">20 px/s</output><input id="motionSpeed" type="range" min="5" max="70" step="5" value="20"></label>
-   <label>Pattern contrast <output id="motionContrastOut">Low</output><input id="motionContrast" type="range" min="10" max="70" step="5" value="25"></label>
-   <label>Dot spacing <output id="motionDensityOut">Wide</output><input id="motionDensity" type="range" min="36" max="90" step="9" value="54"></label>
-  </div>
-  <div class="tools"><button type="button" id="motionStart" class="primary">Start visual motion</button><button type="button" id="motionPause">Pause</button><button type="button" id="motionReset">Reset</button></div>
- </article>
-</div>
-<p class="calibration-note small"><strong>Calibration limitation:</strong> speeds are expressed in screen pixels per second, not degrees per second. Actual visual angle depends on the physical display size, resolution, zoom and viewing distance. Do not treat these controls as a prescription or use them to self-test symptoms.</p>
-</section>
-<div id="exerciseGrid" class="grid">
-<article class="card" data-category="gaze" data-search="vor x1 gaze stabilization stationary target head turn horizontal vertical">
-<span class="tag">Gaze / head-eye</span><h2>1. VOR X1 — stationary target</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Schematic: head moves side to side while eyes remain on a stationary target">
-<path class="path" d="M35 112 H285"/><circle class="target pulse" cx="160" cy="38" r="9"/><path class="arrow" d="M125 62 H85 M85 62 l9 -6 M85 62 l9 6 M195 62 H235 M235 62 l-9 -6 M235 62 l-9 6"/>
-<g class="gaze-head" style="transform-origin:160px 82px"><circle class="person" cx="160" cy="82" r="23"/><circle cx="168" cy="77" r="3" fill="#155eef"/><path d="M154 85 Q161 90 168 85" stroke="#155eef" fill="none" stroke-width="2"/></g>
-<text class="caption" x="160" y="140" text-anchor="middle">Keep the target clear; move head gently</text></svg></div>
-<p><strong>Purpose:</strong> Train gaze stability when head movement causes visual blurring, if assessment indicates this is appropriate.</p>
-<h3>How to do it</h3><ol><li>Sit in a supportive chair. Place a small letter or cross at eye level, about an arm's length away.</li><li>Keep eyes on the target while turning the head a small, comfortable amount left and right.</li><li>Repeat with gentle up/down nods only if tolerated and prescribed.</li></ol>
-<div class="dose"><strong>Initial dose:</strong> clinician-set short bouts (for example, 10–20 seconds), with rest between bouts. Increase duration or speed—not both at once—only if symptoms recover promptly.</div>
-<p class="small">Stop or reduce speed/range if the target cannot be kept clear, symptoms escalate, or recovery is prolonged.</p>
-</article>
-
-<article class="card" data-category="gaze" data-search="vor x2 moving target opposite direction advanced">
-<span class="tag">Gaze / head-eye</span><h2>2. VOR X2 — moving target</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Schematic: target and head move in opposite directions">
-<path class="path" d="M35 112 H285"/><g class="target-moving"><circle class="target" cx="160" cy="38" r="9"/></g><path class="arrow" d="M120 62 H85 M85 62 l9 -6 M85 62 l9 6 M200 62 H235 M235 62 l-9 -6 M235 62 l-9 6"/>
-<g class="moving opposite-head"><circle class="person" cx="160" cy="82" r="23"/><circle cx="168" cy="77" r="3" fill="#155eef"/></g><text class="caption" x="160" y="140" text-anchor="middle">Target and head move opposite ways</text></svg></div>
-<p><strong>Purpose:</strong> Higher-demand gaze-stability training, only when indicated and VOR X1 is well tolerated.</p>
-<h3>How to do it</h3><ol><li>Begin seated with a clear target in view.</li><li>Move the target slowly in one direction while turning the head in the opposite direction.</li><li>Maintain visual fixation. Keep the movement small and controlled.</li></ol>
-<div class="dose"><strong>Dose:</strong> clinician-prescribed; this is an advanced option, not a default starting exercise.</div>
-<p class="caution">Do not start this exercise unsupervised if VOR X1 provokes significant symptoms or if you have prominent visual-motion sensitivity.</p>
-</article>
-
-<article class="card" data-category="gaze" data-search="eye head coordination substitution two targets">
-<span class="tag">Gaze / head-eye</span><h2>3. Eye–head shifts between two targets</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Two fixed targets with eyes moving first then head following">
-<circle class="target" cx="90" cy="42" r="9"/><circle class="target" cx="230" cy="42" r="9"/><path class="path" d="M90 42 H230"/><g class="nodding"><circle class="person" cx="160" cy="91" r="24"/><circle cx="168" cy="86" r="3" fill="#155eef"/></g><text class="caption" x="160" y="140" text-anchor="middle">Eyes first, then head follows to target</text></svg></div>
-<p><strong>Purpose:</strong> Practice coordinated gaze shifts or substitution strategies when selected by a clinician.</p>
-<h3>How to do it</h3><ol><li>Place two large, stationary targets at comfortable eye level, separated by a modest distance.</li><li>Look at one target, then shift the eyes to the other.</li><li>Turn the head comfortably to align with the new target, keeping the movement controlled.</li></ol>
-<div class="dose"><strong>Initial dose:</strong> a few slow repetitions, seated; rest as needed.</div>
-<p class="small">Do not use isolated eye movements as a replacement for gaze-stability training when the goal is VOR adaptation; this module targets coordinated eye–head shifts.</p>
-</article>
-
-<article class="card" data-category="habituation" data-search="habituation head turn visual motion sensitivity graded exposure">
-<span class="tag">Habituation</span><h2>4. Graded head turns / habituation</h2>
-<div class="demo"><svg viewBox="0 0 320 175" role="img" aria-label="Seated adult with natural body proportions gently turns head left and right while shoulders remain facing forward">
-<defs><linearGradient id="seat4" x1="0" x2="1"><stop stop-color="#aab8c6"/><stop offset="1" stop-color="#8799aa"/></linearGradient></defs>
-<ellipse class="floor-shadow" cx="160" cy="148" rx="76" ry="7"/><path d="M110 93 H210 V119 H110Z M120 119 V148 M200 119 V148" fill="url(#seat4)" stroke="#71869a" stroke-width="3" stroke-linejoin="round"/>
-<path class="pants-line" d="M143 105 L139 129 L136 146 M177 105 L181 129 L184 146"/><path class="shoe" d="M124 145 Q136 141 143 147 L144 151 H122Z M177 147 Q185 141 196 146 L198 151 H176Z"/>
-<path class="shirt" d="M137 76 Q142 69 151 69 H169 Q179 70 183 79 L190 107 Q160 116 130 107Z"/>
-<path class="skin-line" d="M140 80 L129 98 L124 111 M180 80 L191 98 L196 111"/><circle class="skin" cx="124" cy="113" r="4"/><circle class="skin" cx="196" cy="113" r="4"/>
-<g class="real-head"><path class="skin" d="M145 47 Q145 31 160 30 Q176 31 176 47 L174 62 Q170 72 160 72 Q149 70 146 61Z"/><path d="M145 46 Q145 29 160 29 Q174 29 176 43 L170 39 L165 34 Q158 43 145 44Z" fill="#49372d"/><path d="M170 49 Q175 50 171 54" fill="none" stroke="#80583f" stroke-width="1.6"/><circle cx="168" cy="46" r="1.8" fill="#263746"/><path d="M157 60 Q162 63 167 59" fill="none" stroke="#80583f" stroke-width="1.5"/><path d="M157 70 L157 76 L163 76 L163 70" class="skin"/></g>
-<path class="movement-arrow" d="M117 49 Q103 37 115 25 M115 25 L114 33 M115 25 L123 28 M203 49 Q217 37 205 25 M205 25 L206 33 M205 25 L197 28"/>
-<text class="caption" x="160" y="166" text-anchor="middle">Head turns gently; chest and shoulders stay forward</text></svg></div>
-<p><strong>Purpose:</strong> Gradually reduce sensitivity to a specific head/body movement that provokes mild, brief symptoms.</p>
-<h3>How to do it</h3><ol><li>Choose one reproducible, safe movement identified during assessment.</li><li>Start seated with a small range and slow pace.</li><li>Pause until symptoms settle, then repeat only if the response remains manageable.</li></ol>
-<div class="dose"><strong>Dose:</strong> short, individually prescribed exposures; keep a note of the trigger and recovery time.</div>
-<p class="caution">Do not deliberately provoke a major migraine, severe nausea, or prolonged worsening. Stop if the response is stronger than the agreed plan.</p>
-</article>
-
-<article class="card" data-category="habituation" data-search="visual motion sensitivity optokinetic busy background scrolling">
-<span class="tag">Visual-motion sensitivity</span><h2>5. Visual-motion exposure (low intensity)</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Low-contrast dots drift smoothly sideways across a fixed viewing window, illustrating gentle visual-motion exposure">
-<defs><clipPath id="visualWindow"><rect x="28" y="15" width="264" height="96" rx="8"/></clipPath></defs>
-<rect x="28" y="15" width="264" height="96" rx="8" fill="#e8f0f4" stroke="#c4d3df"/>
-<g clip-path="url(#visualWindow)" opacity=".62">
-<g class="optokinetic"><g fill="#7397a8"><circle cx="25" cy="30" r="3"/><circle cx="65" cy="58" r="3"/><circle cx="105" cy="35" r="3"/><circle cx="145" cy="72" r="3"/><circle cx="185" cy="42" r="3"/><circle cx="225" cy="78" r="3"/><circle cx="265" cy="34" r="3"/><circle cx="305" cy="62" r="3"/><circle cx="345" cy="40" r="3"/></g><g fill="#a4bac7"><circle cx="45" cy="85" r="2.5"/><circle cx="85" cy="25" r="2.5"/><circle cx="125" cy="90" r="2.5"/><circle cx="165" cy="28" r="2.5"/><circle cx="205" cy="95" r="2.5"/><circle cx="245" cy="52" r="2.5"/><circle cx="285" cy="92" r="2.5"/><circle cx="325" cy="25" r="2.5"/></g></g>
-<g class="optokinetic reverse"><path d="M25 20 V105 M85 20 V105 M145 20 V105 M205 20 V105 M265 20 V105" stroke="#c0d0da" stroke-width="1.5"/></g></g>
-<path class="path" d="M160 113 V123"/><text class="caption" x="160" y="139" text-anchor="middle">Smooth drift • low contrast • no flashing</text></svg></div>
-<p><strong>Purpose:</strong> Address visual-motion sensitivity when it is a prominent assessed impairment. Use the preview controls above to slow or widen the illustrative sweep; these settings are not a calibrated clinical dose.</p>
-<h3>How to do it</h3><ol><li>Use a simple, low-contrast, slow-moving pattern on a screen, viewed while seated.</li><li>Keep exposure brief and at a comfortable viewing distance; avoid flashing imagery.</li><li>Increase only one variable at a time (duration, speed, or visual complexity) under guidance.</li></ol>
-<div class="dose"><strong>Dose:</strong> clinician-guided and symptom-limited. No universal duration is established for all VM patients.</div>
-<p class="caution">Avoid bright/high-intensity stimulation or immersive VR as a starting point. Stop for escalating headache, nausea, visual aura or lingering symptoms.</p>
-</article>
-
-<article class="card" data-category="balance" data-search="balance feet apart weight shift support standing">
-<span class="tag">Balance</span><h2>6. Supported standing / weight shifts</h2>
-<div class="demo"><svg viewBox="0 0 320 175" role="img" aria-label="Adult stands with feet apart beside a stable counter and shifts body weight slightly without lifting either foot">
-<ellipse class="floor-shadow" cx="160" cy="149" rx="61" ry="6"/><path d="M257 32 V149 M257 32 H291" stroke="#8a9cac" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M257 39 H242" stroke="#6e8396" stroke-width="4"/>
-<path class="pants-line" d="M150 103 L146 126 L140 145 M170 103 L175 126 L181 145"/><path class="shoe" d="M127 144 Q140 140 147 146 L148 151 H125Z M175 146 Q186 140 196 145 L198 151 H176Z"/>
-<g class="real-weight"><path class="shirt" d="M141 62 Q149 56 160 57 Q173 56 180 63 L187 101 Q160 110 133 101Z"/><path class="skin-line" d="M143 68 L132 86 L126 100 M178 68 L190 85 L205 88"/><circle class="skin" cx="126" cy="102" r="4"/><circle class="skin" cx="206" cy="88" r="4"/><path class="skin" d="M147 34 Q148 21 160 21 Q173 22 174 35 L172 49 Q168 57 160 57 Q150 55 148 48Z"/><path d="M147 35 Q147 20 160 20 Q173 20 175 34 L168 28 Q158 34 148 34Z" fill="#49372d"/><circle cx="167" cy="37" r="1.8" fill="#263746"/></g>
-<path class="movement-arrow" d="M93 84 H117 M117 84 L110 79 M117 84 L110 89 M223 84 H199 M199 84 L206 79 M199 84 L206 89"/><text class="caption" x="160" y="166" text-anchor="middle">Small shift through hips; both feet remain flat</text></svg></div>
-<p><strong>Purpose:</strong> Improve confidence and postural control when balance deficits are present.</p>
-<h3>How to do it</h3><ol><li>Stand near a firm counter with feet comfortably apart and a chair behind if needed.</li><li>Shift a small amount of weight left/right, then forward/back, without lifting the feet.</li><li>Keep a hand near the support and stop before losing balance.</li></ol>
-<div class="dose"><strong>Initial dose:</strong> 20–30 seconds or a few controlled shifts, with rest. Increase only with safe technique.</div>
-<p class="caution">Do not close the eyes, stand on foam, or narrow the base of support without a clinician's assessment and guarding.</p>
-</article>
-
-<article class="card" data-category="balance" data-search="sit to stand functional balance gait">
-<span class="tag">Functional balance</span><h2>7. Sit-to-stand practice</h2>
-<div class="demo"><svg viewBox="0 0 320 175" role="img" aria-label="Adult demonstrates sit-to-stand in a stable chair, leaning forward then extending hips and knees to stand before sitting slowly">
-<ellipse class="floor-shadow" cx="159" cy="149" rx="100" ry="6"/><path d="M54 86 H104 V121 M54 86 V137 M54 137 H103 M63 121 V148 M97 121 V148" stroke="#8a9cac" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<g class="real-sitstand"><path class="pants-line" d="M141 104 L136 124 L133 145 M161 104 L174 123 L184 145"/><path class="shoe" d="M120 144 Q132 140 139 146 L140 151 H118Z M177 144 Q188 140 197 146 L199 151 H177Z"/><path class="shirt" d="M135 65 Q146 57 158 61 Q171 61 177 70 L181 103 Q158 111 133 102Z"/><path class="skin-line" d="M140 70 L128 89 L115 97 M174 71 L183 88 L190 102"/><circle class="skin" cx="114" cy="98" r="4"/><circle class="skin" cx="191" cy="103" r="4"/><path class="skin" d="M137 38 Q138 24 151 24 Q165 24 166 39 L163 51 Q158 59 150 58 Q140 56 138 49Z"/><path d="M137 39 Q137 24 151 23 Q164 23 167 38 L160 31 Q150 37 138 38Z" fill="#49372d"/><circle cx="159" cy="40" r="1.8" fill="#263746"/></g>
-<path class="movement-arrow" d="M204 74 Q221 61 224 47 M224 47 L216 51 M224 47 L226 56"/><text class="caption" x="194" y="27" text-anchor="middle">Lean forward → stand tall</text><text class="caption" x="160" y="166" text-anchor="middle">Controlled rise; pause; lower slowly to chair</text></svg></div>
-<p><strong>Purpose:</strong> Build tolerance for a daily functional transition, if safe and relevant.</p>
-<h3>How to do it</h3><ol><li>Use a stable chair against a wall; sit with feet under or slightly behind knees.</li><li>Lean forward from the hips and stand up slowly, using armrests if needed.</li><li>Pause to regain steadiness, then sit down with control.</li></ol>
-<div class="dose"><strong>Initial dose:</strong> 3–5 repetitions with rest; reduce repetitions if symptoms or fatigue increase.</div>
-<p class="small">Have supervision if there is fall risk, leg weakness, or marked postural dizziness.</p>
-</article>
-
-<article class="card" data-category="balance" data-search="walking gait head turns balance mobility">
-<span class="tag">Gait / mobility</span><h2>8. Walking progression</h2>
-<div class="demo"><svg viewBox="0 0 320 175" role="img" aria-label="Side view of an adult walking with upright posture, alternating arm and leg swing and feet progressing along a level path">
-<ellipse class="floor-shadow" cx="160" cy="149" rx="70" ry="5"/><path class="path" d="M26 146 H294"/><path d="M48 139 l8 7 M80 139 l8 7 M112 139 l8 7 M144 139 l8 7 M176 139 l8 7 M208 139 l8 7 M240 139 l8 7 M272 139 l8 7" stroke="#a7b8c7" stroke-width="1.5"/>
-<path class="shirt" d="M145 54 Q158 48 171 54 L178 85 Q161 94 143 85Z"/><path class="pants-line" d="M149 85 L150 108 M169 85 L167 108"/>
-<g class="real-arm-a"><path class="skin-line" d="M146 59 L132 76 L130 88"/><circle class="skin" cx="130" cy="89" r="3.5"/></g><g class="real-arm-b"><path class="skin-line" d="M171 59 L184 75 L187 86"/><circle class="skin" cx="187" cy="87" r="3.5"/></g>
-<g class="real-leg-a"><path class="pants-line" d="M151 104 L136 123 L127 140"/><path class="shoe" d="M116 139 Q127 135 133 140 L136 145 H115Z"/></g><g class="real-leg-b"><path class="pants-line" d="M166 104 L181 121 L192 140"/><path class="shoe" d="M182 139 Q193 135 199 140 L202 145 H181Z"/></g>
-<g><path class="skin" d="M147 31 Q148 18 160 18 Q173 19 173 32 L171 43 Q167 51 159 51 Q149 49 147 42Z"/><path d="M147 32 Q147 18 160 17 Q173 18 174 31 L167 24 Q157 30 148 31Z" fill="#49372d"/><circle cx="167" cy="33" r="1.8" fill="#263746"/></g>
-<path class="movement-arrow" d="M210 50 H257 M257 50 L249 45 M257 50 L249 55"/><text class="caption" x="160" y="166" text-anchor="middle">Walk naturally; short comfortable steps; eyes forward</text></svg></div>
-<p><strong>Purpose:</strong> Rebuild everyday mobility and endurance when walking is limited by dizziness or imbalance.</p>
-<h3>How to do it</h3><ol><li>Walk on a clear, level route at a comfortable pace, ideally with another person if unsteady.</li><li>Start with a short, manageable duration and rest before symptoms escalate.</li><li>Progress duration first. Head turns while walking should be added only if prescribed and safe.</li></ol>
-<div class="dose"><strong>Initial dose:</strong> a few minutes as tolerated; the clinician should tailor the plan to fitness, falls risk and migraine pattern.</div>
-</article>
-
-<article class="card" data-category="recovery" data-search="breathing relaxation paced breathing stress migraine">
-<span class="tag">Relaxation adjunct</span><h2>9. Comfortable paced breathing</h2>
-<div class="demo"><svg viewBox="0 0 320 175" role="img" aria-label="Gentle breathing cue: circle slowly grows during a comfortable inhale and shrinks during an unforced exhale">
-<circle class="breath-circle" cx="160" cy="72" r="32" fill="#e4f7f4" stroke="#087e8b" stroke-width="3"/><circle cx="160" cy="72" r="7" fill="#087e8b"/>
-<text class="caption inhale-label" x="160" y="128" text-anchor="middle">Breathe in gently</text><text class="caption exhale-label" x="160" y="128" text-anchor="middle">Breathe out softly</text><text class="caption" x="160" y="151" text-anchor="middle">No breath-holding or forced deep breaths</text></svg></div>
-<p><strong>Purpose:</strong> Support relaxation and coping; it is not a treatment for the vestibular cause itself.</p>
-<h3>How to do it</h3><ol><li>Sit comfortably with shoulders relaxed.</li><li>Breathe quietly through the nose if comfortable; allow the exhale to be easy and unforced.</li><li>Continue for 1–3 minutes, stopping if light-headedness or air hunger occurs.</li></ol>
-<div class="dose"><strong>Dose:</strong> brief practice as comfortable, often during a calm part of the day.</div>
-</article>
-
-<article class="card" data-category="pppd" data-search="persistent postural perceptual dizziness PPPD visual motion habituation balance walking graded exposure sensory reweighting">
-<span class="tag">PPPD · graded rehabilitation</span><h2>10. PPPD: graded visual-motion and balance practice</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Illustration of a person standing near a support while viewing a simple, low-complexity visual scene"><path class="path" d="M24 126 H296"/><rect x="215" y="22" width="70" height="72" rx="5" fill="#fff" stroke="#8aa0b5" stroke-width="2"/><path d="M225 38 H275 M225 52 H275 M225 66 H275" stroke="#9bb1c2" stroke-width="2"/><circle class="person" cx="116" cy="40" r="13"/><path d="M116 54 V94 M116 65 L94 82 M116 65 L135 81 M116 94 L101 124 M116 94 L132 124" stroke="#155eef" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M160 55 H195 M195 55 l-8 -5 M195 55 l-8 5" class="arrow"/><text class="caption" x="160" y="146" text-anchor="middle">Small, repeatable exposure near support</text></svg></div>
-<p><strong>Purpose:</strong> Support gradual re-engagement with upright activity and visually busy environments when these reliably provoke symptoms. PPPD care is usually multimodal; exercise alone may not be sufficient.</p>
-<h3>How to practise</h3><ol><li>Choose a stable seated or standing position near a sturdy support; begin with a calm, simple scene.</li><li>If advised by your clinician, briefly view a mildly moving or visually complex scene, or perform a comfortable weight shift.</li><li>Pause and allow symptoms to settle. Increase only one feature at a time (duration, visual complexity or movement).</li></ol>
-<div class="dose"><strong>Starting plan:</strong> clinician-guided, short and repeatable exposures. There is no universal dose; avoid forcing through severe symptoms.</div>
-<p class="caution">PPPD diagnosis and treatment should be clinician-led. A plan may include vestibular rehabilitation, education/CBT-based care and medical management as appropriate.</p>
-</article>
-
-<article class="card" data-category="hypofunction" data-search="vestibulopathy vestibular hypofunction unilateral bilateral gaze stabilization VOR balance gait">
-<span class="tag">Vestibulopathy · confirmed hypofunction</span><h2>11. Vestibulopathy: gaze stability and balance</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Person fixating a target while making a small head turn"><path class="path" d="M25 124 H295"/><circle class="target" cx="236" cy="38" r="8"/><path d="M113 61 Q126 47 140 61 L140 78 Q126 91 113 78Z" class="person"/><path d="M126 90 V119 M126 99 L108 111 M126 99 L144 111 M126 119 L115 139 M126 119 L139 139" stroke="#155eef" stroke-width="8" stroke-linecap="round" fill="none"/><path class="arrow" d="M160 55 H194 M194 55 l-7 -5 M194 55 l-7 5"/><text class="caption" x="160" y="151" text-anchor="middle">Keep the target clear; use support as needed</text></svg></div>
-<p><strong>Purpose:</strong> Address gaze instability and balance limitations associated with diagnosed peripheral vestibular hypofunction.</p>
-<h3>How to practise</h3><ol><li>Sit facing a fixed letter at eye level and a comfortable viewing distance.</li><li>Only if prescribed, keep eyes on the target while making small, controlled head turns.</li><li>For balance work, start with feet apart beside a stable counter and a spotter if needed.</li></ol>
-<div class="dose"><strong>Dose:</strong> must be tailored to the affected side(s), severity, balance/fall risk, and symptom response. Progress gaze-stabilization and balance work separately at first.</div>
-<p class="caution">Do not assume these exercises suit every inner-ear disorder. A clinician should distinguish hypofunction from BPPV, Ménière’s disease, migraine and central causes.</p>
-</article>
-
-<article class="card" data-category="bppv" data-search="BPPV benign paroxysmal positional vertigo canalith repositioning Epley Dix Hallpike side canal diagnosis">
-<span class="tag">BPPV · diagnosis-specific treatment</span><h2>12. BPPV: clinician-selected repositioning manoeuvre</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Schematic of a head and body changing position on a treatment couch; not an instruction for performing a manoeuvre"><rect x="40" y="94" width="240" height="12" rx="4" fill="#cbd7e1"/><path d="M52 106 V136 M268 106 V136" stroke="#8aa0b5" stroke-width="4"/><path d="M85 89 L153 89 L205 89" stroke="#155eef" stroke-width="10" stroke-linecap="round"/><circle cx="77" cy="82" r="13" fill="#d9e7f7" stroke="#155eef" stroke-width="2"/><path d="M77 63 V43 M77 43 l-5 7 M77 43 l5 7" class="arrow"/><text class="caption" x="160" y="20" text-anchor="middle">Positioning depends on canal and affected side</text><text class="caption" x="160" y="149" text-anchor="middle">Diagram only — not a self-manoeuvre guide</text></svg></div>
-<p><strong>Purpose:</strong> BPPV is commonly treated with a canal-specific repositioning manoeuvre after positional testing confirms the affected canal and side.</p>
-<h3>Safe next steps</h3><ol><li>Arrange assessment by a trained clinician to confirm BPPV and identify the canal and side.</li><li>Have the clinician select and demonstrate the appropriate manoeuvre (for example, a canalith-repositioning manoeuvre for suitable posterior-canal BPPV).</li><li>Follow their instructions and precautions, including neck/back limitations and fall risk; seek reassessment if symptoms persist or change.</li></ol>
-<div class="dose"><strong>This module intentionally does not animate a generic Epley sequence.</strong> The correct positions differ by canal and side, and the wrong manoeuvre may be ineffective or unsafe.</div>
-<p class="caution">New neurological symptoms, severe headache, fainting, or inability to stand/walk safely need urgent medical assessment rather than positional self-treatment.</p>
-</article>
-
-<article class="card" data-category="meniere" data-search="Meniere disease balance vestibular rehabilitation between attacks hearing tinnitus fullness vertigo ENT">
-<span class="tag">Ménière’s disease · between attacks</span><h2>13. Ménière’s disease: balance recovery practice</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Person practising a supported standing balance task"><path class="path" d="M24 127 H296"/><path d="M230 38 V125 M230 42 H286 M286 42 V125" stroke="#8aa0b5" stroke-width="5" fill="none"/><circle class="person" cx="125" cy="38" r="13"/><path d="M125 52 V94 M125 65 L107 82 M125 65 L145 78 M125 94 L113 125 M125 94 L140 125" stroke="#155eef" stroke-width="8" stroke-linecap="round" fill="none"/><text class="caption" x="160" y="149" text-anchor="middle">Supported balance practice between acute episodes</text></svg></div>
-<p><strong>Purpose:</strong> Help address persistent imbalance that may remain between vertigo attacks, when a clinician has determined rehabilitation is appropriate.</p>
-<h3>How to practise</h3><ol><li>Practise only when not in an acute vertigo attack and when standing is safe.</li><li>Begin with feet apart near a sturdy support; shift weight gently without lifting the feet.</li><li>Progress to walking or gaze-stability tasks only if individually prescribed.</li></ol>
-<div class="dose"><strong>Dose:</strong> individualized. Acute attacks, fluctuating hearing, tinnitus or ear fullness need management with an ENT/medical team; rehabilitation does not treat the underlying inner-ear disease itself.</div>
-<p class="caution">Sudden hearing loss requires urgent same-day medical assessment. New or unusual symptoms should not automatically be attributed to Ménière’s disease.</p>
-</article>
-
-<article class="card" data-category="orthostatic" data-search="orthostatic dizziness postural hypotension sit stand ankle pumps staged rising fainting blood pressure hydration">
-<span class="tag">Orthostatic dizziness · fall prevention</span><h2>14. Orthostatic dizziness: staged position change</h2>
-<div class="demo"><svg viewBox="0 0 320 155" role="img" aria-label="Three-step illustration: seated, pause at edge of chair, then stand with a support"><rect x="40" y="88" width="58" height="8" fill="#8aa0b5"/><path d="M47 96 V129 M92 96 V129" stroke="#8aa0b5" stroke-width="4"/><circle cx="68" cy="48" r="10" class="person"/><path d="M68 59 V85 M68 68 L54 78 M68 85 L57 104 M68 85 L79 104" stroke="#155eef" stroke-width="6" stroke-linecap="round" fill="none"/><path class="arrow" d="M115 66 H153 M153 66 l-7 -5 M153 66 l-7 5"/><path d="M188 42 V128 M188 48 H225" stroke="#8aa0b5" stroke-width="5" fill="none"/><circle cx="249" cy="42" r="10" class="person"/><path d="M249 53 V91 M249 64 L226 72 M249 91 L238 127 M249 91 L260 127" stroke="#155eef" stroke-width="7" stroke-linecap="round" fill="none"/><text class="caption" x="160" y="149" text-anchor="middle">Sit, pause, then stand with support nearby</text></svg></div>
-<p><strong>Purpose:</strong> Reduce risk during position changes while the cause of light-headedness is assessed. Orthostatic dizziness can have cardiovascular, medication-related, hydration-related or other causes.</p>
-<h3>Safer position changes</h3><ol><li>If safe and comfortable, gently move the ankles while seated before standing.</li><li>Move from lying to sitting, pause at the edge of the bed/chair, and check how you feel.</li><li>Stand slowly with a stable support and another person nearby if you are at risk of fainting. Sit or lie down immediately if symptoms start.</li></ol>
-<div class="dose"><strong>Not a substitute for assessment:</strong> a clinician may check lying/standing blood pressure and pulse, review medicines and investigate the cause. Fluid or salt changes should be discussed with a clinician, especially with heart or kidney disease.</div>
-<p class="caution">Fainting, chest pain, shortness of breath, palpitations with near-fainting, or new neurological symptoms need urgent medical assessment.</p>
-</article>
-
-</div>
-
-<section class="section">
-<h2>Progression principles</h2>
-<ol>
-<li><strong>Match the impairment:</strong> VOR exercises for assessed gaze instability; habituation for reproducible motion-provoked symptoms; visual-motion exposure for visual sensitivity; balance/gait work for functional deficits.</li>
-<li><strong>Start low:</strong> comfortable posture, small range, slow speed, short bouts, and rest breaks.</li>
-<li><strong>Change one variable at a time:</strong> duration, speed, range, background complexity, posture, or task difficulty.</li>
-<li><strong>Use recovery as a guide:</strong> symptoms should remain manageable and settle toward baseline promptly. If symptoms are escalating or persist substantially after exercise, reduce dose and consult the clinician.</li>
-<li><strong>Review weekly or as agreed:</strong> symptoms, adherence, daily activity, falls/near-falls, migraine attacks and functional measures.</li>
-</ol>
-<p><strong>Do not copy dosing from peripheral vestibular hypofunction guidelines directly into VM.</strong> Those guidelines apply to a different population. For vestibular migraine, a 2026 randomized trial used an individualized four-week programme with three daily home sessions of short repetitions and tailored intensity; its design is a useful example of individualisation, not a universal prescription.</p>
-</section>
-
-<section class="section">
-<h2>Simple session log</h2>
-<p class="small">This form stores nothing and sends no data. Use it as a note for the clinician; copy or print the result if desired. The exercise selector below covers the original vestibular migraine modules.</p>
-<div class="card">
-<div class="log">
-<label>Date<input id="date" type="date"></label>
-<label>Before session symptoms (0–10)<input id="before" type="number" min="0" max="10" value="0"></label>
-<label>Peak during session (0–10)<input id="peak" type="number" min="0" max="10" value="0"></label>
-<label>Minutes to settle<input id="settle" type="number" min="0" max="600" value="0"></label>
-<label>Exercise completed<select id="done"><option>VOR X1</option><option>Eye-head shifts</option><option>Habituation</option><option>Visual-motion exposure</option><option>Balance</option><option>Sit-to-stand</option><option>Walking</option><option>Breathing</option><option>PPPD graded exposure</option><option>Vestibulopathy gaze/balance</option><option>BPPV clinician-directed manoeuvre</option><option>Ménière’s balance practice</option><option>Orthostatic staged rising</option></select></label>
-<label>After session symptoms (0–10)<input id="after" type="number" min="0" max="10" value="0"></label>
-</div>
-<label style="display:block;margin-top:.8rem;font-weight:650">Notes<textarea id="notes" rows="3" style="display:block;width:100%;margin-top:.25rem;padding:.7rem;border:1px solid var(--line);border-radius:9px;font:inherit" placeholder="e.g. headache, nausea, visual sensitivity, recovery"></textarea></label>
-<div class="tools"><button class="primary" id="makeLog">Create session note</button><button id="print">Print page</button></div>
-<textarea id="logOutput" rows="5" aria-label="Generated session note" style="width:100%;padding:.7rem;border:1px solid var(--line);border-radius:9px" readonly placeholder="Generated note will appear here."></textarea>
-</div>
-</section>
-<section class="section">
-<h2>Stop and seek help</h2>
-<ul>
-<li>Stop the exercise and contact the treating clinician if there is a substantial or persistent worsening, new falls/near-falls, or symptoms repeatedly trigger migraine attacks.</li>
-<li>Seek urgent medical care for sudden severe headache, new weakness/numbness, slurred speech, double vision, fainting, chest pain, or sudden inability to stand or walk safely.</li>
-</ul>
-</section>
-<div class="footer">
-<strong>Clinical governance:</strong> Before public clinical use, have the exercise content, screening logic, dosing, contraindications, and animations reviewed by a vestibular physiotherapist/audiologist and a clinician experienced in migraine. This prototype has not undergone usability testing or clinical validation. See <a href="REFERENCES.md">REFERENCES.md</a>.
-</div>
-
-<section class="section three-panel" aria-labelledby="human3dTitle">
-  <h2 id="human3dTitle">Interactive 3D human demonstrations</h2>
-  <p>Explore a procedural 3D teaching model for head turns, weight shifting, sit-to-stand and walking. Drag the scene to rotate the view; use the controls to change the demonstration. This is an illustrative model, not motion-capture or a clinically validated biomechanical simulation.</p>
-  <div class="three-layout">
-    <div class="three-view-wrap">
-      <div id="human3dView" role="img" aria-label="Interactive three-dimensional articulated human model"></div>
-      <div id="threeStatus" class="three-status" aria-live="polite">Loading 3D model…</div>
-    </div>
-    <div class="three-controls">
-      <label for="human3dExercise">Demonstration</label>
-      <select id="human3dExercise">
-        <option value="head">Exercise 4 · Gentle head turns</option>
-        <option value="weight">Exercise 6 · Supported weight shift</option>
-        <option value="sit">Exercise 7 · Sit-to-stand</option>
-        <option value="walk">Exercise 8 · Walking gait</option>
-      </select>
-      <label for="human3dSpeed">Preview speed <output id="human3dSpeedOut">1.0×</output></label>
-      <input id="human3dSpeed" type="range" min="0.4" max="1.5" step="0.1" value="0.8">
-      <label for="human3dRange">Movement range <output id="human3dRangeOut">Moderate</output></label>
-      <input id="human3dRange" type="range" min="0.5" max="1.3" step="0.1" value="0.8">
-      <div class="three-buttons"><button id="human3dPause" type="button">Pause</button><button id="human3dReset" type="button">Reset view</button></div>
-      <p id="human3dInstructions" class="small">Turn the head gently left and right while keeping the trunk facing forward.</p>
-      <p class="small">For viewing only: speed and range are animation settings, not a treatment dose. Use a clinician-selected range, especially with neck pain or visual-motion sensitivity.</p>
-    </div>
-  </div>
-  <noscript><p>JavaScript is required for the interactive 3D demonstration.</p></noscript>
-</section>
-
-</main>
+</style></head><body><main>
+<header><h1>Vestibular Rehabilitation Therapy</h1><p>Disorder-specific and functional vestibular exercise demonstrations. Follow the individual plan prescribed by your vestibular clinician; begin gently and use stable support.</p></header>
+<div><nav id="nav"></nav><select id="pick" aria-label="Choose exercise"></select></div>
+<section>
+<h2 id="title"></h2>
+<canvas id="c" width="600" height="500" role="img"></canvas>
+<p id="cue"></p>
+<div class="bar"><button id="play"></button><button id="prev">Previous</button><button id="next">Next</button>
+<label>Level <select id="lvl"><option value="0">1 gentle</option><option value="1">2 medium</option><option value="2">3 harder</option></select></label>
+<label>Speed <input id="spd" type="range" min="0.4" max="1.4" step="0.1" value="1"></label></div>
+<ol id="steps"></ol>
+<p id="dose"></p>
+<p class="stop" id="stop"></p>
+<p class="stop"><b>Get emergency care</b> for sudden severe headache, new weakness or numbness, slurred speech, double vision, new hearing loss, chest pain, fainting, or being suddenly unable to walk.</p>
+</section></main>
 <script>
-const demoSpeed=document.getElementById('demoSpeed');
-const demoRange=document.getElementById('demoRange');
-const speedValue=document.getElementById('speedValue');
-const rangeValue=document.getElementById('rangeValue');
-const pauseDemos=document.getElementById('pauseDemos');
-demoSpeed.addEventListener('input',()=>{
-  document.documentElement.style.setProperty('--preview-speed',demoSpeed.value);
-  speedValue.textContent=Number(demoSpeed.value)<0.9?'Slower':Number(demoSpeed.value)>1.15?'Faster':'Slow';
-});
-demoRange.addEventListener('input',()=>{
-  document.documentElement.style.setProperty('--preview-range',demoRange.value);
-  rangeValue.textContent=Number(demoRange.value)<0.85?'Small':Number(demoRange.value)>1.1?'Larger':'Moderate';
-});
-pauseDemos.addEventListener('click',()=>{
-  const paused=document.body.classList.toggle('demos-paused');
-  pauseDemos.setAttribute('aria-pressed',String(paused));
-  pauseDemos.textContent=paused?'Resume animations':'Pause animations';
-});
-
-// Smooth canvas-based visual demonstrations. These are illustrative only, not clinically calibrated stimuli.
-(function(){
- const reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- const track=document.getElementById('trackingCanvas'), motion=document.getElementById('motionCanvas');
- if(!track||!motion)return;
- const tctx=track.getContext('2d'), mctx=motion.getContext('2d');
- const byId=id=>document.getElementById(id);
- let trackingOn=false, motionOn=false, trackX=320, trackDir=1, last=0, motionOffset=0, raf=0;
- const dots=[];
- function drawTrack(){
-  const w=track.width,h=track.height;tctx.clearRect(0,0,w,h);tctx.fillStyle='#f8fafc';tctx.fillRect(0,0,w,h);
-  tctx.strokeStyle='#e1e8ef';tctx.lineWidth=1;
-  for(let x=40;x<w;x+=40){tctx.beginPath();tctx.moveTo(x,0);tctx.lineTo(x,h);tctx.stroke()}
-  tctx.beginPath();tctx.moveTo(24,h/2);tctx.lineTo(w-24,h/2);tctx.strokeStyle='#b5c4d1';tctx.setLineDash([5,7]);tctx.stroke();tctx.setLineDash([]);
-  const size=Number(byId('trackSize').value), r=(w/2-35)*Number(byId('trackRange').value)/100;
-  trackX=Math.max(w/2-r,Math.min(w/2+r,trackX));
-  tctx.fillStyle='#087e8b';tctx.beginPath();tctx.arc(trackX,h/2,size,0,Math.PI*2);tctx.fill();
-  tctx.strokeStyle='#ffffff';tctx.lineWidth=3;tctx.beginPath();tctx.arc(trackX,h/2,size*.48,0,Math.PI*2);tctx.stroke();
-  tctx.fillStyle='#34495e';tctx.font='16px system-ui';tctx.textAlign='center';tctx.fillText('Follow the target smoothly',w/2,h-18);
- }
- function initDots(){dots.length=0;const gap=Number(byId('motionDensity').value);for(let y=26;y<motion.height-20;y+=gap){for(let x=10;x<motion.width+gap;x+=gap){dots.push({x:x+((y/gap)%2)*gap/2,y,r:2.1+((Math.floor(x+y)%3)*.35)})}}}
- function drawMotion(){
-  const w=motion.width,h=motion.height; mctx.clearRect(0,0,w,h);mctx.fillStyle='#f8fafc';mctx.fillRect(0,0,w,h);
-  const alpha=Number(byId('motionContrast').value)/100;
-  mctx.fillStyle=`rgba(57,103,126,${alpha})`;
-  const gap=Number(byId('motionDensity').value);
-  for(const d of dots){let x=((d.x-motionOffset)%(w+gap)+w+gap)%(w+gap)-gap/2;mctx.beginPath();mctx.arc(x,d.y,d.r,0,Math.PI*2);mctx.fill()}
-  mctx.fillStyle='#34495e';mctx.font='16px system-ui';mctx.textAlign='center';mctx.fillText('Smooth horizontal visual flow',w/2,h-18);
- }
- function tick(ts){if(!last)last=ts;const dt=Math.min((ts-last)/1000,.05);last=ts;
-  if(trackingOn){const w=track.width,r=(w/2-35)*Number(byId('trackRange').value)/100;trackX+=trackDir*Number(byId('trackSpeed').value)*dt;if(trackX>w/2+r){trackX=w/2+r;trackDir=-1}if(trackX<w/2-r){trackX=w/2-r;trackDir=1}}
-  if(motionOn)motionOffset=(motionOffset+Number(byId('motionSpeed').value)*dt)%(motion.width+Number(byId('motionDensity').value));
-  drawTrack();drawMotion();raf=requestAnimationFrame(tick);
- }
- function setTrack(v){trackingOn=v;byId('trackStart').textContent=v?'Tracking running':'Start tracking';byId('trackPause').textContent=v?'Pause':'Resume'}
- function setMotion(v){motionOn=v;byId('motionStart').textContent=v?'Visual motion running':'Start visual motion';byId('motionPause').textContent=v?'Pause':'Resume'}
- byId('trackStart').addEventListener('click',()=>setTrack(true));byId('trackPause').addEventListener('click',()=>setTrack(!trackingOn));
- byId('trackReset').addEventListener('click',()=>{setTrack(false);trackX=track.width/2;trackDir=1;drawTrack()});
- byId('motionStart').addEventListener('click',()=>setMotion(true));byId('motionPause').addEventListener('click',()=>setMotion(!motionOn));
- byId('motionReset').addEventListener('click',()=>{setMotion(false);motionOffset=0;drawMotion()});
- byId('trackSpeed').addEventListener('input',e=>byId('trackSpeedOut').textContent=e.target.value+' px/s');
- byId('trackRange').addEventListener('input',e=>{byId('trackRangeOut').textContent=e.target.value+'%';drawTrack()});
- byId('trackSize').addEventListener('input',e=>{byId('trackSizeOut').textContent=e.target.value+' px';drawTrack()});
- byId('motionSpeed').addEventListener('input',e=>byId('motionSpeedOut').textContent=e.target.value+' px/s');
- byId('motionContrast').addEventListener('input',e=>{byId('motionContrastOut').textContent=Number(e.target.value)<=25?'Low':Number(e.target.value)<=45?'Moderate':'Higher';drawMotion()});
- byId('motionDensity').addEventListener('input',e=>{byId('motionDensityOut').textContent=Number(e.target.value)>=63?'Wide':Number(e.target.value)<=45?'Dense':'Medium';initDots();drawMotion()});
- if(reduced){byId('trackStart').disabled=true;byId('motionStart').disabled=true;byId('trackPause').disabled=true;byId('motionPause').disabled=true;byId('stimulusTitle').insertAdjacentHTML('afterend','<p class="small">Your device requests reduced motion, so the stimulus lab is paused. If appropriate, you can change your device accessibility settings before using this demonstration.</p>')}
- initDots();drawTrack();drawMotion();raf=requestAnimationFrame(tick);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){setTrack(false);setMotion(false)}});
-})();
-
-const search=document.getElementById('search'),category=document.getElementById('category');
-function filterCards(){const q=search.value.toLowerCase();document.querySelectorAll('.card[data-category]').forEach(c=>{c.classList.toggle('hidden',!(c.dataset.category===category.value||category.value==='all')||!((c.dataset.search+' '+c.innerText).toLowerCase().includes(q)))})}
-search.addEventListener('input',filterCards);category.addEventListener('change',filterCards);
-document.getElementById('makeLog').addEventListener('click',()=>{
- const val=id=>document.getElementById(id).value;
- const note=`Vestibular rehabilitation session\nDate: ${val('date')}\nExercise: ${val('done')}\nSymptoms before (0-10): ${val('before')}\nPeak symptoms during (0-10): ${val('peak')}\nMinutes to settle: ${val('settle')}\nSymptoms after (0-10): ${val('after')}\nNotes: ${val('notes')}`;
- document.getElementById('logOutput').value=note;
-});
-document.getElementById('print').addEventListener('click',()=>window.print());
-</script>
-
-<script>
-
-/* Single-exercise app navigation. Original vision-stimulus canvases are retained unchanged. */
-(()=>{
- const main=document.querySelector('main'); if(!main)return;
- const cards=[...document.querySelectorAll('#exerciseGrid article.card[data-category]')];
- if(!cards.length)return;
- const names=cards.map(c=>c.querySelector('h2')?.textContent?.trim()||'Exercise');
- const summaries=[
- 'Gaze stability · fixed target','Advanced gaze stability · moving target','Eye–head coordination',
- 'Seated head movement','Graded visual-motion exposure','Supported standing balance',
- 'Functional chair transfer','Walking and mobility','Breathing and relaxation',
- 'PPPD · graded visual and balance practice','Peripheral hypofunction · gaze and balance',
- 'BPPV · clinician-directed care','Ménière’s · between-attack balance','Orthostatic · staged position changes'
- ];
- const home=document.createElement('section');home.id='appHome';home.className='app-home app-view active';
- home.innerHTML='<p class="tag">VESTIBULAR REHABILITATION</p><h1>Exercise library</h1><p class="lead">Choose the exercise prescribed or selected by your clinician. Each exercise opens on its own screen with instructions and a demonstration.</p><label for="homeExerciseJump"><strong>Open an exercise directly</strong></label><select id="homeExerciseJump" aria-label="Choose an exercise" style="width:100%;min-height:48px;margin:.45rem 0 1rem;padding:.6rem;border:1px solid #b8cbd9;border-radius:10px;background:white"></select><div class="alert"><strong>Clinical guidance:</strong> This library is educational and is not an individual prescription. Use only exercises appropriate to your assessment. If you feel unsafe standing, do not practise balance or walking tasks alone.</div><h2>Exercises</h2><div class="app-list" id="appExerciseList"></div><button type="button" id="openVisionLab" class="primary" style="width:100%;margin:.35rem 0">Open vision exercise lab</button><button type="button" id="openClinicalInfo" style="width:100%;margin:.35rem 0">Clinical guidance and safety</button>';
- const detail=document.createElement('section');detail.id='appDetail';detail.className='app-detail app-view';
- detail.innerHTML='<div class="app-nav"><button type="button" class="back" id="backHome">‹ All exercises</button><span class="app-count" id="appCount"></span><label class="exercise-jump-label" for="exerciseJump">Go to</label><select id="exerciseJump" aria-label="Select another exercise"></select></div><div id="exerciseStage"></div><div class="app-nav"><button type="button" id="prevExercise">← Previous</button><button type="button" class="primary" id="nextExercise">Next →</button></div>';
- const lab=document.createElement('section');lab.id='appVisionLab';lab.className='app-detail app-view';
- const stimulus=document.querySelector('.stimulus-panel');
- if(stimulus){const labCopy=stimulus;lab.innerHTML='<div class="app-nav"><button type="button" class="back" id="backFromLab">‹ Home</button><span class="app-count">VISION EXERCISE LAB</span></div>';lab.appendChild(labCopy);}
- const info=document.createElement('section');info.id='appClinicalInfo';info.className='app-detail app-view';
- const before=document.querySelector('main > .section'); if(before){info.appendChild(before.cloneNode(true));}
- const stop=[...document.querySelectorAll('main > .section')].find(x=>x.textContent.includes('Stop and seek help'));
- if(stop)info.appendChild(stop.cloneNode(true));
- const footer=document.querySelector('.footer');if(footer)info.appendChild(footer.cloneNode(true));
- const bar=document.createElement('div');bar.className='appbar';bar.innerHTML='<span class="brand">Vestibular Rehabilitation</span><button type="button" id="appHomeButton">Home</button>';
- document.body.insertBefore(bar,document.body.firstChild);
- main.innerHTML='';main.append(home,detail,lab,info);
- const exerciseJump=detail.querySelector('#exerciseJump');
- names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;exerciseJump.appendChild(option);});
- exerciseJump.addEventListener('change',()=>safeShowExercise(Number(exerciseJump.value)));
-
- const homeJump=home.querySelector('#homeExerciseJump');
- names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;homeJump.appendChild(option);});
- homeJump.addEventListener('change',()=>safeShowExercise(Number(homeJump.value)));
- const list=home.querySelector('#appExerciseList');
- cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.dataset.exerciseIndex=String(i);b.addEventListener('click',()=>safeShowExercise(i));list.appendChild(b);});
- let current=0, illustrationTimer=null, illustrationPlaying=false;
- function stopIllustration(){if(illustrationTimer){clearInterval(illustrationTimer);illustrationTimer=null;}illustrationPlaying=false;}
- function setIllustrationStage(box,index){const cards=[...box.querySelectorAll('.visual-stage-card')];cards.forEach((card,n)=>{card.classList.toggle('is-active',n===index);card.setAttribute('aria-current',n===index?'step':'false');});const status=box.querySelector('.visual-play-status');if(status)status.textContent='Showing stage '+(index+1)+' of 3: '+cards[index].querySelector('strong').textContent;}
- function show(view){stopIllustration();[home,detail,lab,info].forEach(x=>x.classList.remove('active'));view.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
- function safeShowExercise(i){try{showExercise(i);}catch(error){console.error('Exercise display error',error);const stage=detail.querySelector('#exerciseStage');stage.innerHTML='<div class="alert"><strong>Unable to open this exercise.</strong><p>'+String(error&&error.message||error)+'</p></div>';show(detail);}}
- function showExercise(i){
-   stopIllustration();
-   if(window.vrtAnimationCleanup){window.vrtAnimationCleanup();window.vrtAnimationCleanup=null;}
-   current=Math.max(0,Math.min(cards.length-1,i));
-   const source=cards[current].cloneNode(true);
-   source.classList.remove('hidden');
-   source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
-   const title=illustrationSteps[current].title;
-   const visualBox=document.createElement('section');
-   visualBox.className='posture-steps visual-illustration-guide vrt-human-guide';
-   visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">A realistic, animated human demonstration with step-by-step instructions, adjustable playback, and safety guidance. Keep the movement comfortable and follow your clinician’s individual plan.</p>';
-   const animationHost=document.createElement('div');
-   animationHost.className='vrt-animation-host';
-   visualBox.append(animationHost);
-   const heading=source.querySelector('h2');
-   if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
-   const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
-   detail.querySelector('#exerciseStage').replaceChildren(source);
-   if(typeof window.mountVRTDemonstration==='function'){window.vrtAnimationCleanup=window.mountVRTDemonstration(animationHost,current);}
-   detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
-   exerciseJump.value=String(current);
-   homeJump.value=String(current);
-   detail.querySelector('#prevExercise').disabled=current===0;
-   detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';
-   show(detail);
-  }
- 
- // Preserve the earlier live simulated vision panels and their stage-by-stage animation.
- detail.addEventListener('click',function(event){
-  const play=event.target.closest('.sequence-play'),pause=event.target.closest('.sequence-pause'),replay=event.target.closest('.sequence-replay');
-  if(!play&&!pause&&!replay)return;
-  const box=event.target.closest('.exercise-motion-player');if(!box)return;
-  const playButton=box.querySelector('.sequence-play'),pauseButton=box.querySelector('.sequence-pause'),visual=box.querySelector('.motion-stage-visual'),caption=box.querySelector('.motion-stage-caption'),status=box.querySelector('.sequence-status');
-  const simulator=box.querySelector('.visual-simulator'),simStatus=box.querySelector('.visual-sim-status');
-
-  const steps=stages[current]||illustrationSteps[current].steps;
-  let stage=Number(box.dataset.stage||0);
-  if(pause){stopIllustration();if(simulator)simulator.classList.remove('is-playing');if(simStatus)simStatus.textContent='Visual stimulus paused. Resume when ready.';playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
-  if(replay)stage=0;else if(stage>=2)stage=0;
-  stopIllustration();
-  const render=()=>{visual.innerHTML=drawIllustration(current,stage);caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Simulated movement: stage '+(stage+1)+' of 3.';box.dataset.stage=String(stage);};
-  render();if(simulator)simulator.classList.add('is-playing');if(simStatus)simStatus.textContent='Visual stimulus moving. Keep your gaze on the target as instructed.';playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
-  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();if(simulator)simulator.classList.remove('is-playing');if(simStatus)simStatus.textContent='Visual sequence complete. Press Replay to start again.';playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2400);
- });
- // Play the uploaded human sequence by focusing its three image panels in order.
- detail.addEventListener('click',function(event){
-  const play=event.target.closest('.human-sequence-play');
-  const pause=event.target.closest('.human-sequence-pause');
-  const replay=event.target.closest('.human-sequence-replay');
-  if(!play&&!pause&&!replay)return;
-  const box=event.target.closest('.human-motion-player');if(!box)return;
-  const crop=box.querySelector('.human-motion-crop');
-  const caption=box.querySelector('.human-motion-caption');
-  const status=box.querySelector('.human-sequence-status');
-  const playButton=box.querySelector('.human-sequence-play');
-  const pauseButton=box.querySelector('.human-sequence-pause');
-  const steps=stages[current]||illustrationSteps[current].steps;
-  let stage=Number(box.dataset.stage||0);
-  const render=()=>{crop.style.backgroundPosition=(stage*50)+'% 50%';caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Showing human pose '+(stage+1)+' of 3.';box.dataset.stage=String(stage);};
-  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume';status.textContent='Paused at stage '+(stage+1)+'.';return;}
-  if(replay){stopIllustration();stage=0;}
-  else if(stage>=2){stopIllustration();stage=0;}
-  render();stopIllustration();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
-  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2100);
- });
- // Play/pause the three illustrated stages. BPPV (index 11) remains clinician-led and non-animated.
- detail.addEventListener('click',function(event){
-  const play=event.target.closest('.illustration-play-button');
-  const pause=event.target.closest('.illustration-pause-button');
-  if(!play&&!pause)return;
-  const box=event.target.closest('.visual-illustration-guide');if(!box)return;
-  if(play){
-   stopIllustration();illustrationPlaying=true;let stage=0;setIllustrationStage(box,stage);
-   play.disabled=true;pause.disabled=false;play.textContent='Playing…';
-   illustrationTimer=setInterval(()=>{stage++;if(stage>=3){stopIllustration();play.disabled=false;pause.disabled=true;play.textContent='Replay movement';const status=box.querySelector('.visual-play-status');if(status)status.textContent='Movement sequence complete. Select Replay movement to watch again.';return;}setIllustrationStage(box,stage);},2400);
-  }else{
-   stopIllustration();play.disabled=false;pause.disabled=true;play.textContent='Play movement';
-   const active=[...box.querySelectorAll('.visual-stage-card')].findIndex(x=>x.classList.contains('is-active'));
-   if(active>=0)setIllustrationStage(box,active);
-   const status=box.querySelector('.visual-play-status');if(status)status.textContent='Paused. Select Play movement to continue.';
-  }
- });
- detail.addEventListener('click',function(event){
-  const play=event.target.closest('.photo-sequence-play'),pause=event.target.closest('.photo-sequence-pause'),openLab=event.target.closest('.open-vision-lab-from-guide');
-  if(openLab){show(lab);return;}if(!play&&!pause)return;
-  const box=event.target.closest('.simple-visual-guide');if(!box)return;
-  const items=[...box.querySelectorAll('.photo-sequence-item')].length?[...box.querySelectorAll('.photo-sequence-item')]:[...box.querySelectorAll('.photo-triptych figcaption span')];
-  const status=box.querySelector('.photo-sequence-status'),playButton=box.querySelector('.photo-sequence-play'),pauseButton=box.querySelector('.photo-sequence-pause');
-  const highlight=n=>{items.forEach((item,k)=>item.classList.toggle('is-active',k===n));if(status)status.textContent='Stage '+(n+1)+' of '+items.length+': '+items[n].textContent.trim();};
-  if(play){stopIllustration();let stage=0;highlight(stage);play.disabled=true;pauseButton.disabled=false;play.textContent='Playing…';illustrationTimer=setInterval(()=>{stage++;if(stage>=items.length){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Replay stages';if(status)status.textContent='Sequence complete. Select Replay stages to watch again.';return;}highlight(stage);},2300);}
-  else{stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play stages';if(status)status.textContent='Paused. Select Play stages to start again.';}
- });
- function homeView(){if(window.vrtAnimationCleanup){window.vrtAnimationCleanup();window.vrtAnimationCleanup=null;}show(home);}
- bar.querySelector('#appHomeButton').addEventListener('click',homeView);
- detail.querySelector('#backHome').addEventListener('click',homeView);
- detail.querySelector('#prevExercise').addEventListener('click',()=>showExercise(current-1));
- detail.querySelector('#nextExercise').addEventListener('click',()=>current===cards.length-1?homeView():showExercise(current+1));
- home.querySelector('#openVisionLab').addEventListener('click',()=>show(lab));
- home.querySelector('#openClinicalInfo').addEventListener('click',()=>show(info));
- lab.querySelector('#backFromLab').addEventListener('click',homeView);
- /* Add explicit three-stage posture diagrams to balance/transfer modules; original vision cards remain untouched. */
- const posture=[5,6,7,12,13];
- const stages={
-  5:[['Ready','Stand with feet comfortably apart. Keep a stable counter within reach.'],['Shift','Move your body gently to one side; keep both feet flat.'],['Return','Come back to centre, then repeat in the other direction.']],
-  6:[['Sit ready','Use a stable chair. Feet flat and slightly behind the knees.'],['Lean forward','Bring your nose over your toes; keep your feet planted.'],['Stand tall','Push through the feet, straighten gently, pause, then sit slowly.']],
-  7:[['Prepare','Choose a clear, level route and a safe support/person if needed.'],['Walk','Use comfortable short steps; look ahead and keep a steady pace.'],['Pause','Stop before fatigue or symptoms build; rest in a safe place.']],
-  12:[['Between attacks','Practise only when acute vertigo has settled and standing is safe.'],['Supported stance','Stand with feet apart near a sturdy support.'],['Small shifts','Shift gently without lifting feet; stop if balance worsens.']],
-  13:[['Sit','Move ankles gently while seated if comfortable.'],['Pause','Move to sitting at the edge; pause and check symptoms.'],['Stand safely','Rise slowly with support; sit or lie down if symptoms start.']]
- };
- function figure(exerciseIndex,stage){
-  const floor='<path d="M8 166 H312" stroke="#b7c4ce" stroke-width="3"/>';
-  const chair='<path d="M178 102 H255 V119 H178 Z M245 55 V150 M178 119 V168 M249 119 V168 M245 55 H263" fill="#4f9b82" stroke="#594c3f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>';
-  const rail='<path d="M282 30 V165 M282 36 H308" stroke="#8499a9" stroke-width="7" fill="none" stroke-linecap="round"/>';
-  const arrow=(d,color)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
-  const person=(head,torso,arms,legs,shoes)=>'<g class="posture-person"><path d="'+legs+'" fill="#78806b" stroke="#50594c" stroke-width="2" stroke-linejoin="round"/><path d="'+shoes+'" fill="#e6e8e8" stroke="#7d8589" stroke-width="2"/><path d="'+torso+'" fill="#e9a9bd" stroke="#9b7180" stroke-width="2" stroke-linejoin="round"/><path d="'+arms+'" fill="none" stroke="#d6a080" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="'+head+'" fill="#e8b99d" stroke="#805f50" stroke-width="2"/><path d="M0 0" fill="none"/></g>';
-  const hair='<path d="M-18 -2 Q-16 -28 8 -25 Q28 -21 25 3 L18 10 Q13 -4 4 -7 Q-6 3 -18 2Z" fill="#49372d"/>';
-  let scene='';
-  if(exerciseIndex===6){
-   const poses=[
-    person('M80 42 Q78 20 99 18 Q119 20 117 43 L111 57 Q99 66 87 55Z',
-      'M91 60 Q111 59 124 76 L148 108 Q126 125 100 112 L78 86Z',
-      'M91 70 L80 112 L101 121 M109 73 L124 107 L145 116',
-      'M100 109 Q130 116 164 119 L179 125 L173 139 L111 137 Q92 131 91 116Z M110 133 L126 148 L128 163 L103 163 L96 151Z',
-      'M101 157 Q117 154 131 162 L130 168 H96Z M159 130 Q175 127 186 136 L185 143 L163 141Z'),
-    person('M111 32 Q109 10 132 9 Q151 12 148 34 L140 48 Q126 55 116 42Z',
-      'M119 48 Q137 44 150 61 L169 111 Q148 126 126 115 L105 77Z',
-      'M121 58 L108 92 L121 122 M139 59 L156 93 L164 116',
-      'M128 111 Q151 113 176 117 L187 129 L179 141 L135 137 Q122 130 119 117Z M135 133 L151 146 L153 163 L128 163 L121 148Z',
-      'M125 157 Q142 154 155 163 L154 168 H121Z M170 135 Q184 132 193 142 L191 148 L173 146Z'),
-    person('M119 29 Q118 7 140 7 Q160 9 157 32 L150 45 Q136 53 125 40Z',
-      'M128 48 Q143 44 157 52 L168 108 Q145 117 123 108 L119 66Z',
-      'M129 58 L119 92 L121 118 M153 59 L164 91 L164 117',
-      'M127 106 L151 108 L155 148 L154 163 L132 163 L131 145Z M151 108 L170 110 L174 145 L175 163 L154 163 L155 145Z',
-      'M128 157 Q144 155 157 163 L156 168 H126Z M154 157 Q170 155 182 163 L182 168 H153Z')
-   ];
-   scene=chair+poses[stage];
-   if(stage===0)scene+=arrow('M48 148 H75 M75 148 l-10 -8 M75 148 l-10 8','#d92d20');
-   if(stage===1)scene+=arrow('M96 64 Q77 52 64 68 M64 68 l3 -12 M64 68 l12 -1','#d92d20');
-   if(stage===2)scene+=arrow('M205 86 V40 M205 40 l-9 12 M205 40 l9 12','#d92d20');
-  }else if(exerciseIndex===5||exerciseIndex===12){
-   const body=person('M131 28 Q130 7 151 7 Q170 10 167 32 L160 45 Q146 53 136 40Z',
-    'M137 47 Q153 43 167 53 L178 105 Q153 116 129 105 L128 65Z',
-    'M139 58 L119 83 L109 101 M164 59 L181 79 L197 84',
-    'M133 104 L151 106 L147 149 L141 163 L123 163 L126 145Z M153 106 L171 105 L179 145 L184 163 L164 163 L160 145Z',
-    'M118 158 Q135 154 146 163 L145 168 H116Z M164 158 Q180 154 191 163 L191 168 H162Z');
-   scene=rail+body;
-   scene+=stage===1?arrow('M82 88 H112 M112 88 l-10 -8 M112 88 l-10 8','#d97706'):arrow('M224 88 H194 M194 88 l10 -8 M194 88 l10 8','#d97706');
-  }else if(exerciseIndex===7){
-   const walk=person('M135 28 Q134 7 155 7 Q174 10 171 32 L164 45 Q150 53 140 40Z',
-    'M141 47 Q157 43 171 53 L181 105 Q157 116 133 105 L132 65Z',
-    'M143 59 L123 82 L117 100 M168 59 L187 79 L194 96',
-    stage===1?'M137 104 L157 107 L135 133 L111 148 L101 143 L121 122Z M157 107 L176 105 L190 130 L207 146 L198 153 L173 139Z':'M137 104 L157 107 L157 137 L164 160 L148 164 L139 139Z M157 107 L176 105 L181 137 L174 160 L158 161 L164 137Z',
-    'M100 139 Q115 136 124 145 L122 151 L97 149Z M193 148 Q207 143 217 152 L215 158 L193 157Z');
-   scene=walk+arrow('M205 52 H273 M273 52 l-12 -9 M273 52 l-12 9','#16805d');
-  }else if(exerciseIndex===13){
-   scene=chair+(stage===0?person('M80 42 Q78 20 99 18 Q119 20 117 43 L111 57 Q99 66 87 55Z','M91 60 Q111 59 124 76 L148 108 Q126 125 100 112 L78 86Z','M91 70 L80 112 L101 121 M109 73 L124 107 L145 116','M100 109 Q130 116 164 119 L179 125 L173 139 L111 137 Q92 131 91 116Z M110 133 L126 148 L128 163 L103 163 L96 151Z','M101 157 Q117 154 131 162 L130 168 H96Z M159 130 Q175 127 186 136 L185 143 L163 141Z'):person('M131 28 Q130 7 151 7 Q170 10 167 32 L160 45 Q146 53 136 40Z','M137 47 Q153 43 167 53 L178 105 Q153 116 129 105 L128 65Z','M139 58 L119 83 L109 101 M164 59 L181 79 L197 84','M133 104 L151 106 L147 149 L141 163 L123 163 L126 145Z M153 106 L171 105 L179 145 L184 163 L164 163 L160 145Z','M118 158 Q135 154 146 163 L145 168 H116Z M164 158 Q180 154 191 163 L191 168 H162Z'));
-   if(stage===1)scene+=arrow('M90 145 H119 M119 145 l-9 -8 M119 145 l-9 8','#d97706');
-   if(stage===2)scene+=rail+arrow('M224 86 V40 M224 40 l-9 12 M224 40 l9 12','#d92d20');
-  }
-  return '<svg class="posture-motion posture-motion-'+exerciseIndex+' posture-stage-'+(stage+1)+'" viewBox="0 0 320 180" role="img" aria-label="Illustrated movement stage '+(stage+1)+' of exercise '+(exerciseIndex+1)+'">'+floor+scene+'</svg>';
- }
-
- const illustrationSteps=[
-  {title:'VOR X1 — keep one target clear',steps:[['Set up','Sit comfortably and focus on one fixed letter.'],['Turn gently left','Keep your eyes on the same target as your head turns a little.'],['Turn gently right','Return through centre and turn a little the other way.']]},
-  {title:'VOR X2 — target and head move oppositely',steps:[['Find the target','Begin seated with a clear target in front of you.'],['Move opposite ways','Move the target one way while turning your head the other way.'],['Reverse slowly','Change directions while keeping the target clear.']]},
-  {title:'Eye–head shifts between two targets',steps:[['Look at target one','Keep your head still and shift your eyes to the second target.'],['Turn to follow','Turn your head comfortably to align with the new target.'],['Return and repeat','Look back first, then allow the head to follow.']]},
-  {title:'Graded head turns / habituation',steps:[['Sit ready','Keep your shoulders and chest facing forward.'],['Small head turn','Turn your head a small, comfortable amount.'],['Return and pause','Come back to centre and wait for symptoms to settle.']]},
-  {title:'Low-intensity visual-motion exposure',steps:[['Settle seated','Sit comfortably and look at a simple, low-contrast pattern.'],['Brief gentle exposure','Allow the pattern to drift slowly across the screen.'],['Pause','Stop the visual movement and rest until settled.']]},
-  {title:'Supported standing / weight shifts',steps:[['Stand supported','Stand near a firm counter with feet comfortably apart.'],['Shift gently','Move a little weight to one side while both feet stay down.'],['Return and change sides','Come back to centre, then shift the other way.']]},
-  {title:'Sit-to-stand practice',steps:[['Sit ready','Use a stable chair; feet flat and slightly behind the knees.'],['Lean forward','Bring your nose over your toes without lifting your feet.'],['Stand tall','Rise with control, pause, then lower slowly to the chair.']]},
-  {title:'Walking progression',steps:[['Prepare','Choose a clear, level route and have support nearby if needed.'],['Take comfortable steps','Walk at an easy pace, looking ahead.'],['Pause safely','Stop and rest before fatigue or symptoms build.']]},
-  {title:'Comfortable paced breathing',steps:[['Sit comfortably','Relax your shoulders and jaw.'],['Breathe in gently','Allow a quiet, comfortable breath in; do not force it.'],['Breathe out softly','Let the breath leave easily without holding it.']]},
-  {title:'PPPD — graded visual-motion and balance practice',steps:[['Begin in a calm position','Sit or stand near support, with a simple visual scene.'],['Try a small exposure','Briefly view mild visual movement or shift weight gently, as advised.'],['Pause and recover','Stop, let symptoms settle, and keep the next exposure manageable.']]},
-  {title:'Peripheral vestibular hypofunction — gaze and balance',steps:[['Fix your gaze','Sit and focus on a stationary letter at eye level.'],['Add a small head turn','Only if prescribed, turn your head gently while keeping the target clear.'],['Balance with support','If prescribed, stand feet apart beside a stable counter.']]},
-  {title:'BPPV — clinician assessment and selected treatment',steps:[['Arrange assessment','A trained clinician checks the symptoms and performs appropriate testing.'],['Confirm canal and side','The clinician identifies which canal and side are involved.'],['Follow the selected plan','The clinician demonstrates the correct manoeuvre and precautions.']]},
-  {title:'Ménière’s — balance practice between attacks',steps:[['Choose a safe time','Practise only between acute attacks, when standing is safe.'],['Stand near support','Keep feet comfortably apart beside a sturdy counter.'],['Shift gently','Move a small amount of weight and return to centre.']]},
-  {title:'Orthostatic dizziness — staged position change',steps:[['Move ankles while seated','Gently move the ankles if comfortable.'],['Sit and pause','Move to the edge of the bed or chair and wait.'],['Stand with support','Rise slowly; sit or lie down if symptoms begin.']]}
- ];
- function simplePerson(seated,headTurn){
-  const chair=seated?'<path d="M72 103H158V116H72ZM78 116V165M151 116V165M72 103V75H88V103" fill="#78a99a" stroke="#456c67" stroke-width="5" stroke-linejoin="round"/>':'';
-  const legs=seated?'<path d="M111 108L111 133L145 145L145 157M94 108L90 132L112 145L112 157" fill="none" stroke="#53647b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>':'<path d="M116 103L110 151L104 165M135 103L142 151L148 165" fill="none" stroke="#53647b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>';
-  const body=seated?'<path d="M103 65Q124 59 140 70L148 112Q125 122 96 111Z" fill="#8bb9d0" stroke="#47758d" stroke-width="3"/>':'<path d="M103 65Q124 59 140 70L145 111Q123 120 99 111Z" fill="#8bb9d0" stroke="#47758d" stroke-width="3"/>';
-  const arms=seated?'<path d="M105 76L86 100L78 113M139 76L154 96L169 102" fill="none" stroke="#d7a184" stroke-width="9" stroke-linecap="round"/>':'<path d="M105 76L89 101L82 119M139 76L155 101L169 119" fill="none" stroke="#d7a184" stroke-width="9" stroke-linecap="round"/>';
-  const head='<g transform="rotate('+headTurn+' 122 49)"><circle cx="122" cy="43" r="22" fill="#e8b99d" stroke="#805f50" stroke-width="2"/><path d="M101 42Q101 16 124 17Q145 19 144 43L135 34L119 29L105 48Z" fill="#49372d"/><circle cx="130" cy="44" r="2.5" fill="#49372d"/><path d="M135 53q5 3 8 0" fill="none" stroke="#805f50" stroke-width="1.8" stroke-linecap="round"/></g>';
-  return chair+legs+body+arms+head;
- }
- function targetMark(x,y){
-  return '<g transform="translate('+x+' '+y+')"><circle r="17" fill="#fff" stroke="#d18b32" stroke-width="3"/><path d="M-11 0H11M0 -11V11" stroke="#d18b32" stroke-width="3" stroke-linecap="round"/><circle r="4" fill="#d18b32"/></g>';
- }
- function directionArrow(d,color){
-  color=color||'#d97706';
-  return '<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
- }
- function drawIllustration(i,stage){
-  if([5,6,7,12,13].includes(i))return figure(i,stage);
-  const floor='<path d="M10 168H310" stroke="#b7c4ce" stroke-width="3"/>';
-  const rail='<path d="M267 34V165M267 42H300" fill="none" stroke="#8499a9" stroke-width="7" stroke-linecap="round"/>';
-  let scene='',seated=true;
-  if(i<=3||i===4||i===8||i===9||i===10){
-   seated=!(i===9&&stage>0)&&!(i===10&&stage===2);
-   scene+=simplePerson(seated,i===0?(stage===1?-12:stage===2?12:0):i===1?(stage===1?10:stage===2?-10:0):i===2?(stage===1?8:stage===2?-8:0):i===3?(stage===1?-10:stage===2?10:0):0);
-  }
-  if(i===0){
-   scene+=targetMark(247,53);
-   if(stage===1)scene+=directionArrow('M83 42Q65 52 83 65M83 65L72 61M83 65L84 53');
-   if(stage===2)scene+=directionArrow('M83 65Q101 53 83 40M83 40L94 44M83 40L82 52');
-   if(stage===0)scene+='<text x="222" y="91" font-size="12" fill="#526e85">fixed</text>';
-  }else if(i===1){
-   scene+=targetMark(stage===1?240:stage===2?75:240,48);
-   scene+=directionArrow(stage===1?'M214 26H250M250 26L239 18M250 26L239 34':stage===2?'M106 26H70M70 26L81 18M70 26L81 34':'M80 25H116M116 25L105 17M116 25L105 33','#16805d');
-   scene+=directionArrow(stage===1?'M88 43Q103 54 88 66':stage===2?'M88 66Q103 54 88 43':'M88 54H104','#d97706');
-  }else if(i===2){
-   scene+=targetMark(47,46)+targetMark(265,46);
-   scene+=directionArrow(stage===0?'M144 38H202M202 38L191 30M202 38L191 46':stage===1?'M145 64Q176 42 211 55M211 55L198 49M211 55L202 67':'M208 64Q176 42 145 55M145 55L158 49M145 55L154 67','#16805d');
-  }else if(i===3){
-   scene+=directionArrow(stage===1?'M81 35Q63 49 82 65M82 65L69 62':stage===2?'M82 65Q63 49 81 35M81 35L69 38':'M88 50H100','#d97706');
-   scene+='<text x="210" y="44" font-size="12" fill="#526e85">shoulders forward</text>';
-  }else if(i===4){
-   scene+='<g fill="#b9cbd5" opacity=".65"><circle cx="205" cy="35" r="8"/><circle cx="235" cy="65" r="7"/><circle cx="205" cy="95" r="9"/><circle cx="260" cy="125" r="6"/></g>';
-   if(stage>0)scene+=directionArrow(stage===1?'M190 82H265M265 82L253 74M265 82L253 90':'M265 82H190M190 82L202 74M190 82L202 90','#7398ad');
-   scene+='<text x="202" y="151" font-size="11" fill="#526e85">slow, gentle drift</text>';
-  }else if(i===8){
-   scene+=directionArrow(stage===1?'M164 81Q188 66 190 47M190 47L178 53M190 47L193 60':stage===2?'M190 47Q188 68 164 81M164 81L177 81M164 81L169 69':'M169 81H188','#16805d');
-   scene+='<text x="186" y="112" font-size="12" fill="#526e85">'+(stage===1?'in gently':stage===2?'out softly':'relaxed')+'</text>';
-  }else if(i===9){
-   scene+='<g fill="#c5d6df" opacity=".6"><circle cx="220" cy="35" r="7"/><circle cx="250" cy="63" r="8"/><circle cx="220" cy="93" r="6"/></g>';
-   if(stage===1){scene+=rail;scene+=directionArrow('M192 115H222M222 115L211 107M222 115L211 123','#16805d');}
-   if(stage===2){scene+=rail;scene+=directionArrow('M200 112H235M235 112L224 104M235 112L224 120','#16805d');}
-  }else if(i===10){
-   if(stage===0)scene+=targetMark(245,45);
-   if(stage===1){scene+=rail+targetMark(235,40);scene+=directionArrow('M85 52Q70 42 85 30M85 30L74 34','#d97706');}
-   if(stage===2){scene+=rail+targetMark(235,40);scene+=directionArrow('M197 110H226M226 110L215 102M226 110L215 118','#16805d');}
-  }else if(i===11){
-   scene='<path d="M70 115H245V125H70Z" fill="#b7c9d4"/><path d="M93 114V160M220 125V160" stroke="#8ba0ad" stroke-width="6"/>';
-   scene+='<circle cx="122" cy="53" r="20" fill="#e8b99d" stroke="#805f50" stroke-width="2"/><path d="M102 52Q102 28 124 29Q143 30 142 54L132 45L115 43Z" fill="#49372d"/><path d="M106 76Q122 68 139 79L148 113H94Z" fill="#8bb9d0" stroke="#47758d" stroke-width="3"/>';
-   scene+='<circle cx="225" cy="42" r="18" fill="#e8b99d" stroke="#805f50" stroke-width="2"/><path d="M206 42Q206 19 228 20Q246 21 244 44L235 36L217 33Z" fill="#49372d"/><path d="M211 65Q226 59 240 68L250 111H201Z" fill="#7eaa91" stroke="#477b67" stroke-width="3"/>';
-   if(stage===0)scene+='<rect x="163" y="28" width="26" height="34" rx="3" fill="#fff" stroke="#78909c" stroke-width="2"/><path d="M169 38H183M169 45H183M169 52H180" stroke="#78909c" stroke-width="2"/>';
-   if(stage===1)scene+=targetMark(174,88);
-   if(stage===2)scene+='<rect x="160" y="28" width="38" height="48" rx="4" fill="#fff" stroke="#78909c" stroke-width="2"/><path d="M168 41L176 49L190 34M168 60H190" fill="none" stroke="#16805d" stroke-width="3" stroke-linecap="round"/>';
-  }
-  return '<svg class="posture-motion exercise-illustration exercise-illustration-'+i+'" viewBox="0 0 320 180" role="img" aria-label="'+illustrationSteps[i].title+', stage '+(stage+1)+'"><rect width="320" height="180" rx="14" fill="#f4f8fb"/>'+floor+scene+'</svg>';
- }
- function photoControls(){return '<div class="photo-sequence-controls"><button type="button" class="photo-sequence-play primary">Play stages</button><button type="button" class="photo-sequence-pause" disabled>Pause</button><span class="photo-sequence-status" aria-live="polite">Select Play stages to highlight each position.</span></div>';}
- function photoSequence(items,sourceUrl,sourceLabel,note){return photoControls()+'<div class="photo-sequence">'+items.map((item,n)=>'<figure class="photo-sequence-item"><img src="'+item.src+'" alt="'+item.alt+'" loading="lazy"><figcaption><span class="photo-stage-number">'+(n+1)+'.</span> '+item.caption+'</figcaption></figure>').join('')+'</div><p class="visual-source">Image reference: <a href="'+sourceUrl+'" target="_blank" rel="noopener">'+sourceLabel+'</a>.</p>'+(note?'<p class="photo-sequence-note">'+note+'</p>':'');}
- function photoTriptych(src,alt,captions,sourceUrl,sourceLabel,note){return photoControls()+'<figure class="photo-triptych"><img src="'+src+'" alt="'+alt+'" loading="lazy"><figcaption>'+captions.map((caption,n)=>'<span><b>'+(n+1)+'.</b> '+caption+'</span>').join('')+'</figcaption></figure><p class="visual-source">Image reference: <a href="'+sourceUrl+'" target="_blank" rel="noopener">'+sourceLabel+'</a>.</p>'+(note?'<p class="photo-sequence-note">'+note+'</p>':'');}
- const weightShiftPhoto='https://eyerehab.app/images/exercises/weight-shifts.webp';
- const visualGuides={
-  3:{title:'Graded head turns: seated movement sequence',html:photoTriptych('https://assets.nhs.uk/nhsuk-cms/images/NHSC_0118_neck-rotation.width-320.jpg','NHS three-photo sequence showing a seated person facing forward, turning left, and turning right',['Sit upright and look straight ahead.','Turn gently to the left, keeping shoulders forward.','Return through centre and turn gently to the right.'],'https://www.nhs.uk/live-well/exercise/sitting-exercises/','NHS – Sitting exercises','Use only the comfortable range prescribed by the treating clinician. This is a neck-mobility reference, not a prescription for vestibular dosage.')},
-  5:{title:'Supported standing: side-to-side weight shift',html:photoTriptych(weightShiftPhoto,'Photographic sequence illustrating a supported side-to-side standing weight shift',['Stand with feet comfortably apart beside a stable support.','Shift a small amount of weight towards one foot.','Return to centre and shift towards the other foot.'],'https://eyerehab.app/exercises/balance-exercises-for-menieres-disease/','Balance exercise reference','Keep both feet on the floor. Hold a stable counter or rail as advised. Practise only at the level selected by your clinician.')},
-  6:{title:'Sit-to-stand: picture sequence and movement clip',html:'<div class="sit-stand-media"><figure class="visual-main"><img src="https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sit-to-stand.width-320.jpg" alt="NHS sit-to-stand exercise showing the seated, forward-leaning and standing positions"><figcaption><span>1. Sit ready</span><span>2. Lean forward</span><span>3. Stand upright</span></figcaption></figure><section class="movement-player"><div class="movement-player-head"><strong>Movement video</strong><span>5-second guided demonstration</span></div><div class="video-click-wrap"><video class="sit-stand-video" playsinline preload="none" poster="https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sit-to-stand.width-320.jpg" aria-label="Sit-to-stand exercise demonstration"><source src="assets/sit-to-stand-click-video.mp4" type="video/mp4"></video><button type="button" class="video-play-overlay" aria-label="Play sit-to-stand movement video"><span class="play-symbol">▶</span><strong>Play movement video</strong></button></div><p>Tap Play to watch the three stages: sit ready, lean forward, and stand upright.</p></section></div><p>Practise slowly with a stable chair and support nearby.</p><p class="visual-source">Reference: <a href="https://www.nhs.uk/live-well/exercise/strength-exercises/" target="_blank" rel="noopener">NHS – Strength exercises, Sit-to-stand</a>.</p>'},
-  7:{title:'Walking balance: sideways walking sequence',html:photoTriptych('https://assets.nhs.uk/nhsuk-cms/images/NHSC_0518_Sideways-walking_JOuFYD9.width-320.jpg','NHS three-photo sequence showing feet together, stepping sideways, and bringing the other foot in',['Stand with feet together and knees relaxed.','Step sideways in a slow, controlled way.','Bring the other foot in to meet it.'],'https://www.nhs.uk/live-well/exercise/balance-exercises/','NHS – Balance exercises','This is specifically sideways walking, not straight-ahead walking. Practise beside a stable support and use this variation only if selected by the treating clinician.')},
-  8:{title:'Comfortable paced breathing: inhale and exhale',html:photoTriptych('https://mfr-exercicios.com/images_respiratorio/ex_1.jpg','Seated diaphragmatic breathing illustration showing gentle inhalation and exhalation',['Sit comfortably with shoulders relaxed; place a hand over the abdomen.','Breathe in gently and feel the abdomen expand.','Breathe out softly and allow the abdomen to relax.'],'https://www.nhs.uk/mental-health/self-help/guides-tools-and-activities/breathing-exercises-for-stress/','NHS – Breathing exercises','This is a breathing-awareness illustration, not a timed breathing prescription. Keep breathing comfortable; do not force or hold the breath.')},
-  9:{title:'PPPD: supported balance and graded visual-motion practice',html:photoTriptych(weightShiftPhoto,'Photographic sequence illustrating gentle supported side-to-side weight shift',['Begin beside a stable support in a calm visual environment.','If prescribed, make a small supported weight shift.','Return to centre and pause to let symptoms settle.'],'https://eyerehab.app/exercises/balance-exercises-for-menieres-disease/','Balance exercise reference','This image demonstrates only the balance component. Visual-motion exposure is individualised; use the Vision Exercise Lab only if that component is part of the clinician’s plan.')+'<button type="button" class="open-vision-lab-from-guide">Open visual-motion lab</button>'},
-  11:{title:'BPPV: clinician-led assessment only',html:'<figure class="visual-main clinical-photo"><img src="https://images.squarespace-cdn.com/content/v1/685ea9dbdeb80a72aa14bc2f/e4734912-7283-4280-8894-dbc555f7b051/Dix-Hallpike_IA_goggle-181%2Bedit.jpg" alt="Vestibular clinician conducting a diagnostic positional assessment with a patient wearing assessment goggles"><figcaption><span>Assessment by a trained clinician</span></figcaption></figure><p class="visual-source">Clinical image reference: <a href="https://www.northernbalanceclinic.com/bppv-test-treat" target="_blank" rel="noopener">Northern Vestibular &amp; Balance Clinic – BPPV assessment</a>.</p><p class="photo-sequence-note">This is a clinical assessment image, not a home exercise demonstration. The clinician must identify the canal and side and select the appropriate test or treatment.</p>'},
-  12:{title:'Ménière’s: supported balance practice between attacks',html:photoTriptych(weightShiftPhoto,'Photographic sequence illustrating a supported side-to-side weight shift',['Choose a time between attacks when standing is safe.','Stand beside a sturdy support and shift gently to one side.','Return to centre and repeat only if steady.'],'https://eyerehab.app/exercises/balance-exercises-for-menieres-disease/','Balance exercise reference','Do not practise during an acute vertigo attack. Keep both feet on the floor and follow the clinician’s individual plan.')},
-  13:{title:'Orthostatic dizziness: prepare, pause, then stand',html:photoSequence([
-   {src:'https://assets.nhs.uk/nhsuk-cms/images/ankle-stretch.width-320.jpg',alt:'NHS photo sequence showing seated ankle movement with toes pointing away and towards the body',caption:'While seated, gently move the ankles up and down.'},
-   {src:'https://assets.nhs.uk/nhsuk-cms/images/NHSC_hip-marching1.width-320.jpg',alt:'NHS photo sequence showing seated marching with one knee lifted',caption:'If advised, gently march the legs while seated.'},
-   {src:'https://assets.nhs.uk/nhsuk-cms/images/STRENGTH_EXERCISES-_Sit-to-stand.width-320.jpg',alt:'NHS photo sequence showing a person moving from sitting to standing',caption:'Move to the edge, pause until steady, then rise slowly with support.'}
-  ],'https://www.uhsussex.nhs.uk/resources/postural-hypotension/','University Hospitals Sussex NHS – Postural hypotension','Do not stand while light-headed; wait for symptoms to settle and follow individual clinical advice.')},
- };
-  /* Guides are inserted into the cloned exercise at display time in showExercise(), ensuring the visible detail page always receives them. */
- /* Keep the visual lab's existing canvas and controls, but omit the separate 3D model from the simplified app flow. */
- document.querySelectorAll('.three-panel').forEach(x=>x.remove());
- document.querySelectorAll('.section').forEach(x=>{if(!x.closest('#appClinicalInfo')&&x!==stimulus&&x.parentElement===main)x.remove();});
-
- // Start the sit-to-stand clip only after the user presses Play.
- document.addEventListener('click',function(event){
-  const button=event.target.closest('.video-play-overlay');if(!button)return;
-  const wrap=button.closest('.video-click-wrap');const video=wrap&&wrap.querySelector('video');if(!video)return;
-  video.controls=true;wrap.classList.add('is-playing');
-  const promise=video.play();if(promise&&typeof promise.catch==='function')promise.catch(()=>{wrap.classList.remove('is-playing');button.hidden=false;});
- });
- document.addEventListener('ended',function(event){if(!event.target.matches('.sit-stand-video'))return;const wrap=event.target.closest('.video-click-wrap');if(wrap){wrap.classList.remove('is-playing');const b=wrap.querySelector('.video-play-overlay');if(b)b.hidden=false;event.target.controls=false;event.target.currentTime=0;}});
- show(home);
-})();
-
-</script>
-<script src="assets/vrt-human-animation.js"></script>
-</body>
-</html>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
+const D=Math.PI/180,sin=Math.sin,cos=Math.cos;
+const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),nor=a=>mul(a,1/(len(a)||1));
+const Ry=(v,a)=>[v[0]*cos(a)+v[2]*sin(a),v[1],-v[0]*sin(a)+v[2]*cos(a)];
+const Rx=(v,a)=>[v[0],v[1]*cos(a)-v[2]*sin(a),v[1]*sin(a)+v[2]*cos(a)];
+const Rz=(v,a)=>[v[0]*cos(a)-v[1]*sin(a),v[0]*sin(a)+v[1]*cos(a),v[2]];
+let cam=0,zoom=2.6,ox=300;
+const view=p=>Ry(p,-0)&&[p[0]*cos(cam)+p[2]*sin(cam),p[1],-p[0]*sin(cam)+p[2]*cos(cam)];
+const pr=p=>{const q=view(p);return[ox+q[0]*zoom,470-(q[1]-q[2]*.12)*zoom,q[2]]};
+function shade(c,k){const n=parseInt(c.slice(1),16);return'rgb('+[16,8,0].map(s=>Math.max(0,Math.min(255,((n>>s)&255)*k|0)))+')'}
+function cap(a,b,r1,r2,c){const A=pr(a),B=pr(b),R=r1*zoom,S=r2*zoom,an=Math.atan2(B[1]-A[1],B[0]-A[0]),n=an+Math.PI/2,m=Math.max(R,S),mx=(A[0]+B[0])/2,my=(A[1]+B[1])/2;
+const G=g.createLinearGradient(mx+cos(n)*m,my+sin(n)*m,mx-cos(n)*m,my-sin(n)*m);G.addColorStop(0,shade(c,.75));G.addColorStop(.45,shade(c,1.12));G.addColorStop(1,shade(c,.82));
+g.fillStyle=G;g.beginPath();g.arc(A[0],A[1],R,an+Math.PI/2,an-Math.PI/2);g.arc(B[0],B[1],S,an-Math.PI/2,an+Math.PI/2);g.closePath();g.fill()}
+function poly(pts,fill,stroke){g.beginPath();pts.map(pr).forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
+function line(a,b,c,w,dash){const A=pr(a),B=pr(b);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.setLineDash(dash||[]);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.stroke();g.setLineDash([])}
+function ik(a,b,l1,l2,h){let v=sub(b,a),d=Math.min(len(v),l1+l2-.01);d=Math.max(d,Math.abs(l1-l2)+.01);const n=nor(v),x=(l1*l1-l2*l2+d*d)/(2*d),y=Math.sqrt(Math.max(0,l1*l1-x*x)),p=nor(sub(h,mul(n,dot(h,n))));return[add(a,add(mul(n,x),mul(p,y))),add(a,mul(n,d))]}
+const base={p:[0,89,0],turn:0,lean:0,side:0,twist:0,hy:0,hp:0,lf:[10,6,0],rf:[-10,6,0],lh:[22,-55,3],rh:[-22,-55,3],br:0,smile:1};
+function person(P,o={}){
+const T=v=>Ry(Rx(Rz(Ry(v,P.twist*D),P.side*D),P.lean*D),P.turn*D),H=v=>T(Ry(Rx(v,P.hp*D),P.hy*D));
+const pel=P.p,neck=add(pel,T([0,50,0])),ch=add(pel,T([0,36,0])),waist=add(pel,T([0,16,0])),head=add(neck,add(T([0,6,0]),H([0,10,1])));
+const shirt=o.shirt||'#2f8f8a',pants='#35476b',skin=o.skin||'#c98d68',hair=o.hair||'#2b1d18',items=[];
+const put=(pts,fn,bias=0)=>items.push({z:pts.reduce((s,p)=>s+view(p)[2],0)/pts.length+bias,fn});
+[[1,P.lf,P.lh,P.lw],[-1,P.rf,P.rh,P.rw]].forEach(([s,foot,hl,hw])=>{
+const hip=add(pel,T([9*s,0,0])),[kn,an]=ik(hip,foot,43,42,T([0,0,1]));
+put([hip,kn],()=>cap(hip,kn,8,5.6,pants));put([kn,an],()=>cap(kn,an,5.6,3.6,pants));
+const toe=add(an,Ry([s,-2,13],P.turn*D));put([an,toe],()=>cap(an,toe,4,3.4,'#e8e4de'),.5);
+const sh=add(neck,T([17*s,-6,0])),target=hw||add(neck,T(hl)),[el,wr]=ik(sh,target,30,28,T([s,-.4,-.7]));
+put([sh,el],()=>{cap(sh,el,5,3.7,skin);cap(sh,add(sh,mul(sub(el,sh),.55)),5.8,4.7,shirt)});
+put([el,wr],()=>{cap(el,wr,3.7,2.4,skin);cap(wr,add(wr,mul(nor(sub(wr,el)),6)),2.9,2,skin)})});
+put([pel,ch,neck],()=>{const b=P.br*2.5;cap(add(pel,T([5,0,0])),add(pel,T([-5,0,0])),9,9,pants);cap(pel,waist,12,10.5,shirt);cap(waist,ch,10.5,13.5+b,shirt);cap(ch,add(neck,T([0,-7,0])),13.5+b,10,shirt);cap(add(neck,T([12,-6,0])),add(neck,T([-12,-6,0])),6.5,6.5,shirt);cap(neck,add(neck,T([0,8,1])),4.6,4.2,skin)});
+put([head],()=>{
+const at=(x,y,z)=>add(head,H([x*9.4,y*11.8,z*10])),face=(x,y)=>[x,y,Math.sqrt(Math.max(0,1-x*x-y*y))],nz=(x,y,z)=>view(H([x,y,z]))[2];
+const C=pr(head),R=10.3*zoom,G=g.createRadialGradient(C[0]-R*.3,C[1]-R*.4,2,C[0],C[1],R*1.3);G.addColorStop(0,shade(skin,1.15));G.addColorStop(1,shade(skin,.8));
+g.fillStyle=G;g.beginPath();g.ellipse(C[0],C[1],R*.95,R*1.12,0,0,7);g.fill();
+g.fillStyle=hair;for(let i=0;i<420;i++){const y=1-2*(i+.5)/420,r=Math.sqrt(1-y*y),a=i*2.39996,x=r*cos(a),z=r*sin(a);if((y>.68||(z<.15&&y>-.35)||(z<-.45&&y>-.7))&&nz(x,y,z)>-.12){const q=pr(at(x,y,z));g.beginPath();g.arc(q[0],q[1],2.1*zoom,0,7);g.fill()}}
+[-1,1].forEach(s=>{if(nz(s,0,0)>-.15){const q=pr(at(s*1.02,-.05,-.05));g.fillStyle=shade(skin,.9);g.beginPath();g.ellipse(q[0],q[1],2*zoom,3*zoom,0,0,7);g.fill()}});
+[-1,1].forEach(s=>{const e=face(s*.38,.05),f=nz(...e);if(f>.15){const q=pr(at(...e)),w=Math.min(1,f+.15);g.fillStyle='#fff';g.beginPath();g.ellipse(q[0],q[1],2.3*zoom*w,1.35*zoom,0,0,7);g.fill();g.fillStyle='#241610';g.beginPath();g.arc(q[0]+(P.ex||0)*1.2*zoom*w,q[1]-(P.ey||0)*zoom,.95*zoom,0,7);g.fill();line(at(...face(s*.22,.26)),at(...face(s*.56,.25)),hair,1.8)}});
+if(nz(0,-.1,1)>0){line(at(0,.08,.99),at(0,-.22,1.17),shade(skin,.68),2.5);line(at(0,-.22,1.17),at(.1,-.27,.98),shade(skin,.68),2.5)}
+if(nz(0,-.5,.85)>.1){line(at(...face(-.25,-.48)),at(...face(0,-.53)),'#8d4a44',2.4);line(at(...face(0,-.53)),at(...face(.25,-.48)),'#8d4a44',2.4)}},3);
+return{items,head,neck,H}}
+function draw(figs){figs.flatMap(f=>f.items).sort((a,b)=>a.z-b.z).forEach(i=>i.fn())}
+function box(x1,x2,y1,y2,z1,z2,c){const v=(x,y,z)=>[x,y,z],side=cos(cam)>=0?z2:z1,xs=sin(cam)>0?x1:x2;
+poly([v(x1,y1,side),v(x2,y1,side),v(x2,y2,side),v(x1,y2,side)],shade(c,.85));poly([v(xs,y1,z1),v(xs,y1,z2),v(xs,y2,z2),v(xs,y2,z1)],shade(c,.72));poly([v(x1,y2,z1),v(x2,y2,z1),v(x2,y2,z2),v(x1,y2,z2)],shade(c,1.08))}
+function legs(x1,x2,z1,z2,h){[x1,x2].forEach(x=>[z1,z2].forEach(z=>line([x,0,z],[x,h,z],'#6d5a48',5)))}
+function chair(){legs(-20,20,-24,12,45);box(-22,22,43,48,-27,14,'#a87b55');box(-22,22,62,95,-29,-25,'#a87b55');line([-20,48,-27],[-20,66,-27],'#6d5a48',5);line([20,48,-27],[20,66,-27],'#6d5a48',5)}
+function bed(z1){legs(-30,30,z1+4,90,44);box(-33,33,42,55,z1,95,'#9fb8d4')}
+function rail(z,w=38){[-w,w].forEach(x=>line([x,0,z],[x,95,z],'#8a949b',5));line([-w,95,z],[w,95,z],'#a9763f',9)}
+function screen(t,sp,z,kind){const q=(u,v)=>[u,v,z],c=[q(-32,95),q(32,95),q(32,185),q(-32,185)];poly(c,'#f4f7f8','#33474d');g.save();g.beginPath();c.map(pr).forEach(p=>g.lineTo(p[0],p[1]));g.clip();
+if(kind){for(let i=0;i<48;i++){const u=((i*23+t*sp)%70)-35,v=100+(i*37)%82;const p=pr(q(u,v));g.fillStyle=i%2?'#2f6f86':'#d28b2c';g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}}else for(let u=-44;u<44;u+=14){const a=u+(t*sp)%14;poly([q(a,95),q(a+6,95),q(a+6,185),q(a,185)],'#47747f')}g.restore()}
+function card(p){const q=(x,y)=>add(p,[x,y,0]);poly([q(-7,-7),q(7,-7),q(7,7),q(-7,7)],'#ffd257','#6b4a00');line(q(-4,-4),q(4,4),'#222',4);line(q(-4,4),q(4,-4),'#222',4)}
+function topView(yaw,targets,active){const cx=82,cy=108;g.fillStyle='rgba(255,255,255,.92)';g.beginPath();g.roundRect(10,10,144,148,12);g.fill();g.fillStyle='#12343b';g.font='bold 14px sans-serif';g.textAlign='center';g.fillText('Seen from above',cx,30);g.fillText('L',24,cy+5);g.fillText('R',140,cy+5);
+targets.forEach((t,i)=>{const x=cx-t[0]*1.4,y=cy-t[1];if(i===active){g.strokeStyle='#0b6e75';g.setLineDash([5,4]);g.lineWidth=2;g.beginPath();g.moveTo(cx,cy);g.lineTo(x,y);g.stroke();g.setLineDash([])}g.fillStyle=i===active?'#e59b12':'#aaa';g.fillRect(x-7,y-5,14,10)});
+g.save();g.translate(cx,cy+8);g.rotate(-yaw*D);g.fillStyle='#c98d68';g.beginPath();g.moveTo(-6,-15);g.lineTo(0,-27);g.lineTo(6,-15);g.fill();g.beginPath();g.arc(0,0,17,0,7);g.fill();g.fillStyle='#2b1d18';g.beginPath();g.arc(0,2,14,0,Math.PI);g.fill();g.restore()}
+const P=o=>Object.assign({},base,o),wave=(t,T)=>sin(t*2*Math.PI/T);
+const sitP={p:[0,56,-6],lf:[11,6,36],rf:[-11,6,36],lh:[14,-44,24],rh:[-14,-44,24]};
+const hold={lh:[20,-40,26],rh:[-20,-40,26]};
+function stance(L){return[{lf:[13,6,0],rf:[-13,6,0]},{lf:[5,6,0],rf:[-5,6,0]},{lf:[4,6,11],rf:[-4,6,-9]}][L]}
+function gaze(t,L,mode,standing){cam=50*D;ox=250;
+const T=[3,2.2,1.6][L],s=wave(t,T),yaw=25*s,tx=mode===2?-10*s:0,tg=[tx,standing?155:122,standing?52:48];
+if(standing){rail(-22,30)}else chair();
+const o=standing?Object.assign({},stance(L),{lh:[24,-48,-8]}):Object.assign({},sitP);
+o.hy=yaw;o.ex=Math.max(-1,Math.min(1,-(yaw-Math.atan2(tx,55)/D)/28));
+if(mode===2)o.rw=[tx-2,tg[1]-12,tg[2]-3];else line([0,0,tg[2]+3],[0,tg[1]-7,tg[2]+3],'#8a949b',4);
+const f=person(P(o));draw([f]);line(add(f.head,f.H([0,1,11])),tg,'#0b6e75',2,[6,5]);card(tg);topView(yaw,[[tx,55]],0);
+const dir=s>0?'left':'right';return mode===2?`Head ${dir}, target ${s>0?'right':'left'}. Eyes stay on the X.`:`Head turns ${dir}. Eyes stay on the X.`}
+const E=[];
+const ex=(name,steps,dose,stop,o)=>E.push(Object.assign({name,steps,dose,stop},o));
+ex('VOR X1: stationary target',['Sit tall. Place an X at eye level, about an arm’s length away.','Look at the centre of the X.','Turn your head left and right in a small arc, keeping the X sharp.','Slow down if the X blurs or jumps. Rest until symptoms settle.'],'Common starting point: 30–60 seconds, 3 times a day. Your clinician sets the dose.','Stop for neck pain, or symptoms that stay worse for more than 20–30 minutes.',{run:(t,L)=>gaze(t,L,1)});
+ex('VOR X2: moving target',['Sit tall and hold the X at arm’s length.','Move the X one way while your head turns the opposite way.','Keep both movements small and your eyes on the X.','Progress to this only when VOR X1 is comfortable.'],'Common starting point: 30 seconds, 2–3 times a day.','Stop and go back to VOR X1 if you cannot keep the X clear.',{run:(t,L)=>gaze(t,L,2)});
+ex('Eye–head shifts between two targets',['Place two targets at eye level, one each side.','Look at one target with head and eyes together.','Move your eyes to the other target first.','Then turn your head to follow, keeping your eyes on it.'],'About 10 shifts each way, 2–3 times a day.','Rest if you feel sick or your vision stays blurred.',{run:(t,L)=>{cam=35*D;ox=270;chair();const T=[3.6,2.8,2][L],n=Math.floor(t/T),f=(t%T)/T,to=n%2?-1:1,k=Math.min(1,Math.max(0,(f-.25)/.35)),yaw=28*(-to+2*to*k*k*(3-2*k)),eye=f<.1?-to:to,A=[[30,122,42],[-30,122,42]];
+const p=person(P(Object.assign({},sitP,{hy:yaw,ex:Math.max(-1,Math.min(1,-(eye*35-yaw)/40))})));A.forEach(a=>line([a[0],0,a[2]],a,'#8a949b',3));draw([p]);A.forEach(card);line(add(p.head,p.H([0,1,11])),A[eye>0?0:1],'#0b6e75',2,[6,5]);topView(yaw,[[30,42],[-30,42]],eye>0?0:1);return f<.1?'Rest your eyes on this target':f<.25?'1. Eyes move first':f<.62?'2. Head follows':'Hold, both on target'}});
+ex('Graded head turns (habituation)',['Sit with your back supported and feet flat.','Turn your head gently to one side, then the other.','Return to the middle and notice your symptoms.','Make turns bigger or faster only when the current level feels easy.'],'5 turns each way. Aim for mild symptoms that settle within a few minutes.','Do not force your neck. Stop for pain, pins and needles or faintness.',{run:(t,L)=>{cam=15*D;ox=300;chair();const T=[7,5,3.5][L],y=[22,35,50][L]*wave(t,T);draw([person(P(Object.assign({},sitP,{hy:y})))]);topView(y,[],0);return Math.abs(y)<6?'Through the middle':y>0?'Turn gently left':'Turn gently right'}});
+ex('Visual-motion exposure (low intensity)',['Sit supported, facing a screen with a slow moving pattern.','Keep your head still and breathe normally.','Watch for a short time, then look at something still.','Increase time or speed one step at a time.'],'Start with 30 seconds. Keep symptoms mild.','Look away and stop if symptoms rise quickly, or you get a migraine. Skip if you have photosensitive epilepsy.',{run:(t,L)=>{cam=55*D;ox=230;chair();screen(t,[5,11,20][L],75);draw([person(P(sitP))]);return'Watch calmly. Head stays still.'}});
+ex('Supported standing: weight shifts',['Stand facing a sturdy counter, feet hip-width apart, hands resting on it.','Shift your weight slowly over your right foot.','Return through the middle, then shift over your left foot.','Keep both feet flat and your body upright.'],'10 shifts each side, once or twice a day.','Sit down if your knees buckle or you feel faint.',{run:(t,L)=>{cam=12*D;ox=300;const s=wave(t,[7,5.5,4.5][L]),x=[5,8,11][L]*s;draw([person(P({p:[x,88,0],side:-3*s,lf:[13,6,0],rf:[-13,6,0],lw:[18,97,27],rw:[-18,97,27]}))]);rail(29);return Math.abs(s)<.25?'Middle':s>0?'Weight over your left foot':'Weight over your right foot'}});
+ex('Sit-to-stand practice',['Sit near the front of a stable chair, feet slightly back.','Lean forward, nose over toes.','Push through your feet and stand up.','Stand still until steady.','Reach your hips back and sit down slowly.'],'5 repetitions, building to 10. Use armrests or hands on thighs if needed.','Do not walk off while dizzy.',{cam:80,ox:290,props:chair,keys:[[3,0,{p:[0,56,-4],lf:[10,6,24],rf:[-10,6,24],lh:[18,-45,20],rh:[-18,-45,20]}],[2.5,1,{p:[0,58,0],lean:42}],[2.5,2,{p:[0,89,22],lean:0,lh:[22,-55,3],rh:[-22,-55,3]}],[3,3,{}],[2,4,{p:[0,68,4],lean:38,lh:[18,-45,20],rh:[-18,-45,20]}],[2,4,{p:[0,56,-4],lean:0}]]});
+ex('Walking progression',['Walk beside a wall or counter you can touch.','Level 1: short, slow steps looking ahead.','Level 2: a comfortable, even pace with arms swinging.','Level 3: add slow head turns while walking.'],'Start with 2–5 minutes and add a minute as tolerated.','Stop if you veer badly or nearly fall. Have someone beside you at first.',{run:(t,L)=>{cam=68*D;ox=300;const T=[2.2,1.6,1.4][L],S=[10,18,18][L];line([-40,95,-90],[-40,95,90],'#a9763f',8);for(let z=-80;z<80;z+=30){const a=(((z+80-t*S*3.3/T)%160)+160)%160-80;line([30,0,a],[-30,0,a],'#9ab4b8',2)}
+const foot=ph=>{const u=((t/T+ph)%1+1)%1;return u<.6?[0,6,S*(1-u/.3)]:[0,6+8*sin((u-.6)/.4*Math.PI),-S*cos((u-.6)/.4*Math.PI)]},a=foot(0),b=foot(.5),sw=(a[2]-b[2])*.45;a[0]=8;b[0]=-8;
+draw([person(P({p:[0,87+1.5*Math.abs(cos(t/T*2*Math.PI)),0],lean:4,lf:a,rf:b,lh:[22,-54,3-sw],rh:[-22,-54,3+sw],hy:L===2?30*wave(t,5):0}))]);return L===2?'Walk and turn your head slowly':'Heel first, eyes ahead'}});
+ex('Comfortable paced breathing',['Sit supported with shoulders relaxed and hands on your tummy.','Breathe in gently through your nose for about 4 seconds.','Breathe out slowly for about 6 seconds.','Do not take big breaths. Comfort matters more than the count.'],'2–5 minutes, whenever helpful.','Return to normal breathing if you feel tingly or light-headed.',{run:(t,L)=>{cam=30*D;ox=300;chair();const u=t%10,b=u<4?(1-cos(u/4*Math.PI))/2:(1+cos((u-4)/6*Math.PI))/2;g.strokeStyle='#0b6e75';g.lineWidth=4;g.beginPath();g.arc(510,90,25+40*b,0,7);g.stroke();draw([person(P(Object.assign({},sitP,{br:b,lh:[5,-35,17+b*3],rh:[-5,-37,17+b*3]})))]);return u<4?'Breathe in… '+(1+u|0):'Breathe out… '+(u-3|0)}});
+ex('PPPD: graded visual-motion and balance',['Stand on a firm floor with a counter within reach.','Level 1: feet apart, very slow pattern.','Level 2: feet together, slightly faster pattern.','Level 3: one foot half ahead. Look at the pattern, then rest.'],'20–60 seconds, 3 rounds. Change only one thing at a time.','Stop if symptoms surge and do not settle with rest. Never practise unsupported if you might fall.',{run:(t,L)=>{cam=55*D;ox=220;rail(-22,30);screen(t,[4,9,16][L],75,1);draw([person(P(Object.assign({p:[wave(t,4),88.5,0],lh:[23,-48,-12]},stance(L))))]);return'Stand tall, soft knees, watch the moving dots'}});
+ex('Vestibulopathy: gaze stability and balance',['Stand with a counter or sturdy support behind or beside you.','Choose your stance: apart (1), together (2), half-tandem (3).','Look at the X and turn your head, keeping it clear.','Hold the support whenever you need to.'],'Guidelines suggest at least 12 minutes a day of gaze exercises in total for recent vestibular loss (20 if long-standing), split into short bouts.','Stop if you are about to lose balance, or symptoms stay high.',{run:(t,L)=>gaze(t,L,1,1)});
+ex('BPPV: clinician-selected repositioning (example: right-ear Epley)',['A clinician tests which ear and canal are involved, for example with the Dix–Hallpike test.','Sitting on the couch, your head is turned 45° to the right.','You are laid back quickly, head slightly below the couch. Hold 30–60 seconds.','Head is turned 90° to the left. Hold.','You roll onto your left side, face angled down. Hold.','You are helped to sit up. Stay seated until steady.'],'This is one example. Other ears and canals need different manoeuvres.','Do not try this yourself unless a clinician has assessed you and taught you. Tell them first about neck, back, blood vessel or retina problems.',{cam:75,ox:300,props:()=>bed(-44),helper:1,keys:[[4,0,{p:[0,63,0],lf:[9,60,80],rf:[-9,60,80],lh:[18,-48,14],rh:[-18,-48,14]}],[4,1,{hy:-45}],[7,2,{p:[0,64,0],lean:-90,hp:-22}],[6,3,{hy:45}],[7,4,{twist:90,p:[0,70,0]}],[3,5,{turn:90,twist:0,lean:0,hy:0,hp:8,p:[6,63,0],lf:[45,6,-9],rf:[45,6,9]}],[3,5,{}]]});
+ex('Ménière’s disease: balance recovery',['Practise only between attacks, next to a sturdy counter.','Rest your fingertips on it and stand tall.','Sway gently forward and back from your ankles.','Level 2: feet together. Level 3: one foot half ahead.'],'30 seconds, 3–5 times.','Do not exercise during a vertigo attack. Sit or lie down safely. Report changes in hearing promptly.',{run:(t,L)=>{cam=65*D;ox=280;const s=wave(t,6);box(27,42,88,94,-35,45,'#a9763f');legs(30,39,-30,40,88);draw([person(P(Object.assign({p:[0,88,3*s],lean:3*s,lw:[28,96,14],rh:[-22,-54,3]},stance(L))))]);return s>0?'Sway gently forward':'Sway gently back'}});
+ex('Orthostatic dizziness: staged position change',['Lie down. Pump your ankles and squeeze your legs.','Sit up slowly on the edge of the bed, feet on the floor.','Stay seated for about 1 minute. Pump ankles again.','Stand up with support nearby.','Stand still for about 1 minute before walking.'],'Use every time you get up. The animation shortens the waiting times.','If you feel faint or vision greys, sit or lie down at once. Repeated fainting or falls need a medical check.',{cam:72,ox:300,props:()=>bed(-82),keys:[[4,0,{p:[0,64,0],lean:-90,lf:[9,59,82],rf:[-9,59,82],lh:[20,-55,0],rh:[-20,-55,0]}],[1,0,{lf:[9,65,82],rf:[-9,65,82]}],[1,0,{lf:[9,59,82],rf:[-9,59,82]}],[4,1,{turn:90,lean:5,p:[18,63,0],lf:[55,6,-10],rf:[55,6,10],lh:[22,-52,4],rh:[-22,-52,4]}],[5,2,{lean:0}],[1.5,3,{lean:35,p:[25,66,0]}],[2,3,{lean:0,p:[50,89,0],lf:[52,6,-10],rf:[52,6,10]}],[5,4,{}]]});
+let i=0,L=0,t=0,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,speed=1,last=0,cur=-1;
+function timeline(e){let prev=P(e.keys[0][2]),s=0;return e.keys.map(([d,st,o])=>{const to=Object.assign({},prev,o),k={d,st,from:prev,to,at:s};prev=to;s+=d;return k})}
+const mix=(a,b,k)=>Array.isArray(a)?a.map((v,j)=>v+(b[j]-v)*k):typeof a==='number'?a+(b-a)*k:b;
+function keyed(e){const total=e.tl.reduce((s,k)=>s+k.d,0),u=t%total,k=e.tl.find(k=>u<k.at+k.d);let f=Math.min(1,(u-k.at)/Math.min(2,k.d));f=f*f*(3-2*f);const o={};for(const n in k.to)o[n]=mix(k.from[n],k.to[n],f);
+cam=e.cam*D;ox=e.ox;e.props();const me=person(P(o)),figs=[me];
+if(e.helper){const h=me.head;figs.push(person(P({p:[60,89,h[2]*.6],turn:-90,lean:25,lf:[60,6,h[2]*.6-10],rf:[60,6,h[2]*.6+10],lw:add(h,[9,0,-7]),rw:add(h,[9,0,7])}),{shirt:'#e9eef2',skin:'#a86f4e',hair:'#4a3426'}))}
+draw(figs);setStep(k.st);return e.steps[k.st]}
+function setStep(n){if(n===cur)return;cur=n;[...$('steps').children].forEach((li,j)=>li.setAttribute('aria-current',j===n))}
+function render(){const e=E[i];g.clearRect(0,0,600,500);g.fillStyle='rgba(18,52,59,.1)';g.beginPath();g.ellipse(300,472,210,18,0,0,7);g.fill();zoom=2.35;const c=e.keys?keyed(e):e.run(t,L);if($('cue').textContent!==c)$('cue').textContent=c}
+function choose(n){i=(n+E.length)%E.length;t=0;cur=-1;const e=E[i];$('title').textContent=(i+1)+'. '+e.name;cv.setAttribute('aria-label','Animated demonstration: '+e.name);
+$('steps').innerHTML='';e.steps.forEach((s,j)=>{const li=document.createElement('li');li.textContent=s;if(e.keys){li.className='click';li.tabIndex=0;li.onclick=li.onkeydown=ev=>{if(ev.type==='click'||ev.key==='Enter'){const k=e.tl.find(k=>k.st===j);t=k.at+Math.min(2,k.d);render()}}}$('steps').append(li)});
+$('dose').textContent=e.dose;$('stop').textContent=e.stop;$('lvl').disabled=!!e.keys||i===8;$('pick').value=i;[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-current',j===i));render()}
+E.forEach((e,n)=>{if(e.keys)e.tl=timeline(e);const b=document.createElement('button');b.textContent=(n+1)+'. '+e.name.split(' (example')[0];b.onclick=()=>choose(n);$('nav').append(b);$('pick').add(new Option(b.textContent,n))});
+const label=()=>$('play').textContent=playing?'Pause':'Play';
+$('play').onclick=()=>{playing=!playing;label()};$('prev').onclick=()=>choose(i-1);$('next').onclick=()=>choose(i+1);$('pick').onchange=e=>choose(+e.target.value);
+$('lvl').onchange=e=>{L=+e.target.value;t=0;render()};$('spd').oninput=e=>speed=+e.target.value;
+label();choose(0);
+(function loop(now=0){if(playing){t+=Math.min(.05,(now-last)/1000||0)*speed;render()}last=now;requestAnimationFrame(loop)})();
+</script></body></html>
