@@ -860,7 +860,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  const exerciseJump=detail.querySelector('#exerciseJump');
  names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;exerciseJump.appendChild(option);});
  exerciseJump.addEventListener('change',()=>safeShowExercise(Number(exerciseJump.value)));
- list.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-index]');if(button)safeShowExercise(Number(button.dataset.exerciseIndex));});
+
  const homeJump=home.querySelector('#homeExerciseJump');
  names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;homeJump.appendChild(option);});
  homeJump.addEventListener('change',()=>safeShowExercise(Number(homeJump.value)));
