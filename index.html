@@ -296,10 +296,10 @@ function renderApp(){
  document.querySelector('#lvl').parentElement.firstChild.textContent=get('level')+' ';
  document.querySelector('#spd').parentElement.firstChild.textContent=get('speed')+' ';
  [...document.querySelector('#lvl').options].forEach((o,j)=>o.textContent=(j+1)+' '+[get('gentle'),get('medium'),get('hard')][j]);
- document.querySelector('#legacy .stop b').textContent=get('emergency');
+ originalSection.querySelector('.stop b').textContent=get('emergency');
  document.documentElement.lang=lang==='hi'?'hi':lang==='pa'?'pa':'en';
  document.getElementById('languageSelect').setAttribute('aria-label',lang==='hi'?'भाषा चुनें':lang==='pa'?'ਭਾਸ਼ਾ ਚੁਣੋ':'Select language');
- const emergencyPara=document.querySelector('#legacy .stop b').parentElement;emergencyPara.lastChild.textContent=' '+get('emergencyText');
+ const emergencyPara=originalSection.querySelector('.stop b').parentElement;emergencyPara.lastChild.textContent=' '+get('emergencyText');
  if(lang==='en'){E.forEach(e=>{e.name=e._en.name;e.steps=e._en.steps;e.dose=e._en.dose;e.stop=e._en.stop})}
  else E.forEach((e,i)=>{const a=tr[lang];if(a.names[i]){e.name=a.names[i];e.steps=a.steps[i];e.dose=a.dose[i];e.stop=a.stopText[i]}else{const z=extraT[lang][i];e.name=z.name;e.steps=z.steps;e.dose=z.dose;e.stop=z.stop}});
  if(activeExercise>=0)showExercise(activeGroup,activeExercise);else if(activeGroup>=0)showCondition(activeGroup);else showHome();
