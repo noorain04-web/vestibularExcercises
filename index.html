@@ -1017,7 +1017,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   if(play){stopIllustration();let stage=0;highlight(stage);play.disabled=true;pauseButton.disabled=false;play.textContent='Playing…';illustrationTimer=setInterval(()=>{stage++;if(stage>=items.length){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Replay stages';if(status)status.textContent='Sequence complete. Select Replay stages to watch again.';return;}highlight(stage);},2300);}
   else{stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play stages';if(status)status.textContent='Paused. Select Play stages to start again.';}
  });
- function homeView(){show(home);}
+ function homeView(){if(window.vrtAnimationCleanup){window.vrtAnimationCleanup();window.vrtAnimationCleanup=null;}show(home);}
  bar.querySelector('#appHomeButton').addEventListener('click',homeView);
  detail.querySelector('#backHome').addEventListener('click',homeView);
  detail.querySelector('#prevExercise').addEventListener('click',()=>showExercise(current-1));
