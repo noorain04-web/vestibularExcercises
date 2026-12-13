@@ -436,6 +436,13 @@ body>header{display:none}
 #appDetail .motion-player-controls button,#appDetail .illustration-play-controls button{min-height:42px}
 #appDetail .sequence-status,#appDetail .human-sequence-status{display:block;flex-basis:100%;margin-top:.25rem}
 @media(max-width:520px){#appDetail .app-nav{gap:.45rem}#appDetail #appCount{order:3;width:100%}#appDetail .exercise-jump-label{margin-left:0}#appDetail #exerciseJump{flex:1;min-width:0}}
+
+/* Robust, accessible exercise navigation */
+#appHome .app-exercise{position:relative;z-index:2;cursor:pointer;pointer-events:auto}
+#appHome .app-list{position:relative;z-index:2}
+#appDetail .app-nav{position:relative;z-index:3}
+#appDetail #exerciseJump{cursor:pointer;pointer-events:auto}
+#appDetail .alert{padding:1rem;border:1px solid #d77;border-radius:12px;background:#fff4f4;color:#742b2b}
 </style>
 </head>
 <body>
@@ -847,13 +854,15 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  main.innerHTML='';main.append(home,detail,lab,info);
  const exerciseJump=detail.querySelector('#exerciseJump');
  names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;exerciseJump.appendChild(option);});
- exerciseJump.addEventListener('change',()=>showExercise(Number(exerciseJump.value)));
+ exerciseJump.addEventListener('change',()=>safeShowExercise(Number(exerciseJump.value)));
+ list.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-index]');if(button)safeShowExercise(Number(button.dataset.exerciseIndex));});
  const list=home.querySelector('#appExerciseList');
- cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.addEventListener('click',()=>showExercise(i));list.appendChild(b);});
+ cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.dataset.exerciseIndex=String(i);b.addEventListener('click',()=>safeShowExercise(i));list.appendChild(b);});
  let current=0, illustrationTimer=null, illustrationPlaying=false;
  function stopIllustration(){if(illustrationTimer){clearInterval(illustrationTimer);illustrationTimer=null;}illustrationPlaying=false;}
  function setIllustrationStage(box,index){const cards=[...box.querySelectorAll('.visual-stage-card')];cards.forEach((card,n)=>{card.classList.toggle('is-active',n===index);card.setAttribute('aria-current',n===index?'step':'false');});const status=box.querySelector('.visual-play-status');if(status)status.textContent='Showing stage '+(index+1)+' of 3: '+cards[index].querySelector('strong').textContent;}
  function show(view){stopIllustration();[home,detail,lab,info].forEach(x=>x.classList.remove('active'));view.classList.add('active');window.scrollTo({top:0,behavior:'instant'});}
+ function safeShowExercise(i){try{showExercise(i);}catch(error){console.error('Exercise display error',error);const stage=detail.querySelector('#exerciseStage');stage.innerHTML='<div class="alert"><strong>Unable to open this exercise.</strong><p>'+String(error&&error.message||error)+'</p></div>';show(detail);}}
  function showExercise(i){
    stopIllustration();
    current=Math.max(0,Math.min(cards.length-1,i));
