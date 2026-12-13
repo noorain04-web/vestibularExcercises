@@ -443,6 +443,11 @@ body>header{display:none}
 #appDetail .app-nav{position:relative;z-index:3}
 #appDetail #exerciseJump{cursor:pointer;pointer-events:auto}
 #appDetail .alert{padding:1rem;border:1px solid #d77;border-radius:12px;background:#fff4f4;color:#742b2b}
+
+/* Keep original live SVG demos for vision tasks; ensure both exercise selectors are usable */
+#appHome #homeExerciseJump{display:block;position:relative;z-index:5;pointer-events:auto;cursor:pointer;color:#173e5b}
+#appHome label[for="homeExerciseJump"]{display:block;margin-top:.8rem;color:#173e5b}
+#appDetail .exercise-motion-player .motion-stage-screen{min-height:220px}
 </style>
 </head>
 <body>
@@ -838,7 +843,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  'BPPV · clinician-directed care','Ménière’s · between-attack balance','Orthostatic · staged position changes'
  ];
  const home=document.createElement('section');home.id='appHome';home.className='app-home app-view active';
- home.innerHTML='<p class="tag">VESTIBULAR REHABILITATION</p><h1>Exercise library</h1><p class="lead">Choose the exercise prescribed or selected by your clinician. Each exercise opens on its own screen with instructions and a demonstration.</p><div class="alert"><strong>Clinical guidance:</strong> This library is educational and is not an individual prescription. Use only exercises appropriate to your assessment. If you feel unsafe standing, do not practise balance or walking tasks alone.</div><h2>Exercises</h2><div class="app-list" id="appExerciseList"></div><button type="button" id="openVisionLab" class="primary" style="width:100%;margin:.35rem 0">Open vision exercise lab</button><button type="button" id="openClinicalInfo" style="width:100%;margin:.35rem 0">Clinical guidance and safety</button>';
+ home.innerHTML='<p class="tag">VESTIBULAR REHABILITATION</p><h1>Exercise library</h1><p class="lead">Choose the exercise prescribed or selected by your clinician. Each exercise opens on its own screen with instructions and a demonstration.</p><label for="homeExerciseJump"><strong>Open an exercise directly</strong></label><select id="homeExerciseJump" aria-label="Choose an exercise" style="width:100%;min-height:48px;margin:.45rem 0 1rem;padding:.6rem;border:1px solid #b8cbd9;border-radius:10px;background:white"></select><div class="alert"><strong>Clinical guidance:</strong> This library is educational and is not an individual prescription. Use only exercises appropriate to your assessment. If you feel unsafe standing, do not practise balance or walking tasks alone.</div><h2>Exercises</h2><div class="app-list" id="appExerciseList"></div><button type="button" id="openVisionLab" class="primary" style="width:100%;margin:.35rem 0">Open vision exercise lab</button><button type="button" id="openClinicalInfo" style="width:100%;margin:.35rem 0">Clinical guidance and safety</button>';
  const detail=document.createElement('section');detail.id='appDetail';detail.className='app-detail app-view';
  detail.innerHTML='<div class="app-nav"><button type="button" class="back" id="backHome">‹ All exercises</button><span class="app-count" id="appCount"></span><label class="exercise-jump-label" for="exerciseJump">Go to</label><select id="exerciseJump" aria-label="Select another exercise"></select></div><div id="exerciseStage"></div><div class="app-nav"><button type="button" id="prevExercise">← Previous</button><button type="button" class="primary" id="nextExercise">Next →</button></div>';
  const lab=document.createElement('section');lab.id='appVisionLab';lab.className='app-detail app-view';
@@ -856,6 +861,9 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;exerciseJump.appendChild(option);});
  exerciseJump.addEventListener('change',()=>safeShowExercise(Number(exerciseJump.value)));
  list.addEventListener('click',event=>{const button=event.target.closest('[data-exercise-index]');if(button)safeShowExercise(Number(button.dataset.exerciseIndex));});
+ const homeJump=home.querySelector('#homeExerciseJump');
+ names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;homeJump.appendChild(option);});
+ homeJump.addEventListener('change',()=>safeShowExercise(Number(homeJump.value)));
  const list=home.querySelector('#appExerciseList');
  cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.dataset.exerciseIndex=String(i);b.addEventListener('click',()=>safeShowExercise(i));list.appendChild(b);});
  let current=0, illustrationTimer=null, illustrationPlaying=false;
@@ -916,10 +924,11 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    }
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
-   const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
+   const oldDemo=source.querySelector('.demo');if(oldDemo&&![0,1,2,3,4,9,10].includes(current))oldDemo.remove();
    detail.querySelector('#exerciseStage').replaceChildren(source);
    detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
    exerciseJump.value=String(current);
+   homeJump.value=String(current);
    detail.querySelector('#prevExercise').disabled=current===0;
    detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';
    show(detail);
