@@ -299,5 +299,6 @@ topView=function(yaw,targets,active){oldTop(yaw,targets,active);if(lang!=='en'){
 const originalRenderStep=choose;
 choose=function(n){originalRenderStep(n);if(lang!=='en'){$('title').textContent=(n+1)+'. '+E[n].name;$('dose').textContent=(lang==='hi'?'अभ्यास की अवधि: ':'ਕਸਰਤ ਦੀ ਮਿਆਦ: ')+E[n].dose;$('stop').textContent=(lang==='hi'?'सावधानी: ':'ਸਾਵਧਾਨੀ: ')+E[n].stop;[...$('steps').children].forEach((li,j)=>li.textContent=E[n].steps[j])}};
 document.getElementById('languageSelect').value='en';
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?get('pause'):get('play')};
 })();
 </script></body></html>
