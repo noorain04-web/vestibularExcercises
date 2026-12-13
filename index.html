@@ -428,6 +428,14 @@ body>header{display:none}
 .human-clinical-note{padding:.85rem 1rem;background:#fff7e8;border-left:4px solid #d58a24;border-radius:8px;color:#68470d}
 @media(max-width:720px){.human-stage-instructions{grid-template-columns:1fr}.human-sequence-figure figcaption span{font-size:.78rem;padding:.55rem .2rem}.human-motion-frame{aspect-ratio:1.35/1}}
 @media(prefers-reduced-motion:reduce){.human-motion-crop{transition:none}}
+
+/* Always-visible exercise switcher and reliable animation controls */
+#appDetail .app-nav{flex-wrap:wrap}
+#appDetail .exercise-jump-label{font-size:.8rem;font-weight:700;color:#526b7e;margin-left:auto}
+#appDetail #exerciseJump{min-width:min(48vw,240px);max-width:100%;min-height:42px;padding:.45rem .65rem;border:1px solid #b8cbd9;border-radius:10px;background:#fff;color:#173e5b;font:inherit}
+#appDetail .motion-player-controls button,#appDetail .illustration-play-controls button{min-height:42px}
+#appDetail .sequence-status,#appDetail .human-sequence-status{display:block;flex-basis:100%;margin-top:.25rem}
+@media(max-width:520px){#appDetail .app-nav{gap:.45rem}#appDetail #appCount{order:3;width:100%}#appDetail .exercise-jump-label{margin-left:0}#appDetail #exerciseJump{flex:1;min-width:0}}
 </style>
 </head>
 <body>
@@ -825,7 +833,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  const home=document.createElement('section');home.id='appHome';home.className='app-home app-view active';
  home.innerHTML='<p class="tag">VESTIBULAR REHABILITATION</p><h1>Exercise library</h1><p class="lead">Choose the exercise prescribed or selected by your clinician. Each exercise opens on its own screen with instructions and a demonstration.</p><div class="alert"><strong>Clinical guidance:</strong> This library is educational and is not an individual prescription. Use only exercises appropriate to your assessment. If you feel unsafe standing, do not practise balance or walking tasks alone.</div><h2>Exercises</h2><div class="app-list" id="appExerciseList"></div><button type="button" id="openVisionLab" class="primary" style="width:100%;margin:.35rem 0">Open vision exercise lab</button><button type="button" id="openClinicalInfo" style="width:100%;margin:.35rem 0">Clinical guidance and safety</button>';
  const detail=document.createElement('section');detail.id='appDetail';detail.className='app-detail app-view';
- detail.innerHTML='<div class="app-nav"><button type="button" class="back" id="backHome">‹ All exercises</button><span class="app-count" id="appCount"></span></div><div id="exerciseStage"></div><div class="app-nav"><button type="button" id="prevExercise">← Previous</button><button type="button" class="primary" id="nextExercise">Next →</button></div>';
+ detail.innerHTML='<div class="app-nav"><button type="button" class="back" id="backHome">‹ All exercises</button><span class="app-count" id="appCount"></span><label class="exercise-jump-label" for="exerciseJump">Go to</label><select id="exerciseJump" aria-label="Select another exercise"></select></div><div id="exerciseStage"></div><div class="app-nav"><button type="button" id="prevExercise">← Previous</button><button type="button" class="primary" id="nextExercise">Next →</button></div>';
  const lab=document.createElement('section');lab.id='appVisionLab';lab.className='app-detail app-view';
  const stimulus=document.querySelector('.stimulus-panel');
  if(stimulus){const labCopy=stimulus;lab.innerHTML='<div class="app-nav"><button type="button" class="back" id="backFromLab">‹ Home</button><span class="app-count">VISION EXERCISE LAB</span></div>';lab.appendChild(labCopy);}
@@ -837,6 +845,9 @@ document.getElementById('print').addEventListener('click',()=>window.print());
  const bar=document.createElement('div');bar.className='appbar';bar.innerHTML='<span class="brand">Vestibular Rehabilitation</span><button type="button" id="appHomeButton">Home</button>';
  document.body.insertBefore(bar,document.body.firstChild);
  main.innerHTML='';main.append(home,detail,lab,info);
+ const exerciseJump=detail.querySelector('#exerciseJump');
+ names.forEach((name,i)=>{const option=document.createElement('option');option.value=String(i);option.textContent=name;exerciseJump.appendChild(option);});
+ exerciseJump.addEventListener('change',()=>showExercise(Number(exerciseJump.value)));
  const list=home.querySelector('#appExerciseList');
  cards.forEach((card,i)=>{const b=document.createElement('button');b.type='button';b.className='app-exercise';b.innerHTML='<span class="num">'+(i+1)+'</span><span class="details"><strong></strong><small></small></span><span class="chev">›</span>';b.querySelector('strong').textContent=names[i].replace(/^\d+\.\s*/,'');b.querySelector('small').textContent=summaries[i]||'Clinician-selected exercise';b.addEventListener('click',()=>showExercise(i));list.appendChild(b);});
  let current=0, illustrationTimer=null, illustrationPlaying=false;
@@ -899,6 +910,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
    detail.querySelector('#exerciseStage').replaceChildren(source);
    detail.querySelector('#appCount').textContent='Exercise '+(current+1)+' of '+cards.length;
+   exerciseJump.value=String(current);
    detail.querySelector('#prevExercise').disabled=current===0;
    detail.querySelector('#nextExercise').textContent=current===cards.length-1?'Back to home':'Next →';
    show(detail);
@@ -939,19 +951,6 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   else if(stage>=2){stopIllustration();stage=0;}
   render();stopIllustration();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
   illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2100);
- });
- // Playable three-stage movement sequence for every exercise except clinician-led BPPV.
- detail.addEventListener('click',function(event){
-  const play=event.target.closest('.sequence-play'),pause=event.target.closest('.sequence-pause'),replay=event.target.closest('.sequence-replay');
-  if(!play&&!pause&&!replay)return;
-  const box=event.target.closest('.exercise-motion-player');if(!box)return;
-  const playButton=box.querySelector('.sequence-play'),pauseButton=box.querySelector('.sequence-pause'),visual=box.querySelector('.motion-stage-visual'),caption=box.querySelector('.motion-stage-caption'),status=box.querySelector('.sequence-status');
-  const steps=stages[current]||illustrationSteps[current].steps;
-  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
-  stopIllustration();let stage=0;
-  const render=()=>{visual.innerHTML=drawIllustration(current,stage);caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Showing stage '+(stage+1)+' of 3.';};
-  render();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
-  illustrationTimer=setInterval(()=>{stage++;if(stage>=3){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}render();},2400);
  });
  // Play/pause the three illustrated stages. BPPV (index 11) remains clinician-led and non-animated.
  detail.addEventListener('click',function(event){
