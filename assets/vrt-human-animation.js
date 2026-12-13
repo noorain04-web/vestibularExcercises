@@ -5,7 +5,6 @@ window.mountVRTDemonstration=function(host,initialIndex){
  const cv=root.querySelector('#c'),g=cv.getContext('2d'),$=id=>root.querySelector('#'+id);
  let disposed=false;
 
-const cv=document.getElementById('c'),g=cv.getContext('2d'),$=id=>document.getElementById(id);
 const D=Math.PI/180,sin=Math.sin,cos=Math.cos;
 const add=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],mul=(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],len=a=>Math.hypot(...a),nor=a=>mul(a,1/(len(a)||1));
 const Ry=(v,a)=>[v[0]*cos(a)+v[2]*sin(a),v[1],-v[0]*sin(a)+v[2]*cos(a)];
