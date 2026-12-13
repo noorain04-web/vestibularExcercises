@@ -448,6 +448,49 @@ body>header{display:none}
 #appHome #homeExerciseJump{display:block;position:relative;z-index:5;pointer-events:auto;cursor:pointer;color:#173e5b}
 #appHome label[for="homeExerciseJump"]{display:block;margin-top:.8rem;color:#173e5b}
 #appDetail .exercise-motion-player .motion-stage-screen{min-height:220px}
+
+/* Animated visual stimulus screens for gaze and visual-motion exercises */
+.visual-simulator{position:relative;isolation:isolate;overflow:hidden;width:min(100%,760px);height:clamp(230px,37vw,330px);margin:1rem auto .35rem;border:2px solid #8caabd;border-radius:18px;background:#eaf3fa;box-shadow:inset 0 0 28px rgba(33,74,105,.12)}
+.visual-sim-backdrop{position:absolute;inset:0;overflow:hidden;background:linear-gradient(135deg,#f8fbff,#dcebf5)}
+.visual-sim-pattern{position:absolute;inset:-25%;opacity:.45;background-image:radial-gradient(circle,#7897ad 1.5px,transparent 2px);background-size:28px 28px;transform:translateX(0)}
+.visual-sim-pattern-two{opacity:.18;background-size:46px 46px;background-position:14px 13px}
+.visual-sim-target{position:absolute;z-index:3;top:50%;left:50%;width:48px;height:48px;margin:-24px;border:3px solid #d28a27;border-radius:50%;background:#fff;box-shadow:0 2px 12px #7893a4;display:grid;place-items:center;color:#b66b0a;font-size:32px;font-weight:800}
+.visual-sim-target span{line-height:1}
+.visual-sim-target.target-two{display:none}
+.visual-sim-head{position:absolute;z-index:4;bottom:18%;left:calc(50% - 25px);width:50px;height:54px;border-radius:48% 48% 42% 42%;background:#28749c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 2px 8px #66869a}
+.visual-sim-head span{font-size:23px;line-height:1}
+.visual-sim-head small{font-size:8px;font-weight:800;letter-spacing:.08em}
+.visual-sim-direction{position:absolute;z-index:4;bottom:8%;left:50%;transform:translateX(-50%);font-size:25px;color:#246d95;font-weight:900}
+.visual-sim-label{position:absolute;z-index:4;top:12px;left:0;right:0;text-align:center;font-size:.82rem;font-weight:750;color:#234d68}
+.visual-sim-status{font-size:.85rem;font-weight:650;color:#31566e;text-align:center;padding:.35rem .6rem}
+.visual-simulator.is-playing .visual-sim-head{animation:visualHeadSweep 2.2s ease-in-out infinite alternate}
+.visual-simulator.is-playing .visual-sim-direction{animation:visualArrowPulse 1.1s ease-in-out infinite}
+.visual-simulator.vor-x1.is-playing .visual-sim-target,.visual-simulator.hypofunction.is-playing .visual-sim-target{animation:targetFocus 1.2s ease-in-out infinite}
+.visual-simulator.vor-x2 .visual-sim-target{animation:none}
+.visual-simulator.vor-x2.is-playing .visual-sim-target{animation:targetOpposite 2.2s ease-in-out infinite alternate}
+.visual-simulator.vor-x2.is-playing .visual-sim-head{animation:visualHeadSweep 2.2s ease-in-out infinite alternate-reverse}
+.visual-simulator.eye-shifts .visual-sim-target.target-two{display:grid;left:76%;top:43%}
+.visual-simulator.eye-shifts .visual-sim-target.target-one{left:24%;top:43%}
+.visual-simulator.eye-shifts.is-playing .visual-sim-target.target-one{animation:eyeTargetPulse 1.5s ease-in-out infinite alternate}
+.visual-simulator.eye-shifts.is-playing .visual-sim-target.target-two{animation:eyeTargetPulse 1.5s ease-in-out infinite alternate-reverse}
+.visual-simulator.habituation.is-playing .visual-sim-pattern,.visual-simulator.pppd.is-playing .visual-sim-pattern{animation:visualDrift 5s linear infinite}
+.visual-simulator.optokinetic .visual-sim-pattern{inset:-40%;opacity:.72;background-image:repeating-linear-gradient(90deg,#397b9f 0 16px,#f7fbff 16px 42px);background-size:auto}
+.visual-simulator.optokinetic .visual-sim-pattern-two{display:none}
+.visual-simulator.optokinetic.is-playing .visual-sim-pattern{animation:opticFlow 3.5s linear infinite}
+.visual-simulator.pppd .visual-sim-pattern{opacity:.24;background-size:56px 56px}
+.visual-simulator.pppd.is-playing .visual-sim-pattern-two{animation:visualDriftReverse 8s linear infinite}
+.visual-simulator.is-playing .visual-sim-label{animation:labelSoftPulse 2s ease-in-out infinite}
+@keyframes visualHeadSweep{from{transform:translateX(-82px) rotate(-9deg)}to{transform:translateX(82px) rotate(9deg)}}
+@keyframes visualArrowPulse{50%{opacity:.25;transform:translateX(-50%) scale(1.2)}}
+@keyframes targetFocus{50%{box-shadow:0 0 0 9px rgba(210,138,39,.14),0 2px 12px #7893a4}}
+@keyframes targetOpposite{from{transform:translateX(-95px)}to{transform:translateX(95px)}}
+@keyframes eyeTargetPulse{from{transform:scale(.82);opacity:.55}to{transform:scale(1.13);opacity:1}}
+@keyframes visualDrift{from{transform:translateX(-5%) translateY(-2%)}to{transform:translateX(5%) translateY(2%)}}
+@keyframes visualDriftReverse{from{transform:translateX(5%) translateY(2%)}to{transform:translateX(-5%) translateY(-2%)}}
+@keyframes opticFlow{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+@keyframes labelSoftPulse{50%{opacity:.55}}
+@media(max-width:600px){.visual-simulator{height:230px}.visual-sim-target{width:40px;height:40px;margin:-20px}.visual-sim-head{bottom:17%}}
+@media(prefers-reduced-motion:reduce){.visual-simulator.is-playing *{animation-duration:8s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -896,7 +939,20 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    if(current!==11){
     const motionBox=document.createElement('section');
     motionBox.className='movement-player exercise-motion-player';
-    motionBox.innerHTML='<div class="movement-player-head"><strong>Playable movement animation</strong><span>Three-stage exercise demonstration</span></div><div class="motion-stage-screen" role="img" aria-label="Exercise movement animation"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div><div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Select Play animation to view the stages in order.</span></div><p>Follow the movement only within the range and level prescribed by your clinician. Stop if symptoms become severe or you feel unsafe.</p>';
+    const visualMode=['vor-x1','vor-x2','eye-shifts','habituation','optokinetic','pppd','hypofunction'][[0,1,2,3,4,9,10].indexOf(current)]||'vor-x1';
+    const visualName={ 'vor-x1':'Fixed target with gentle head-motion cue','vor-x2':'Moving target with opposite head-motion cue','eye-shifts':'Alternating two-target eye shifts','habituation':'Slow moving visual pattern','optokinetic':'Moving stripe field','pppd':'Graded moving visual scene','hypofunction':'Fixed target and gentle gaze-stability cue'}[visualMode];
+    motionBox.innerHTML='<div class="movement-player-head"><strong>Live visual exercise screen</strong><span>'+visualName+'</span></div>'+
+      '<div class="visual-simulator '+visualMode+'" aria-label="Animated visual exercise stimulus">'+
+       '<div class="visual-sim-backdrop"><div class="visual-sim-pattern"></div><div class="visual-sim-pattern visual-sim-pattern-two"></div></div>'+
+       '<div class="visual-sim-target target-one"><span>＋</span></div><div class="visual-sim-target target-two"><span>＋</span></div>'+
+       '<div class="visual-sim-head"><span>●</span><small>HEAD</small></div>'+
+       '<div class="visual-sim-direction" aria-hidden="true">↔</div>'+
+       '<div class="visual-sim-label">Keep your eyes on the target</div>'+
+      '</div>'+
+      '<div class="visual-sim-status" aria-live="polite">Screen is paused. Press Play animation to start the moving visual stimulus.</div>'+
+      '<div class="motion-stage-screen" role="img" aria-label="Three-stage exercise demonstration"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div>'+
+      '<div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Play starts the moving screen and the three-stage demonstration together.</span></div>'+
+      '<p>Begin at a comfortable speed and viewing duration. Stop the visual movement if symptoms become severe, nausea increases, or you feel unsafe. Follow your clinician’s prescribed dose.</p>';
     motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
     const visualBoard=document.createElement('div');
     visualBoard.className='visual-board';
@@ -940,14 +996,16 @@ document.getElementById('print').addEventListener('click',()=>window.print());
   if(!play&&!pause&&!replay)return;
   const box=event.target.closest('.exercise-motion-player');if(!box)return;
   const playButton=box.querySelector('.sequence-play'),pauseButton=box.querySelector('.sequence-pause'),visual=box.querySelector('.motion-stage-visual'),caption=box.querySelector('.motion-stage-caption'),status=box.querySelector('.sequence-status');
+  const simulator=box.querySelector('.visual-simulator'),simStatus=box.querySelector('.visual-sim-status');
+
   const steps=stages[current]||illustrationSteps[current].steps;
   let stage=Number(box.dataset.stage||0);
-  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
+  if(pause){stopIllustration();if(simulator)simulator.classList.remove('is-playing');if(simStatus)simStatus.textContent='Visual stimulus paused. Resume when ready.';playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
   if(replay)stage=0;else if(stage>=2)stage=0;
   stopIllustration();
   const render=()=>{visual.innerHTML=drawIllustration(current,stage);caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Simulated movement: stage '+(stage+1)+' of 3.';box.dataset.stage=String(stage);};
-  render();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
-  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2400);
+  render();if(simulator)simulator.classList.add('is-playing');if(simStatus)simStatus.textContent='Visual stimulus moving. Keep your gaze on the target as instructed.';playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
+  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();if(simulator)simulator.classList.remove('is-playing');if(simStatus)simStatus.textContent='Visual sequence complete. Press Replay to start again.';playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2400);
  });
  // Play the uploaded human sequence by focusing its three image panels in order.
  detail.addEventListener('click',function(event){
