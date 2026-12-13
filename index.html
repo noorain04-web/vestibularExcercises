@@ -47,7 +47,31 @@ ol li{line-height:1.45;padding-top:10px;padding-bottom:10px}
 @media(max-width:390px){nav{grid-template-columns:1fr}.bar button{flex:1 1 40%}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
-</style></head><body><main>
+
+#legacy{display:none!important}
+#vrtApp{max-width:1240px;margin:0 auto;padding:clamp(14px,3vw,30px);font-family:Inter,system-ui,sans-serif;color:#17324a}
+.vrt-top{background:linear-gradient(120deg,#102f49,#17677a);color:#fff;padding:24px clamp(18px,3vw,32px);border-radius:20px;margin-bottom:22px;box-shadow:0 10px 30px #153b5318}
+.vrt-top h1{font-size:clamp(1.5rem,3vw,2.1rem);margin:0}.vrt-top p{margin:7px 0 0;color:#e3f0f4}
+.vrt-crumb{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 18px;color:#52697b;font-size:.9rem}
+.vrt-crumb button{border:0;background:transparent;color:#126b78;padding:4px;font-weight:700;min-height:0}
+.vrt-heading{margin:0 0 6px;font-size:clamp(1.35rem,2.5vw,1.8rem);color:#17324a}.vrt-sub{margin:0 0 20px;color:#52697b}
+.vrt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.vrt-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:9px;padding:20px;background:#fff;border:1px solid #d6e1e9;border-radius:16px;min-height:150px;box-shadow:0 5px 18px #19384b0a;transition:transform .15s,border-color .15s,box-shadow .15s}
+.vrt-card:hover{transform:translateY(-2px);border-color:#69aeb5;box-shadow:0 10px 24px #19384b12}
+.vrt-card .vrt-icon{width:42px;height:42px;display:grid;place-items:center;background:#eaf4f5;color:#126b78;border-radius:12px;font-size:1.35rem}
+.vrt-card strong{font-size:1.05rem;color:#17324a}.vrt-card small{font-size:.9rem;line-height:1.45;color:#52697b}.vrt-count{margin-top:auto;color:#126b78;font-size:.82rem;font-weight:700}
+.vrt-panel{background:#fff;border:1px solid #d6e1e9;border-radius:18px;padding:clamp(12px,2vw,22px);box-shadow:0 5px 18px #19384b0a}
+#vrtExercise .vrt-panel>section{display:block!important;border:0!important;box-shadow:none!important;padding:0!important}
+#vrtExercise #title{margin:0 0 12px}#vrtExercise canvas{width:100%;max-height:65vh;object-fit:contain;background:#e3edf3;border:1px solid #cbdce5;border-radius:16px}
+#vrtExercise .bar{display:flex;gap:9px;flex-wrap:wrap;background:#f5f8fa;border:1px solid #d6e1e9;padding:12px;border-radius:12px;margin:14px 0}
+#vrtExercise .bar button{background:#fff;border:1px solid #cbd9e2;border-radius:9px;padding:9px 14px}#vrtExercise #play{background:#126b78;color:white;border-color:#126b78}
+#vrtExercise #cue{background:#edf7f7;border-left:4px solid #126b78;padding:12px;border-radius:0 10px 10px 0;color:#145a66}
+#vrtExercise #steps{padding-left:0;list-style:none;counter-reset:step}#vrtExercise #steps li{counter-increment:step;position:relative;padding:11px 12px 11px 44px;border:1px solid #e0e8ed;border-radius:10px;margin:7px 0;background:#fbfcfd}
+#vrtExercise #steps li:before{content:counter(step);position:absolute;left:13px;top:10px;background:#eaf4f5;color:#126b78;border-radius:50%;width:23px;height:23px;text-align:center;font-weight:700}
+#vrtExercise #steps li[aria-current=true]{border-color:#69aeb5;background:#f0f8f8}#vrtExercise .stop{background:#fff4e2;border:1px solid #f0d7ac;color:#754500;border-radius:10px;padding:12px}
+@media(max-width:650px){#vrtApp{padding:12px}.vrt-card{min-height:132px;padding:16px}#vrtExercise canvas{max-height:52vh}}
+
+</style></head><body><div id="vrtApp"><header class="vrt-top"><h1>Vestibular Rehabilitation Therapy</h1><p>Choose a condition to view its exercise programme. Select an exercise to open its own guided demonstration, instructions and controls.</p></header><div id="vrtHome"></div><div id="vrtConditions" hidden></div><div id="vrtExercise" hidden></div></div><main id="legacy">
 <header><h1>Vestibular Rehabilitation Therapy</h1><p>Disorder-specific and functional vestibular exercise demonstrations. Follow the individual plan prescribed by your vestibular clinician; begin gently and use stable support.</p></header>
 <div><nav id="nav"></nav><select id="pick" aria-label="Choose exercise"></select></div>
 <section>
@@ -165,4 +189,24 @@ $('play').onclick=()=>{playing=!playing;label()};$('prev').onclick=()=>choose(i-
 $('lvl').onchange=e=>{L=+e.target.value;t=0;render()};$('spd').oninput=e=>speed=+e.target.value;
 label();choose(0);
 (function loop(now=0){if(playing){t+=Math.min(.05,(now-last)/1000||0)*speed;render()}last=now;requestAnimationFrame(loop)})();
-</script></body></html>
+</script>
+<script>
+(()=>{
+ const groups=[
+  {id:'pppd',name:'Persistent Postural-Perceptual Dizziness (PPPD)',icon:'◎',desc:'Graded visual-motion exposure and balance retraining.',ids:[9,4]},
+  {id:'vest',name:'Vestibulopathy / Unilateral or Bilateral Vestibular Loss',icon:'◉',desc:'Gaze-stability and balance exercises for vestibular hypofunction.',ids:[0,1,2,10,5,7]},
+  {id:'bppv',name:'Benign Paroxysmal Positional Vertigo (BPPV)',icon:'↻',desc:'Clinician-selected canalith repositioning demonstration.',ids:[11]},
+  {id:'meniere',name:'Ménière’s Disease',icon:'≈',desc:'Balance recovery practice between attacks.',ids:[12,5,7]},
+  {id:'orthostatic',name:'Orthostatic Dizziness',icon:'⇅',desc:'A staged, supported transition from lying to standing.',ids:[13,8]},
+  {id:'general',name:'General Vestibular Rehabilitation',icon:'✚',desc:'Foundational gaze, habituation, balance and mobility exercises.',ids:[0,1,2,3,4,5,6,7,8]}
+ ];
+ const home=document.getElementById('vrtHome'),conditions=document.getElementById('vrtConditions'),exercise=document.getElementById('vrtExercise'),legacy=document.getElementById('legacy');
+ const originalSection=legacy.querySelector('section');
+ function card(title,desc,icon,count,fn){const b=document.createElement('button');b.className='vrt-card';b.innerHTML='<span class="vrt-icon" aria-hidden="true">'+icon+'</span><strong></strong><small></small><span class="vrt-count"></span>';b.querySelector('strong').textContent=title;b.querySelector('small').textContent=desc;b.querySelector('.vrt-count').textContent=count;b.addEventListener('click',fn);return b}
+ function showHome(){home.hidden=false;conditions.hidden=true;exercise.hidden=true;home.innerHTML='<h2 class="vrt-heading">Select a condition</h2><p class="vrt-sub">Start by choosing the condition being managed. The next screen shows the exercises associated with that selection.</p><div class="vrt-grid" id="conditionGrid"></div>';const grid=home.querySelector('#conditionGrid');groups.forEach(g=>grid.append(card(g.name,g.desc,g.icon,g.ids.length+' exercises',()=>showCondition(g))))}
+ function showCondition(group){home.hidden=true;conditions.hidden=false;exercise.hidden=true;conditions.innerHTML='<div class="vrt-crumb"><button type="button" id="toHome">← All conditions</button><span> / </span><span>Exercise programme</span></div><h2 class="vrt-heading"></h2><p class="vrt-sub">Choose an exercise to open its individual demonstration and instructions.</p><div class="vrt-grid" id="exerciseGrid"></div>';conditions.querySelector('.vrt-heading').textContent=group.name;conditions.querySelector('#toHome').onclick=showHome;const grid=conditions.querySelector('#exerciseGrid');group.ids.forEach((id,n)=>{const e=E[id];grid.append(card(e.name,e.dose,'▶','Exercise '+(n+1)+' of '+group.ids.length,()=>showExercise(group,id)))})}
+ function showExercise(group,id){home.hidden=true;conditions.hidden=true;exercise.hidden=false;exercise.innerHTML='<div class="vrt-crumb"><button type="button" id="backConditions">← '+group.name+'</button><span> / </span><span>Exercise demonstration</span></div><div class="vrt-panel" id="exercisePanel"></div>';exercise.querySelector('#backConditions').onclick=()=>showCondition(group);exercise.querySelector('#exercisePanel').append(originalSection);choose(id);window.scrollTo({top:0,behavior:'smooth'})}
+ showHome();
+})();
+</script>
+</body></html>
