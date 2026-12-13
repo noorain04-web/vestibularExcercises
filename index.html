@@ -851,6 +851,39 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    source.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
    const baseSteps=stages[current]||illustrationSteps[current].steps;
    const title=illustrationSteps[current].title;
+   if([0,1,2,3,4,9,10].includes(current)){
+   const visualBox=document.createElement('section');
+   visualBox.className='posture-steps visual-illustration-guide';
+   visualBox.innerHTML='<h3>'+title+'</h3><p class="visual-intro">Follow the three steps in order. Each illustration is paired directly with its matching instruction. Select Play movement to highlight the stages one by one. Keep the movement comfortable and follow your clinician’s plan.</p>'+
+    (current===11?'<p class="visual-source">BPPV assessment and treatment must be selected and demonstrated by a trained clinician. This illustration is an educational pathway only, not a home manoeuvre.</p>':'<div class="illustration-play-controls"><button type="button" class="illustration-play-button primary">Play movement</button><button type="button" class="illustration-pause-button" disabled>Pause</button><span class="visual-play-status" aria-live="polite">Three illustrated steps — select Play movement to follow them in sequence.</span></div>')+
+    '<div class="visual-stage-grid">'+baseSteps.map((step,n)=>'<article class="visual-stage-card">'+drawIllustration(current,n)+'<div class="visual-stage-copy"><span class="step-number">'+(n+1)+'</span><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>';
+   if(visualGuides[current]){
+    const photoBox=document.createElement('section');
+    photoBox.className='simple-visual-guide';
+    let photoHtml=visualGuides[current].html;
+    if(current===6)photoHtml=photoHtml.replace(/<section class="movement-player">[\s\S]*?<\/section>/,'');
+    photoBox.innerHTML='<details class="clinical-reference-details"><summary>Optional clinical reference images and source</summary>'+photoHtml+'</details>';
+    visualBox.append(photoBox);
+   }
+   if(current!==11){
+    const motionBox=document.createElement('section');
+    motionBox.className='movement-player exercise-motion-player';
+    motionBox.innerHTML='<div class="movement-player-head"><strong>Playable movement animation</strong><span>Three-stage exercise demonstration</span></div><div class="motion-stage-screen" role="img" aria-label="Exercise movement animation"><div class="motion-stage-visual"></div><p class="motion-stage-caption">Stage 1 — '+baseSteps[0][0]+'</p></div><div class="motion-player-controls"><button type="button" class="primary sequence-play">Play animation</button><button type="button" class="sequence-pause" disabled>Pause</button><button type="button" class="sequence-replay">Replay</button><span class="sequence-status" aria-live="polite">Select Play animation to view the stages in order.</span></div><p>Follow the movement only within the range and level prescribed by your clinician. Stop if symptoms become severe or you feel unsafe.</p>';
+    motionBox.querySelector('.motion-stage-visual').innerHTML=drawIllustration(current,0);
+    const visualBoard=document.createElement('div');
+    visualBoard.className='visual-board';
+    const stageGrid=visualBox.querySelector('.visual-stage-grid');
+    if(stageGrid)visualBoard.append(stageGrid);
+    visualBoard.append(motionBox);
+    visualBox.append(visualBoard);
+   }else{
+    const visualBoard=document.createElement('div');
+    visualBoard.className='visual-board visual-board-clinician';
+    const stageGrid=visualBox.querySelector('.visual-stage-grid');
+    if(stageGrid)visualBoard.append(stageGrid);
+    visualBox.append(visualBoard);
+   }
+   }else{
    const assetPath='assets/human-exercises/exercise-'+String(current+1).padStart(2,'0')+'.webp';
    const visualBox=document.createElement('section');
    visualBox.className='posture-steps visual-illustration-guide human-visual-guide';
@@ -860,6 +893,7 @@ document.getElementById('print').addEventListener('click',()=>window.print());
     '<div class="human-stage-instructions">'+baseSteps.map((step,n)=>'<article class="human-stage-instruction"><span class="human-step-number">'+(n+1)+'</span><div><strong>'+step[0]+'</strong><p>'+step[1]+'</p></div></article>').join('')+'</div>'+
     (current===11?'<p class="human-clinical-note"><strong>Clinician-led demonstration:</strong> BPPV positioning must be selected and demonstrated by a trained clinician after assessment. This image is not a self-treatment instruction.</p>':'<section class="movement-player human-motion-player"><div class="movement-player-head"><strong>Movement animation</strong><span>Three-stage human demonstration</span></div><div class="human-motion-frame" role="img" aria-label="Human movement animation"><div class="human-motion-crop" style="background-image:url(\''+assetPath+'\')"></div></div><div class="human-motion-caption" aria-live="polite">Stage 1 — '+baseSteps[0][0]+'</div><div class="motion-player-controls"><button type="button" class="primary human-sequence-play">Play</button><button type="button" class="human-sequence-pause" disabled>Pause</button><button type="button" class="human-sequence-replay">Replay</button><span class="human-sequence-status" aria-live="polite">Select Play to view each human pose in order.</span></div><p class="human-motion-note">The animation advances through the three illustrated positions; it is an instructional sequence, not a continuous biomechanical recording.</p></section>')+
     (visualGuides[current]?'<details class="clinical-reference-details"><summary>Optional clinical reference and source notes</summary>'+visualGuides[current].html+'</details>':'');
+   }
    const heading=source.querySelector('h2');
    if(heading)heading.insertAdjacentElement('afterend',visualBox);else source.prepend(visualBox);
    const oldDemo=source.querySelector('.demo');if(oldDemo)oldDemo.remove();
@@ -870,6 +904,21 @@ document.getElementById('print').addEventListener('click',()=>window.print());
    show(detail);
   }
  
+ // Preserve the earlier live simulated vision panels and their stage-by-stage animation.
+ detail.addEventListener('click',function(event){
+  const play=event.target.closest('.sequence-play'),pause=event.target.closest('.sequence-pause'),replay=event.target.closest('.sequence-replay');
+  if(!play&&!pause&&!replay)return;
+  const box=event.target.closest('.exercise-motion-player');if(!box)return;
+  const playButton=box.querySelector('.sequence-play'),pauseButton=box.querySelector('.sequence-pause'),visual=box.querySelector('.motion-stage-visual'),caption=box.querySelector('.motion-stage-caption'),status=box.querySelector('.sequence-status');
+  const steps=stages[current]||illustrationSteps[current].steps;
+  let stage=Number(box.dataset.stage||0);
+  if(pause){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Resume animation';status.textContent='Paused at the current stage.';return;}
+  if(replay)stage=0;else if(stage>=2)stage=0;
+  stopIllustration();
+  const render=()=>{visual.innerHTML=drawIllustration(current,stage);caption.textContent='Stage '+(stage+1)+' — '+steps[stage][0];status.textContent='Simulated movement: stage '+(stage+1)+' of 3.';box.dataset.stage=String(stage);};
+  render();playButton.disabled=true;pauseButton.disabled=false;playButton.textContent='Playing…';
+  illustrationTimer=setInterval(()=>{if(stage>=2){stopIllustration();playButton.disabled=false;pauseButton.disabled=true;playButton.textContent='Play animation';status.textContent='Sequence complete. Select Replay to watch again.';return;}stage++;render();},2400);
+ });
  // Play the uploaded human sequence by focusing its three image panels in order.
  detail.addEventListener('click',function(event){
   const play=event.target.closest('.human-sequence-play');
